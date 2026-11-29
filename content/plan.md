@@ -41,7 +41,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 15.3 | nonprofit-management-software | מערכת ניהול לעמותה: תרומות קבלות ומתנדבים במקום אחד | מערכת ניהול לעמותה | commercial | amooton | done |
 | 15.4 | automatic-pricing-quotes-software | תמחור אוטומטי והצעות מחיר: איך מפסיקים לחשב באקסל | תוכנה לתמחור והצעות מחיר | commercial | timchuron | done |
 | 15.5 | event-production-management-software | תוכנה להפקת אירועים: ספקים לוחות זמנים ותקציב | תוכנה לניהול הפקת אירועים | commercial | hafakon | todo |
-| 16 | privacy-data-security-management-system | הגנת פרטיות ואבטחת מידע במערכת ניהול: מה לבדוק | אבטחת מידע במערכת ניהול | informational | kehilot, yishuvon, crazy-crm | todo |
+| 16 | privacy-data-security-management-system | הגנת פרטיות ואבטחת מידע במערכת ניהול: מה לבדוק | אבטחת מידע במערכת ניהול | informational | kehilot, yishuvon, crazy-crm | done |
 | 17 | hospitality-field-school-software | תוכנה לניהול בית ספר שדה ומתחם אירוח | תוכנה לניהול מתחם אירוח | commercial | iruchon | done |
 | 18 | municipality-community-department-system | מערכת לאגף קהילה ברשות מקומית: מה חשוב לבדוק | מערכת ניהול לאגף קהילה | commercial | kehilot | done |
 | 19 | shooting-range-software-checklist | תוכנה לניהול מטווח: רשימת בדיקה לפני שבוחרים | תוכנה לניהול מטווח ירי | commercial | mitvachon | done |
