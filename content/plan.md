@@ -48,7 +48,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 20 | questions-to-ask-software-vendor | שאלות לשאול חברת פיתוח לפני שחותמים | איך בוחרים חברת פיתוח תוכנה | commercial | crazy-crm, mosachun | done |
 | 21 | management-system-requirements-doc | איך כותבים אפיון למערכת ניהול: מבנה ודוגמה | אפיון מערכת ניהול | informational | mifalon, dfuson | done |
 | 22 | customer-portal-without-app | פורטל לקוח בלי אפליקציה: קישור אישי בוואצאפ | פורטל לקוח | informational | mosachun, yishuvon, hafakon | done |
-| 23 | digital-signature-quotes | הצעת מחיר עם חתימה דיגיטלית מהנייד: איך זה עובד | הצעת מחיר חתימה דיגיטלית | informational | crazy-crm, hafakon, iruchon | todo |
+| 23 | digital-signature-quotes | הצעת מחיר עם חתימה דיגיטלית מהנייד: איך זה עובד | הצעת מחיר חתימה דיגיטלית | informational | crazy-crm, hafakon, iruchon | done |
 | 24 | inventory-management-small-business | ניהול מלאי לעסק קטן: מתי האקסל כבר לא מספיק | תוכנה לניהול מלאי לעסק קטן | commercial | mifalon, iruchon, mitvachon | todo |
 | 25 | leads-from-facebook-and-site-to-crm | קליטת לידים מפייסבוק, מהאתר ומוואצאפ למקום אחד | ניהול לידים מפייסבוק | informational | crazy-crm, dfuson | todo |
 | 26 | lost-leads-follow-up | למה לידים הולכים לאיבוד ואיך עוצרים את זה | מעקב לידים | informational | crazy-crm, dfuson | todo |
