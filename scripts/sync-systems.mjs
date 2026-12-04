@@ -25,6 +25,7 @@ export const SYSTEMS = [
   { slug: 'kehilot', live: 'https://kehilot.web.app/' },
   { slug: 'iruchon', live: 'https://iruchon.web.app/' },
   { slug: 'mifalon', live: 'https://mifalon.web.app/' },
+  { slug: 'kablon', live: 'https://kabalot.web.app/' },
   { slug: 'mishmeron', live: 'https://mishmeron.web.app/' },
   { slug: 'mitvachon', live: 'https://mitvachon.web.app/' },
   { slug: 'dfuson', live: 'https://dfuson.web.app/' },
