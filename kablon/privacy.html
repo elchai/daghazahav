@@ -46,20 +46,20 @@
 
   <h2>למה המידע משמש</h2>
   <ul>
-    <li>הפקת קבלה או חשבונית מס קבלה בחשבון מורנינג של העסק.</li>
+    <li>הפקת קבלה או חשבונית מס קבלה במערכת החשבוניות של העסק (מורנינג, ריווחית או EZcount).</li>
     <li>שיוך התשלום לחשבונית פתוחה של אותו לקוח.</li>
     <li>רשימה יומית בוואצאפ לבעל העסק של העברות שמחכות לאישור.</li>
     <li>שאלה בוואצאפ לבעל העסק כשהתשלום מתאים לכמה מסמכים.</li>
   </ul>
   <p>המידע משמש רק את העסק שהתקין את האפליקציה ונשאר ברשותו.</p>
 
-  <h2>מורנינג</h2>
-  <p>החיבור למורנינג נעשה עם מפתח API שהעסק יוצר בחשבון שלו.</p>
+  <h2>מערכת החשבוניות</h2>
+  <p>החיבור למערכת החשבוניות (מורנינג, ריווחית או EZcount) נעשה עם מפתח API שהעסק יוצר בחשבון שלו.</p>
   <p>המפתח נשמר בשרת בצורה מאובטחת ומשמש רק להפקת המסמכים של העסק.</p>
-  <p>המסמכים עצמם נשמרים בחשבון מורנינג של העסק לפי תנאי השימוש של מורנינג.</p>
+  <p>המסמכים עצמם נשמרים בחשבון של העסק במערכת החשבוניות שלו, לפי תנאי השימוש של אותה מערכת.</p>
 
   <h2>שמירה ומחיקה</h2>
-  <p>נתוני ההתראות נשמרים כל עוד המנוי פעיל כדי לזהות כפילויות ולהשלים העברות שמחכות לאישור.</p>
+  <p>נתוני ההתראות נשמרים כל עוד החשבון בקבלון פעיל כדי לזהות כפילויות ולהשלים העברות שמחכות לאישור.</p>
   <p>אפשר לבקש עיון במידע או מחיקה שלו בכל עת בוואצאפ או בטלפון <a href="tel:+972542012000"><bdi>054-2012000</bdi></a>.</p>
   <p>מחיקת האפליקציה מהטלפון עוצרת מיד את קריאת ההתראות.</p>
 
@@ -68,13 +68,13 @@
   <p>כפתורי הוואצאפ פותחים שיחה ישירה איתנו והמידע שתכתבו בה משמש רק למענה לפנייה.</p>
 
   <h2>האזור האישי</h2>
-  <p>הכניסה וההרשמה ב-<a href="/app/">kabalot.web.app/app</a> נעשות עם חשבון Google בלבד.</p>
+  <p>הכניסה וההרשמה ב-<a href="https://kabalot.web.app/app/">kabalot.web.app/app</a> נעשות עם חשבון Google בלבד.</p>
   <p>נשמרים שם העסק, הטלפון, כתובת המייל של חשבון Google והגדרות ההפקה.</p>
   <p>כל עסק רואה רק את הנתונים שלו, והמידע נשמר בשרתי Google Cloud בישראל (me-west1).</p>
 
   <h2>שיתוף מידע</h2>
   <p>המידע נשאר אצל דג הזהב ומשמש רק לשירות קבלון.</p>
-  <p>ספקי התשתית שלנו הם Google Cloud (אחסון ושרתים), מורנינג (הפקת מסמכים) ו-Green API (הודעות וואצאפ).</p>
+  <p>ספקי התשתית שלנו הם Google Cloud (אחסון ושרתים), מערכת החשבוניות שהעסק בחר (הפקת מסמכים), מורנינג (תשלום על קבלון עצמו) ו-Green API (הודעות וואצאפ).</p>
 
   <h2>יצירת קשר</h2>
   <p>דג הזהב, הרב מרדכי אליהו 253/1, דולב.</p>
@@ -88,7 +88,7 @@
     <h3>What is sent</h3>
     <p>From a relevant payment notification only its title, text and time (payer name, amount, app, transaction id) are sent over HTTPS to the business's own account, identified by its pairing code.</p>
     <h3>Use, storage and sharing</h3>
-    <p>Data is stored on Google Cloud in me-west1 (Israel) and used only to issue the business's documents in its own Morning (Green Invoice) account, to send the business WhatsApp updates and to show its activity in the dashboard. Morning API keys are stored encrypted. No ads and no sale of data. Processors: Google Cloud, Morning, Green API.</p>
+    <p>Data is stored on Google Cloud in me-west1 (Israel) and used only to issue the business's documents in its own invoicing system account (Morning/Green Invoice, Rivhit or EZcount), to send the business WhatsApp updates and to show its activity in the dashboard. Invoicing system API keys are stored encrypted. No ads and no sale of data. Processors: Google Cloud, the invoicing system the business chose, Morning (payments for Kablon itself), Green API.</p>
     <h3>Retention and deletion</h3>
     <p>Data is kept while the account is active. Deletion can be requested at any time at +972-54-2012000. Uninstalling the app stops notification reading immediately.</p>
   </section>

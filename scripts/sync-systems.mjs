@@ -147,6 +147,8 @@ export async function sync(sys) {
     let text = rewrite(body.toString('utf8'), sys.slug, entries, ext);
     // the app lives on its own domain: a relative /login would open daghazahav.com/login (404)
     text = text.replace(/(["'])\/login(["'/?#])/g, (m, q, end) => q + sys.live + 'login' + end);
+    // same for an app mounted at /app/ (kablon: signup, login and dashboard on kabalot.web.app/app/)
+    text = text.replace(/(["'])\/app\/(["'?#])/g, (m, q, end) => q + sys.live + 'app/' + end);
     if (p === 'index.html') text = rewriteIndex(text, sys.slug, sys.live, sys.external);
     for (const e of entries) {
       const m = text.match(new RegExp(`["'\`(=]/${escape(e)}[/"'\`)?#]`));
