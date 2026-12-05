@@ -25,7 +25,7 @@ export const SYSTEMS = [
   { slug: 'kehilot', live: 'https://kehilot.web.app/' },
   { slug: 'iruchon', live: 'https://iruchon.web.app/' },
   { slug: 'mifalon', live: 'https://mifalon.web.app/' },
-  { slug: 'kablon', live: 'https://kabalot.web.app/' },
+  { slug: 'kablon', live: 'https://kabalon.web.app/' },
   { slug: 'mishmeron', live: 'https://mishmeron.web.app/' },
   { slug: 'mitvachon', live: 'https://mitvachon.web.app/' },
   { slug: 'dfuson', live: 'https://dfuson.web.app/' },
@@ -147,7 +147,7 @@ export async function sync(sys) {
     let text = rewrite(body.toString('utf8'), sys.slug, entries, ext);
     // the app lives on its own domain: a relative /login would open daghazahav.com/login (404)
     text = text.replace(/(["'])\/login(["'/?#])/g, (m, q, end) => q + sys.live + 'login' + end);
-    // same for an app mounted at /app/ (kablon: signup, login and dashboard on kabalot.web.app/app/)
+    // same for an app mounted at /app/ (kablon: signup, login and dashboard on kabalon.web.app/app/)
     text = text.replace(/(["'])\/app\/(["'?#])/g, (m, q, end) => q + sys.live + 'app/' + end);
     if (p === 'index.html') text = rewriteIndex(text, sys.slug, sys.live, sys.external);
     for (const e of entries) {
