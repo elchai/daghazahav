@@ -52,7 +52,7 @@ html{scroll-behavior:smooth}
 body{font-family:'Heebo',system-ui,sans-serif;color:var(--txt);line-height:1.65;
   background:radial-gradient(1200px 800px at 80% -10%,var(--bg0) 0%,var(--bg1) 45%,var(--bg2) 100%) fixed,var(--bg2);
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,p,li,.lead{text-wrap:balance}
+h1,h2,h3,p,li,q,summary,.lead{text-wrap:balance}
 a{color:inherit}
 strong[dir=ltr]{unicode-bidi:isolate;display:inline-block}
 img{max-width:100%;display:block}
@@ -106,7 +106,8 @@ h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;font-weight:800;margin:1
 .form-card .btn{width:100%;margin-top:6px}
 .legal{font-size:.8rem;color:var(--dim);margin-top:10px}
 .legal a{color:var(--blue)}
-.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.field input[type=tel],.field input[type=email]{direction:ltr;text-align:right}
 .done{display:none;text-align:center}
 .done .ok{font-size:2.6rem}
 .done h3{margin:6px 0}
@@ -192,18 +193,86 @@ footer a{color:var(--dim)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 
+.ln{display:block}
 @media (max-width:900px){
-  section{padding:60px 0}
+  section{padding:52px 0}
   .hero-grid,.host,.final,.compare,.fit{grid-template-columns:1fr}
-  .steps,.tests{grid-template-columns:1fr}
-  .bento{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:1fr 1fr}
   .b.w3,.b.w2,.b.w4{grid-column:auto}
-  .host img{max-width:340px;margin-inline:auto}
+  .b.shot{grid-column:1/-1}
+  .host img{max-width:260px;margin-inline:auto}
   .nav .btn{display:none}
-  .sticky-cta{display:flex;position:fixed;bottom:12px;inset-inline-start:12px;inset-inline-end:84px;z-index:60}
-  .sticky-cta .btn{width:100%}
+  .sticky-cta{display:flex;position:fixed;bottom:12px;inset-inline-start:12px;inset-inline-end:84px;z-index:60;transition:opacity .25s,transform .25s}
+  .sticky-cta .btn{width:100%;min-height:50px}
+  body.form-in-view .sticky-cta{opacity:0;transform:translateY(20px);pointer-events:none}
   .count div{min-width:64px}
 }
+@media (max-width:640px){
+  .wrap,.nav{width:calc(100vw - 28px)}
+  section{padding:44px 0}
+  .hero{padding:30px 0 44px}
+  .hero-grid{gap:30px}
+  .hero h1{font-size:clamp(1.65rem,7.4vw,2.1rem);line-height:1.18;margin:14px 0 12px}
+  h2{font-size:clamp(1.45rem,6.4vw,1.85rem);margin:12px 0 10px}
+  .sub{font-size:1.02rem}
+  .eyebrow{font-size:.85rem}
+  .when{gap:8px;margin:18px 0 6px}
+  .chip{padding:8px 12px;font-size:.95rem}
+  .count{gap:8px}
+  .count div{flex:1;min-width:0;padding:8px 4px}
+  .count b{font-size:1.5rem}
+  .trust{gap:6px 14px;font-size:.92rem}
+  .card{padding:20px 18px}
+  .form-card h3{font-size:1.25rem}
+  .field input{min-height:48px;font-size:16px}
+  .form-card .btn{min-height:52px}
+  .legal a{display:inline-block;padding:10px 0;margin:-10px 0}
+  .bento{gap:12px;margin-top:26px}
+  .b{padding:16px 14px}
+  .b h3{font-size:1.05rem;margin:6px 0 4px}
+  .b p{font-size:.93rem;line-height:1.5}
+  .b .ic{font-size:1.4rem}
+  .b.shot .in{padding:16px}
+  .frame img{height:190px}
+  .bento .b:last-child:nth-child(odd){grid-column:1/-1}
+  .steps{grid-template-columns:1fr;gap:10px;margin-top:26px}
+  .step{padding:16px 18px 16px;padding-inline-start:64px}
+  .step::before{top:18px;inset-inline-start:16px}
+  .step h3{font-size:1.08rem}
+  .step .sub{font-size:.95rem;margin-top:2px}
+  .compare,.fit{gap:12px;margin-top:24px}
+  .compare li,.fit li{font-size:.97rem}
+  .host{gap:22px}
+  .host img{width:200px;height:200px;max-width:none;border-radius:50%;object-fit:cover;object-position:top}
+  .host > div{text-align:center}
+  .facts{gap:8px}
+  .facts div{padding:12px 6px}
+  .facts b{font-size:1.35rem}
+  .facts span{font-size:.82rem;display:block;line-height:1.3}
+  .tests{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:24px;margin-inline:-14px;padding:0 14px 8px;scrollbar-width:none}
+  .tests::-webkit-scrollbar{display:none}
+  .t{flex:0 0 80%;scroll-snap-align:center}
+  .t .ph{aspect-ratio:4/5}
+  .t q{font-size:1rem}
+  .swipe{display:block}
+  .faq{margin-top:22px}
+  .faq details{padding:0 16px}
+  .faq summary{min-height:52px;align-items:center;padding:12px 0}
+  .faq p{margin:0 0 14px}
+  .final{gap:24px}
+  footer{padding-bottom:100px}
+  footer .wrap{flex-direction:column;align-items:center;text-align:center}
+  footer a{display:inline-block;padding:12px 4px}
+}
+.faq details{padding-block:4px}
+.faq summary{min-height:48px;align-items:center}
+.faq details[open] p{margin-bottom:12px}
+footer a,.legal a{display:inline-block;padding:12px 4px;margin:-12px 0}
+footer .wrap{align-items:center}
+.btn.sm{min-height:44px}
+.swipe{display:none;text-align:center;color:var(--dim);font-size:.88rem;margin-top:6px}
+.nav a:first-child{display:inline-flex;align-items:center;min-height:44px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
@@ -223,8 +292,8 @@ footer a{color:var(--dim)}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-w="badge">וובינר חי בזום · חינם</span></span>
-      <h1><span class="grad">ככה בונים לעסק צוות עובדי AI</span><br>שעובד בשבילך בוואצאפ</h1>
-      <p class="sub">60 דקות מעשיות עם אלחי פיין.<br>המערכות שהוא בנה ומריץ בעסק שלו כל יום ואיך בונים אחת כזאת גם אצלך.</p>
+      <h1><span class="grad ln">ככה בונים לעסק צוות עובדי AI</span><span class="ln">שעובד בשבילך בוואצאפ</span></h1>
+      <p class="sub"><span class="ln">60 דקות מעשיות עם אלחי פיין.</span><span class="ln">המערכות שהוא מריץ בעסק שלו כל יום.</span><span class="ln">ואיך בונים אחת כזאת גם אצלך.</span></p>
       <div class="when">
         <span class="chip">📅 <span data-w="label">יום שלישי 15.12 בשעה 20:30</span></span>
         <span class="chip">🎥 בזום · בשידור חי</span>
@@ -275,7 +344,7 @@ footer a{color:var(--dim)}
     <div class="center rv">
       <span class="eyebrow">ככה זה נראה אצלי</span>
       <h2>הצוות שעובד אצלי <span class="grad">כל יום מהוואצאפ</span></h2>
-      <p class="sub">את כל המערכות האלה בניתי בעצמי והן עובדות היום בשטח.<br>בוובינר אני פותח אותן מבפנים ומראה איך הן בנויות.</p>
+      <p class="sub"><span class="ln">את כל המערכות האלה בניתי בעצמי.</span><span class="ln">כולן עובדות היום בשטח.</span><span class="ln">בוובינר אני פותח אותן מבפנים.</span></p>
     </div>
     <div class="bento">
       <article class="b shot w3 rv">
@@ -300,8 +369,8 @@ footer a{color:var(--dim)}
   <div class="wrap">
     <div class="center rv">
       <span class="eyebrow">בוקר רגיל בעסק</span>
-      <h2>אתה עושה הכל.<br><span class="grad">גם מה שעובד AI עושה מצוין</span></h2>
-      <p class="sub">רוב בעלי העסקים שאני פוגש מבלים את היום על הודעות, תיאומים ומעקבים.<br>הזמן ללקוחות ולצמיחה נשאר לסוף היום.</p>
+      <h2><span class="ln">אתה עושה הכל.</span><span class="grad">גם מה שעובד AI עושה מצוין</span></h2>
+      <p class="sub"><span class="ln">רוב בעלי העסקים מבלים את היום על הודעות ומעקבים.</span><span class="ln">הזמן ללקוחות ולצמיחה נשאר לסוף.</span></p>
     </div>
     <div class="compare">
       <div class="card rv">
@@ -393,8 +462,8 @@ footer a{color:var(--dim)}
     <div class="rv">
       <span class="eyebrow">מי מעביר</span>
       <h2>אלחי פיין</h2>
-      <p class="sub">מייסד דג הזהב, בית תוכנה שבונה מערכות ניהול ואוטומציה לעסקים ולארגונים.<br>יועץ עסקי מאושר מעוף, 25 שנה עצמאי ו-16 שנה בניהול חברה.</p>
-      <p class="sub" style="margin-top:12px">את עובדי ה-AI שתראו בוובינר הוא בנה קודם כל לעסק של עצמו.<br>הם עונים ללקוחות, מנהלים לו את היום ושולחים לו דוח כל ערב.</p>
+      <p class="sub"><span class="ln">מייסד דג הזהב, בית תוכנה למערכות ניהול ואוטומציה.</span><span class="ln">יועץ עסקי מאושר מעוף.</span><span class="ln">25 שנה עצמאי ו-16 שנה בניהול חברה.</span></p>
+      <p class="sub" style="margin-top:12px"><span class="ln">את עובדי ה-AI שבוובינר הוא בנה קודם לעסק שלו.</span><span class="ln">הם עונים ללקוחות ומנהלים לו את היום.</span><span class="ln">וכל ערב נשלח אליו דוח.</span></p>
       <div class="facts">
         <div><b dir="ltr">25+</b><span>שנות עצמאות</span></div>
         <div><b dir="ltr">400+</b><span>מערכות ואתרים</span></div>
@@ -428,6 +497,7 @@ footer a{color:var(--dim)}
         <div class="who"><strong>עוזיאל שלום</strong> · מנהל מכללת קורפוס</div>
       </div>
     </div>
+    <p class="swipe" aria-hidden="true">החליקו לעוד המלצות ←</p>
   </div>
 </section>
 
@@ -451,7 +521,7 @@ footer a{color:var(--dim)}
     <div class="rv">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>המקומות בזום מוגבלים</span>
       <h2>שמרו מקום <span class="grad">ובואו עם שאלות</span></h2>
-      <p class="sub"><span data-w="label">יום שלישי 15.12 בשעה 20:30</span> · בזום · 60 דקות.<br>נבנה יחד את עובד ה-AI הראשון שלך.</p>
+      <p class="sub"><span class="ln"><span data-w="label">יום שלישי 15.12 בשעה 20:30</span> · בזום · 60 דקות.</span><span class="ln">נבנה יחד את עובד ה-AI הראשון שלך.</span></p>
     </div>
     <div class="card form-card rv">
       <form data-form novalidate>
@@ -594,6 +664,13 @@ var WEBINAR = {
   function closeVm(){ vm.classList.remove('open'); ifr.src = ''; }
   vm.addEventListener('click', function(e){ if (e.target === vm || e.target.tagName === 'BUTTON') closeVm(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeVm(); });
+
+  // hide the sticky button while a form is on screen
+  if ('IntersectionObserver' in window) {
+    var seen = new Set();
+    var fo = new IntersectionObserver(function(es){ es.forEach(function(x){ x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); }); document.body.classList.toggle('form-in-view', seen.size > 0); }, { threshold: .15 });
+    document.querySelectorAll('.form-card').forEach(function(c){ fo.observe(c); });
+  }
 
   // reveal on scroll
   var els = document.querySelectorAll('.rv');
