@@ -31,6 +31,7 @@ export const SYSTEMS = [
   { slug: 'dfuson', live: 'https://dfuson.web.app/' },
   { slug: 'misadon', live: 'https://misadon.web.app/' },
   { slug: 'nahagon', live: 'https://nahagon.web.app/' },
+  { slug: 'atzmaon', live: 'https://atzmaon.web.app/about/' },
   { slug: 'amooton', live: 'https://amooton.web.app/' },
   { slug: 'timchuron', live: 'https://timchuron.web.app/' },
   { slug: 'timlulon', live: 'https://timlulon.web.app/' },
