@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* אותה תבנית כמו נהגון: רקע כהה רדיאלי, כרטיסי זכוכית, גלולת ניווט, כפתור צהוב */
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 104px; background: #060d1c; }
+  body {
+    @apply font-sans text-white antialiased;
+    background: radial-gradient(120% 70% at 50% 0%, #12325e 0%, #0a1830 42%, #060d1c 100%) #060d1c;
+    background-attachment: fixed;
+  }
+  h1, h2, h3, p, li, summary, label, figcaption { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #ffc933; outline-offset: 3px; border-radius: 8px; }
+  select { color-scheme: dark; }
+  body.hc { background: #000; color: #fff; }
+  body.hc .card-glass { background: #000; border-color: #fff; }
+  body.hc [class*='text-white/'] { color: #fff; }
+}
+
+@layer components {
+  .card-glass {
+    @apply rounded-3xl border border-white/10 bg-white/[0.05] shadow-soft backdrop-blur-xl;
+    border-width: 1px;
+  }
+  .chip-glass { @apply rounded-2xl border border-white/10 bg-white/[0.06]; }
+  .icon-box { @apply grid h-12 w-12 shrink-0 place-items-center rounded-2xl transition duration-300; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-bold transition duration-200 hover:-translate-y-0.5; }
+  .btn-cta { @apply btn bg-aqua text-night shadow-[0_12px_30px_-8px_rgba(255,201,51,.6)] hover:bg-aqua-soft; }
+  .btn-ghost { @apply btn border border-white/20 bg-white/10 text-white hover:bg-white/20; }
+  .btn-line { @apply btn border border-white/25 bg-white/5 text-white backdrop-blur hover:bg-white/10; }
+  .eyebrow { @apply inline-flex items-center gap-1 rounded-full border border-aqua/25 bg-aqua/10 px-4 py-1.5 font-sans text-[13px] font-bold tracking-wide text-aqua; }
+  .grid-bg { background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+  .mono-tag { @apply font-sans text-[13px] font-bold tracking-wide text-aqua; }
+  .field { @apply w-full rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3.5 text-white outline-none transition placeholder:text-white/35 focus:border-aqua focus:ring-4 focus:ring-aqua/20; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-floaty, .animate-pulseRing { animation: none !important; }
+}
