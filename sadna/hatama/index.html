@@ -37,13 +37,14 @@ fbq('track','PageView');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/sadna/sadna.css?v=1">
+<link rel="stylesheet" href="/sadna/sadna.css?v=2">
 </head>
 <body>
 
 <nav class="nav" aria-label="ניווט ראשי">
   <a href="/" aria-label="דג הזהב, לדף הבית"><img src="/daghazahav-logo-pill-2026.png" alt="דג הזהב" width="150" height="34"></a>
-  <a class="btn sm ghost" href="/sadna/">על הסדנה</a>
+  <div class="links"><a href="/sadna/">על הסדנה</a><a href="/sadna/#program">התוכנית</a><a href="/webinar/">הוובינר</a></div>
+  <div class="end"><a class="btn sm noarrow" href="#form">לקביעת שיחה</a></div>
 </nav>
 
 <main>
@@ -53,9 +54,9 @@ fbq('track','PageView');
       <span class="eyebrow">שיחת התאמה · 20 דקות</span>
       <h1><span class="grad ln">בוא נבחר יחד</span><span class="ln">את עובד ה-AI הראשון שלך</span></h1>
       <p class="sub"><span class="ln">שיחה קצרה איתי בזום או בטלפון על העסק שלך.</span><span class="ln">בסופה תדע מה העובד הראשון שלך עושה ואיך מתחילים.</span></p>
-      <div class="card" style="margin-top:26px">
+      <div class="card hero-card" style="margin-top:26px">
         <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:10px">מה עושים בשיחה</h3>
-        <ul class="hero-card" style="list-style:none;display:grid;gap:8px"><li>עוברים על השבוע שלך ומוצאים איפה הולך הזמן</li><li>בוחרים את התפקיד שיחזיר לך הכי הרבה שעות</li><li>בודקים יחד אם הסדנה מתאימה לך ומה המסלול הנכון</li><li>מקבלים את המחיר ואת מועדי המחזור הקרוב</li></ul>
+        <ul><li>עוברים על השבוע שלך ומוצאים איפה הולך הזמן</li><li>בוחרים את התפקיד שיחזיר לך הכי הרבה שעות</li><li>בודקים יחד אם הסדנה מתאימה לך ומה המסלול הנכון</li><li>מקבלים את המחיר ואת מועדי המחזור הקרוב</li></ul>
       </div>
       <p class="sub" style="margin-top:18px;font-size:1rem">גם אם תבחר מסלול אחר, יוצאים מהשיחה עם המלצה מעשית לעסק שלך.</p>
     </div>
@@ -76,7 +77,7 @@ fbq('track','PageView');
         <p class="legal">אחזור אליך בוואצאפ ובמייל לגבי השיחה והסדנה. אפשר להסיר בכל רגע. <a href="/privacy.html">מדיניות פרטיות</a></p>
       </form>
       <div class="done" role="status">
-        <div class="ok">🙌</div>
+        <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3>קיבלתי. אחזור אליך בוואצאפ</h3>
         <p class="note">נקבע יחד מועד לשיחה. בינתיים אפשר לחשוב על משימה אחת שהיית שמח שמישהו אחר יעשה במקומך.</p>
       </div>
@@ -137,6 +138,7 @@ fbq('track','PageView');
     form.addEventListener('input', function(ev){ if (ev.target.setCustomValidity) ev.target.setCustomValidity(''); });
   });
   var els = document.querySelectorAll('.rv');
+  els.forEach(function(el){ var sib = el.parentElement ? [].filter.call(el.parentElement.children, function(c){ return c.classList.contains('rv'); }) : []; var i = sib.indexOf(el); if (i > 0) el.style.setProperty('--d', Math.min(i, 5) * 80 + 'ms'); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
     els.forEach(function(el){ io.observe(el); });
