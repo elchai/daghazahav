@@ -189,7 +189,7 @@ function Hero() {
           tag={T.badge}
           l1="בניתי לעסק שלי עובדי AI"
           l2="בוא תראה איך בונים כאלה"
-          lines={['שעה בזום שבה אני פותח את המערכות שלי מבפנים.', 'בסוף יש לך תוכנית לעובד ה-AI הראשון שלך.']}
+          lines={['שעה בזום שבה אני פותח את המערכות שלי מבפנים.', 'בסוף יש לך תוכנית לסוכן ה-AI הראשון שלך.']}
           ctas={<>
             <a href="#register" className="btn-cta"><CalendarCheck size={19} strokeWidth={STROKE} />{T.cta}</a>
             <a href="#team" className="btn-line"><Play size={19} strokeWidth={STROKE} />מה תראו בוובינר</a>
@@ -259,7 +259,7 @@ function Compare() {
   const after = ['כל לקוח מקבל תשובה בתוך דקה', 'כל ליד נכנס למערכת אחת ואתה יודע מאיפה הגיע', 'המעקב יוצא בזמן ואתה מקבל עדכון', 'בבוקר מחכה לך סיכום קצר בוואצאפ'];
   return (
     <Section id="why">
-      <Heading eyebrow="בוקר רגיל בעסק" title={<>חצי מהיום שלך הולך על וואצאפ <span className="text-aqua">ועובד AI יכול לקחת את רובו</span></>} lead="ככה זה היה גם אצלי עד שבניתי את שרגא." />
+      <Heading eyebrow="בוקר רגיל בעסק" title={<>חצי מהיום שלך הולך על וואצאפ <span className="text-aqua">וסוכן AI יכול לקחת את רובו</span></>} lead="ככה זה היה גם אצלי עד שבניתי את שרגא." />
       <div className="grid gap-5 md:grid-cols-2">
         <HoverCard className="p-7 sm:p-8">
           <div className="flex items-center gap-3"><IconBox icon={Timer} tone="coral" /><h3 className="text-xl font-black text-white">היום אצלך</h3></div>
@@ -277,11 +277,11 @@ function Compare() {
 // ───────── מה תיקח איתך ─────────
 function Outcomes() {
   const items = [
-    [Target, 'התפקיד הראשון', 'תדע איזה עובד AI לבנות קודם אצלך.', 'lg:col-span-2'],
+    [Target, 'התפקיד הראשון', 'תדע איזה סוכן AI לבנות קודם אצלך.', 'lg:col-span-2'],
     [Map, 'סדר עבודה', 'מה בונים אחריו ומה מחכה לשלב הבא.', 'lg:col-span-2'],
     [MessageSquareText, 'תבנית הוראות', 'הוראות לעובד שאפשר להעתיק ולהתחיל איתן מחר בבוקר.', 'lg:col-span-2'],
     [Timer, 'כמה זמן תרוויח', 'כמה שעות בשבוע חוזרות אליך ומאיפה הן מגיעות.', 'lg:col-span-3'],
-    [UserRoundSearch, 'הגיוס הבא', 'כשתגייס את העובד הבא תדע אם הוא צריך להיות בן אדם או עובד AI.', 'md:col-span-2 lg:col-span-3'],
+    [UserRoundSearch, 'הגיוס הבא', 'כשתגייס את העובד הבא תדע אם הוא צריך להיות בן אדם או סוכן AI.', 'md:col-span-2 lg:col-span-3'],
   ];
   return (
     <Section id="outcomes">
@@ -369,7 +369,7 @@ const FAQ = [
   ['צריך ידע טכני?', 'אם אתה יודע לשלוח הודעה בוואצאפ זה מספיק. אני מראה הכל על המסך ומדבר בשפה של בעלי עסקים.'],
   ['תהיה הקלטה?', 'הוובינר חי ורוב הזמן אני עונה על שאלות של המשתתפים. כדאי לשריין את השעה ביומן כבר עכשיו.'],
   ['מה אם אני רוצה שיבנו את זה בשבילי?', 'אפשר. בפגישת אוטומציה אישית אנחנו עוברים יחד על העסק שלך ויוצאים עם תוכנית בנייה מדויקת.'],
-  ['זה מתאים גם לעסק של אדם אחד?', 'דווקא לו. עצמאי עם עובד AI או שניים עובד כמו צוות קטן.'],
+  ['זה מתאים גם לעסק של אדם אחד?', 'דווקא לו. עצמאי עם סוכן AI או שניים עובד כמו צוות קטן.'],
 ];
 
 function RegisterBlock({ id, eyebrow, title, lines, formId, done, onDone }) {
@@ -392,7 +392,7 @@ function Offer() {
       <Reveal className="card-glass mx-auto flex max-w-6xl flex-col items-center gap-6 p-8 text-center sm:p-12">
         <span className="eyebrow">אחרי הוובינר</span>
         <h2 className="text-3xl font-black leading-tight sm:text-5xl">רוצה לבנות את זה <span className="text-aqua">אצלך בעסק?</span></h2>
-        <div className="grid gap-0.5 text-lg leading-relaxed text-white/70"><p>בסדנת תותח AI בונים יחד ב-5 מפגשים עובד AI לעסק שלך.</p><p>הכל לפי השיטה שאני מראה בוובינר, בקבוצה קטנה בזום או פרונטלית.</p></div>
+        <div className="grid gap-0.5 text-lg leading-relaxed text-white/70"><p>בסדנת תותח AI בונים יחד ב-5 מפגשים סוכן AI לעסק שלך.</p><p>הכל לפי השיטה שאני מראה בוובינר, בקבוצה קטנה בזום או פרונטלית.</p></div>
         <div className="grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
           <a href="/sadna/hatama/?from=webinar" className="btn-cta"><CalendarDays size={19} strokeWidth={STROKE} />לקביעת שיחת התאמה</a>
           <a href="/sadna/" className="btn-line">מה עושים בכל מפגש<ArrowLeft size={18} strokeWidth={STROKE} /></a>
@@ -415,7 +415,7 @@ export default function WebinarApp() {
         <Team />
         <Compare />
         <RegisterBlock id="register" eyebrow={CLOSED ? 'ההרשמה למועד הבא' : 'ההרשמה פתוחה'} title="שמרו לי מקום בוובינר" lines={['שעה אחת בזום שבה אני מראה איך זה עובד אצלי.', 'בסוף השעה תדע מה העובד הראשון שלך עושה.']} formId="f1" done={done} onDone={() => setDone(true)} />
-        <Steps id="syllabus" cols={6} eyebrow="מה נעבור יחד" title={<>6 שלבים <span className="text-aqua">לעובד ה-AI הראשון שלך</span></>} lead="בכל שלב אני מראה איך עשיתי את זה אצלי." steps={[
+        <Steps id="syllabus" cols={6} eyebrow="מה נעבור יחד" title={<>6 שלבים <span className="text-aqua">לסוכן ה-AI הראשון שלך</span></>} lead="בכל שלב אני מראה איך עשיתי את זה אצלי." steps={[
           ['בוחרים תפקיד', 'מוצאים מה חוזר אצלך כל יום ולוקח הכי הרבה זמן. משם מתחילים.'],
           ['כותבים לו הגדרת תפקיד', 'מה הוא עושה, איך הוא מדבר ומתי הוא מעביר את השיחה אליך.'],
           ['מלמדים אותו את העסק', 'נותנים לו את המחירים ואת התשובות שאתה נותן ללקוחות כבר שנים.'],
