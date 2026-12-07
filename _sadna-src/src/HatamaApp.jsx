@@ -84,7 +84,7 @@ function Hero() {
         <HeroText
           tag="שיחת התאמה · 20 דקות"
           l1="בוא נבחר יחד"
-          l2="את עובד ה-AI הראשון שלך"
+          l2="את סוכן ה-AI הראשון שלך"
           lines={['שיחה קצרה איתי בזום או בטלפון על העסק שלך.', 'בסופה תדע מה העובד הראשון שלך עושה ואיך מתחילים.']}
           ctas={<>
             <a href={WA} target="_blank" rel="noopener" className="btn bg-[#25d366] text-white shadow-lg shadow-black/30 hover:bg-[#1fb957]"><WhatsAppIcon size={20} />שאלה קצרה בוואצאפ</a>
