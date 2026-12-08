@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עגלת קניות | טלמונים אספקה טכנית</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a><span>/</span><span>עגלת קניות</span></nav><h1>עגלת קניות</h1></div></div>
+  <div class="wrap cart-page">
+    <section id="lines"></section>
+    <aside class="summary" id="summary"></aside>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script>
+(function(){
+  function render(){
+    var c = Cart.get(), ids = Object.keys(c), total = 0;
+    if (!ids.length) {
+      document.getElementById('lines').innerHTML = '<div class="empty">העגלה מחכה למוצרים הראשונים שלכם.<br><br><a class="btn" href="index.html">להתחיל לקנות</a></div>';
+      document.getElementById('summary').innerHTML = '<b>סיכום הזמנה</b><div class="row"><span>פריטים</span><span>0</span></div>';
+      return;
+    }
+    document.getElementById('lines').innerHTML = ids.map(function(id){
+      var p = H.find(id); if (!p) return ''; var sum = p.price * c[id]; total += sum;
+      return '<div class="cart-line"><img src="img/p/' + id + '.jpg" alt=""><div><a href="product.html?id=' + id + '" style="font-weight:700">' + H.esc(p.name) + '</a><div style="color:var(--muted);font-size:14px">' + H.money(p.price) + ' ליחידה</div><button class="rm" data-rm="' + id + '">הסרה</button></div>' +
+        '<div class="qty"><button data-d="' + id + '" data-v="-1" aria-label="הפחתה">−</button><input value="' + c[id] + '" readonly aria-label="כמות"><button data-d="' + id + '" data-v="1" aria-label="הוספה">+</button></div>' +
+        '<b style="min-width:80px;text-align:left">' + H.money(sum) + '</b></div>';
+    }).join('');
+    var ship = total >= 500 ? 0 : 60;
+    var list = ids.map(function(id){ var p = H.find(id); return p ? '• ' + p.name + ' x' + c[id] : ''; }).join('\n');
+    document.getElementById('summary').innerHTML = '<b style="font-size:19px">סיכום הזמנה</b>' +
+      '<div class="row"><span>סכום ביניים</span><span>' + H.money(total) + '</span></div>' +
+      '<div class="row"><span>משלוח</span><span>' + (ship ? H.money(ship) : 'חינם') + '</span></div>' +
+      '<div class="row tot"><span>סה"כ</span><span>' + H.money(total + ship) + '</span></div>' +
+      '<a class="btn wa-btn" style="width:100%;justify-content:center;margin-top:14px" target="_blank" rel="noopener" href="' + H.wa('שלום, אשמח להזמין:\n' + list + '\nסה"כ משוער: ' + H.money(total + ship)) + '">' + ICONS.wa + 'שליחת ההזמנה בוואצאפ</a>' +
+      '<p class="note">משלוח חינם בהזמנה מעל ₪500. בגרסת ההדגמה ההזמנה נשלחת לצוות בוואצאפ, ובאתר המלא יתווסף תשלום מאובטח באשראי.</p>';
+  }
+  document.addEventListener('click', function(e){
+    var r = e.target.closest('[data-rm]'), d = e.target.closest('[data-d]'), c = Cart.get();
+    if (r) { delete c[r.getAttribute('data-rm')]; Cart.set(c); render(); }
+    if (d) { var id = d.getAttribute('data-d'); c[id] = (c[id] || 0) + (+d.getAttribute('data-v')); if (c[id] < 1) delete c[id]; Cart.set(c); render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
