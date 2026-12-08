@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מוצרים | טלמונים אספקה טכנית</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="page-head"><div class="wrap"><nav class="crumbs" id="crumbs" aria-label="פירורי לחם"></nav><h1 id="title">מוצרים</h1></div></div>
+  <div class="wrap cat-layout">
+    <aside class="filters" id="filters" aria-label="סינון מוצרים">
+      <div class="d-head" style="display:flex;justify-content:space-between;align-items:center"><h3 style="border:0;margin:0">סינון</h3><button class="x f-close" aria-label="סגירת סינון" style="display:none">×</button></div>
+      <div class="fg" id="fg-cat"></div>
+      <div class="fg" id="fg-sub"></div>
+      <div class="fg"><h3>טווח מחירים</h3><div class="range"><input type="number" id="pmin" placeholder="מ-₪" min="0" aria-label="מחיר מינימלי"><span>עד</span><input type="number" id="pmax" placeholder="עד ₪" min="0" aria-label="מחיר מקסימלי"></div></div>
+      <div class="fg"><label><input type="checkbox" id="onsale"> רק מוצרים במבצע</label></div>
+      <button class="btn dark" id="reset" style="width:100%;justify-content:center">ניקוי סינון</button>
+    </aside>
+    <section>
+      <div class="subtiles" id="subtiles"></div>
+      <div class="toolbar">
+        <span id="count"></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn dark f-open" id="fopen" style="padding:9px 16px">סינון</button>
+          <select id="sort" aria-label="מיון"><option value="pop">מיון: מומלצים</option><option value="low">מחיר: מהנמוך לגבוה</option><option value="high">מחיר: מהגבוה לנמוך</option><option value="name">שם המוצר</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script>
+(function(){
+  var slug = H.q('c') || 'all', subQ = H.q('s'), q = (H.q('q') || '').trim();
+  var cat = H.cat(slug);
+  var all = H.all();
+  var base, title;
+  if (q) { title = 'תוצאות חיפוש: ' + q; var t = q.toLowerCase();
+    base = all.filter(function(p){ return (p.name + ' ' + p.catName + ' ' + p.sub).toLowerCase().indexOf(t) > -1; });
+  } else if (cat) { title = cat.name; base = all.filter(function(p){ return p.cat === slug; }); }
+  else if (slug === 'sale') { title = 'מבצעים'; base = all.filter(function(p){ return p.old; }); }
+  else { title = 'כל המוצרים'; base = all; }
+  document.getElementById('title').textContent = title;
+  document.title = title + ' | טלמונים אספקה טכנית';
+  document.getElementById('crumbs').innerHTML = '<a href="index.html">דף הבית</a><span>/</span>' + (cat ? '<a href="category.html?c=' + slug + '">' + cat.name + '</a>' + (subQ ? '<span>/</span><span>' + H.esc(subQ) + '</span>' : '') : '<span>' + H.esc(title) + '</span>');
+
+  // filters
+  var subs = cat ? cat.subs.slice() : [];
+  var selSubs = subQ ? [subQ] : [];
+  var selCats = [];
+  if (cat) {
+    document.getElementById('fg-sub').innerHTML = '<h3>תת קטגוריה</h3>' + subs.map(function(s){
+      var n = base.filter(function(p){ return p.sub === s; }).length;
+      return '<label><input type="checkbox" data-sub="' + H.esc(s) + '"' + (selSubs.indexOf(s) > -1 ? ' checked' : '') + '> ' + H.esc(s) + '<span class="cnt">' + n + '</span></label>';
+    }).join('');
+    // other departments list (like cnaan sidebar)
+    document.getElementById('fg-cat').innerHTML = '<h3>מחלקות</h3>' + CATALOG.map(function(c){
+      return '<a href="category.html?c=' + c.slug + '" style="display:block;padding:4px 0;' + (c.slug === slug ? 'color:var(--orange-d);font-weight:800' : '') + '">' + c.name + '</a>';
+    }).join('');
+    // sub tiles with first product image
+    document.getElementById('subtiles').innerHTML = subs.map(function(s){
+      var ps = base.filter(function(p){ return p.sub === s; });
+      var img = ps.length ? ps[0].id : cat.img;
+      return '<a href="#" class="subtile' + (selSubs.indexOf(s) > -1 ? ' on' : '') + '" data-tile="' + H.esc(s) + '"><img src="img/p/' + img + '.jpg" alt="" loading="lazy"><span>' + H.esc(s) + '<small>' + ps.length + ' מוצרים</small></span></a>';
+    }).join('');
+  } else {
+    document.getElementById('subtiles').style.display = 'none';
+    document.getElementById('fg-cat').innerHTML = '<h3>מחלקה</h3>' + CATALOG.map(function(c){
+      var n = base.filter(function(p){ return p.cat === c.slug; }).length;
+      return n ? '<label><input type="checkbox" data-cat="' + c.slug + '"> ' + c.name + '<span class="cnt">' + n + '</span></label>' : '';
+    }).join('');
+  }
+
+  var pmin = document.getElementById('pmin'), pmax = document.getElementById('pmax'), onsale = document.getElementById('onsale'), sort = document.getElementById('sort');
+  if (slug === 'sale') { onsale.checked = true; }
+
+  function render(){
+    var list = base.filter(function(p){
+      if (selSubs.length && selSubs.indexOf(p.sub) < 0) return false;
+      if (selCats.length && selCats.indexOf(p.cat) < 0) return false;
+      if (pmin.value && p.price < +pmin.value) return false;
+      if (pmax.value && p.price > +pmax.value) return false;
+      if (onsale.checked && !p.old) return false;
+      return true;
+    });
+    var s = sort.value;
+    if (s === 'low') list.sort(function(a,b){ return a.price - b.price; });
+    if (s === 'high') list.sort(function(a,b){ return b.price - a.price; });
+    if (s === 'name') list.sort(function(a,b){ return a.name.localeCompare(b.name, 'he'); });
+    document.getElementById('count').textContent = 'מוצגים ' + list.length + ' מוצרים';
+    document.getElementById('grid').innerHTML = list.length ? list.map(H.card).join('') : '<div class="empty" style="grid-column:1/-1">לא מצאנו מוצרים מתאימים. נסו לשנות את הסינון או <a href="contact.html" style="color:var(--teal-d);font-weight:700">שאלו אותנו</a>, יש בחנות הרבה יותר.</div>';
+    document.querySelectorAll('[data-tile]').forEach(function(t){ t.classList.toggle('on', selSubs.indexOf(t.getAttribute('data-tile')) > -1); });
+    document.querySelectorAll('[data-sub]').forEach(function(c){ c.checked = selSubs.indexOf(c.getAttribute('data-sub')) > -1; });
+  }
+  document.getElementById('filters').addEventListener('change', function(e){
+    var t = e.target;
+    if (t.hasAttribute('data-sub')) { var v = t.getAttribute('data-sub'); selSubs = t.checked ? selSubs.concat(v) : selSubs.filter(function(x){ return x !== v; }); }
+    if (t.hasAttribute('data-cat')) { var c = t.getAttribute('data-cat'); selCats = t.checked ? selCats.concat(c) : selCats.filter(function(x){ return x !== c; }); }
+    render();
+  });
+  [pmin, pmax].forEach(function(i){ i.addEventListener('input', render); });
+  sort.addEventListener('change', render);
+  document.getElementById('subtiles').addEventListener('click', function(e){
+    var t = e.target.closest('[data-tile]'); if (!t) return; e.preventDefault();
+    var v = t.getAttribute('data-tile'); selSubs = (selSubs.length === 1 && selSubs[0] === v) ? [] : [v]; render();
+  });
+  document.getElementById('reset').onclick = function(){ selSubs = []; selCats = []; pmin.value = pmax.value = ''; onsale.checked = false;
+    document.querySelectorAll('[data-cat]').forEach(function(c){ c.checked = false; }); render(); };
+  var f = document.getElementById('filters'), fc = document.querySelector('.f-close');
+  document.getElementById('fopen').onclick = function(){ f.classList.add('open'); fc.style.display = 'block'; };
+  fc.onclick = function(){ f.classList.remove('open'); fc.style.display = 'none'; };
+  render();
+})();
+</script>
+</body>
+</html>

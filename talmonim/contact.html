@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>צור קשר | טלמונים אספקה טכנית</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main">
+  <div class="page-head"><div class="wrap"><nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a><span>/</span><span>צור קשר</span></nav><h1>צור קשר</h1></div></div>
+  <div class="wrap contact">
+    <div class="cbox">
+      <h2>נשמח לעזור</h2>
+      <ul class="cinfo" id="cinfo"></ul>
+      <h2 id="hours" style="margin-top:24px">שעות פתיחה</h2>
+      <table class="hours" id="hrs"></table>
+      <iframe class="map" title="מפת הגעה לטלמונים אספקה טכנית" loading="lazy" src="https://maps.google.com/maps?q=31.952127,35.1291838&z=15&output=embed"></iframe>
+    </div>
+    <div class="cbox">
+      <h2>השאירו פרטים ונחזור אליכם</h2>
+      <form class="form" id="cform">
+        <div class="two"><label>שם מלא<input name="name" required autocomplete="name"></label><label>טלפון<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label></div>
+        <label>יישוב<input name="city" autocomplete="address-level2" placeholder="טלמון, נריה, דולב..."></label>
+        <label>נושא הפנייה<select name="topic"><option>הצעת מחיר לפרויקט</option><option>שאלה על מוצר</option><option>אספקה לאתר</option><option>אחר</option></select></label>
+        <label>הודעה<textarea name="msg" rows="5" placeholder="מה אתם צריכים? אפשר לצרף רשימת מוצרים וכמויות"></textarea></label>
+        <button class="btn" type="submit" style="justify-content:center">שליחה בוואצאפ</button>
+        <p class="note">הפנייה נפתחת בוואצאפ עם כל הפרטים, ומגיעה ישירות לצוות החנות.</p>
+      </form>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/layout.js"></script>
+<script>
+(function(){
+  var B = BIZ;
+  document.getElementById('cinfo').innerHTML =
+    '<li><span class="ic">' + ICONS.phone + '</span><div><b>טלפון החנות</b><a href="tel:' + B.tel + '">' + B.phone + '</a></div></li>' +
+    '<li><span class="ic" style="background:#e7f9ee;color:#1a9e4b">' + ICONS.wa + '</span><div><b>וואצאפ</b><a href="' + H.wa('שלום, אשמח לקבל פרטים') + '" target="_blank" rel="noopener">שליחת הודעה</a></div></li>' +
+    '<li><span class="ic">' + ICONS.phone + '</span><div><b>משרד ופקס</b>' + '<a href="tel:029400131">' + B.office + '</a> · פקס ' + B.fax + '</div></li>' +
+    '<li><span class="ic">' + ICONS.mail + '</span><div><b>מייל</b><a href="mailto:' + B.email + '">' + B.email + '</a></div></li>' +
+    '<li><span class="ic">' + ICONS.pin + '</span><div><b>כתובת</b>' + B.address + '<br><a style="color:var(--teal-d);font-weight:700" target="_blank" rel="noopener" href="https://waze.com/ul?ll=' + B.lat + ',' + B.lng + '&navigate=yes">ניווט בוויז</a></div></li>';
+  document.getElementById('hrs').innerHTML = B.hours.map(function(h){ return '<tr><td>' + h[0] + '</td><td>' + h[1] + '</td></tr>'; }).join('');
+  document.getElementById('cform').addEventListener('submit', function(e){
+    e.preventDefault(); var f = e.target;
+    var t = 'פנייה מהאתר\nשם: ' + f.name.value + '\nטלפון: ' + f.phone.value + (f.city.value ? '\nיישוב: ' + f.city.value : '') + '\nנושא: ' + f.topic.value + (f.msg.value ? '\n' + f.msg.value : '');
+    window.open(H.wa(t), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
