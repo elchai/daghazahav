@@ -53,7 +53,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 23 | digital-signature-quotes | הצעת מחיר עם חתימה דיגיטלית מהנייד: איך זה עובד | הצעת מחיר חתימה דיגיטלית | informational | crazy-crm, hafakon, iruchon | done |
 | 24 | inventory-management-small-business | ניהול מלאי לעסק קטן: מתי האקסל כבר לא מספיק | תוכנה לניהול מלאי לעסק קטן | commercial | mifalon, iruchon, mitvachon | done |
 | 25 | leads-from-facebook-and-site-to-crm | קליטת לידים מפייסבוק, מהאתר ומוואצאפ למקום אחד | ניהול לידים מפייסבוק | informational | crazy-crm, dfuson | done |
-| 26 | lost-leads-follow-up | למה לידים הולכים לאיבוד ואיך עוצרים את זה | מעקב לידים | informational | crazy-crm, dfuson | todo |
+| 26 | lost-leads-follow-up | למה לידים הולכים לאיבוד ואיך עוצרים את זה | מעקב לידים | informational | crazy-crm, dfuson | done |
 | 27 | pwa-or-native-app-for-business | אפליקציה או מערכת בדפדפן לעסק: מה ההבדל ומה מתאים | אפליקציה לעסק או PWA | informational | mosachun, mishmeron | todo |
 | 28 | bill-of-materials-product-costing | עץ מוצר ותמחיר: איך יודעים כמה עולה כל מוצר באמת | תמחיר מוצר במפעל | informational | mifalon | todo |
 | 29 | shop-floor-tablet-reporting | דיווח מרצפת הייצור בטאבלט: מה צריך כדי שעובדים ישתמשו | דיווח ייצור בטאבלט | informational | mifalon | todo |
