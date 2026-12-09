@@ -24,6 +24,7 @@ export const SYSTEMS = [
   { slug: 'kehilot', live: 'https://kehilot.web.app/' },
   { slug: 'iruchon', live: 'https://iruchon.web.app/' },
   { slug: 'mifalon', live: 'https://mifalon.web.app/' },
+  { slug: 'mefitson', live: 'https://mefitson.web.app/' },
 ];
 
 const TEXT = new Set(['.html', '.js', '.css', '.json', '.webmanifest', '.svg', '.txt', '.xml']);
