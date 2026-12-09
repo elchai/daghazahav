@@ -37,6 +37,7 @@ export const SYSTEMS = [
   { slug: 'timlulon', live: 'https://timlulon.web.app/' },
   { slug: 'shraga', live: 'https://shraga.web.app/' },
   // app.html and smoov-sdk.js stay on smoovsign.com: the product itself, not mirrored.
+  { slug: 'mefitson', live: 'https://mefitson.web.app/' },
   { slug: 'smoovsign', live: 'https://smoovsign.com/', external: ['app.html', 'smoov-sdk.js'] },
 ];
 
