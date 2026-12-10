@@ -18,6 +18,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 
 | # | slug | כותרת | שאילתת יעד | intent | מאמרי מערכות לקישור | status |
 |---|------|-------|------------|--------|---------------------|--------|
+| 51 | affiliate-program-management-software | מערכת לניהול תוכנית שותפים: מי הביא את הלקוח וכמה מגיע לו | מערכת לניהול תוכנית שותפים | commercial | mefitson | done |
 | 50 | business-opening-guidance-software | מערכת לליווי יזמים בפתיחת עסק: מסלול אישי ליזם ותמונת מצב למלווה | מערכת לליווי יזמים בפתיחת עסק | commercial | atzmaon | done |
 | 49 | bit-paybox-automatic-receipts | הפקת קבלה אוטומטית מתשלומים בביט ופייבוקס: מה לבדוק לפני שבוחרים | מערכת להפקת קבלות אוטומטית מביט ופייבוקס | commercial | kablon | done |
 | 48 | digital-signature-software-for-business | מערכת לחתימה דיגיטלית על מסמכים: מה לבדוק לפני שבוחרים | מערכת לחתימה דיגיטלית על מסמכים | commercial | smoovsign | done |
