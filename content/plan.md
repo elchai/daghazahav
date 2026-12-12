@@ -55,7 +55,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 24 | inventory-management-small-business | ניהול מלאי לעסק קטן: מתי האקסל כבר לא מספיק | תוכנה לניהול מלאי לעסק קטן | commercial | mifalon, iruchon, mitvachon | done |
 | 25 | leads-from-facebook-and-site-to-crm | קליטת לידים מפייסבוק, מהאתר ומוואצאפ למקום אחד | ניהול לידים מפייסבוק | informational | crazy-crm, dfuson | done |
 | 26 | lost-leads-follow-up | למה לידים הולכים לאיבוד ואיך עוצרים את זה | מעקב לידים | informational | crazy-crm, dfuson | done |
-| 27 | pwa-or-native-app-for-business | אפליקציה או מערכת בדפדפן לעסק: מה ההבדל ומה מתאים | אפליקציה לעסק או PWA | informational | mosachun, mishmeron | todo |
+| 27 | pwa-or-native-app-for-business | אפליקציה או מערכת בדפדפן לעסק: מה ההבדל ומה מתאים | אפליקציה לעסק או PWA | informational | mosachun, mishmeron | done |
 | 28 | bill-of-materials-product-costing | עץ מוצר ותמחיר: איך יודעים כמה עולה כל מוצר באמת | תמחיר מוצר במפעל | informational | mifalon | todo |
 | 29 | shop-floor-tablet-reporting | דיווח מרצפת הייצור בטאבלט: מה צריך כדי שעובדים ישתמשו | דיווח ייצור בטאבלט | informational | mifalon | todo |
 | 30 | garage-digital-vehicle-inspection | בדיקת רכב דיגיטלית עם תמונות ללקוח | בדיקת רכב דיגיטלית | informational | mosachun | todo |
