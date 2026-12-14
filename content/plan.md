@@ -57,7 +57,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 26 | lost-leads-follow-up | למה לידים הולכים לאיבוד ואיך עוצרים את זה | מעקב לידים | informational | crazy-crm, dfuson | done |
 | 27 | pwa-or-native-app-for-business | אפליקציה או מערכת בדפדפן לעסק: מה ההבדל ומה מתאים | אפליקציה לעסק או PWA | informational | mosachun, mishmeron | done |
 | 28 | bill-of-materials-product-costing | עץ מוצר ותמחיר: איך יודעים כמה עולה כל מוצר באמת | תמחיר מוצר במפעל | informational | mifalon | done |
-| 29 | shop-floor-tablet-reporting | דיווח מרצפת הייצור בטאבלט: מה צריך כדי שעובדים ישתמשו | דיווח ייצור בטאבלט | informational | mifalon | todo |
+| 29 | shop-floor-tablet-reporting | דיווח מרצפת הייצור בטאבלט: מה צריך כדי שעובדים ישתמשו | דיווח ייצור בטאבלט | informational | mifalon | done |
 | 30 | garage-digital-vehicle-inspection | בדיקת רכב דיגיטלית עם תמונות ללקוח | בדיקת רכב דיגיטלית | informational | mosachun | todo |
 | 31 | settlement-emergency-team-management | ניהול צח"י וכיתת כוננות בישוב: רשימות, הקפצה והודעות | ניהול צח"י בישוב | informational | yishuvon, kehilot | todo |
 | 32 | residents-online-voting | הצבעה מקוונת לתושבים ולדיירים: איך עושים את זה נכון | הצבעה מקוונת לתושבים | informational | yishuvon, kehilot | todo |
