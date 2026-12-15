@@ -38,6 +38,7 @@ export const SYSTEMS = [
   { slug: 'shraga', live: 'https://shraga.web.app/' },
   // app.html and smoov-sdk.js stay on smoovsign.com: the product itself, not mirrored.
   { slug: 'mefitson', live: 'https://mefitson.web.app/' },
+  { slug: 'papiros', live: 'https://papiros.web.app/' },
   { slug: 'smoovsign', live: 'https://smoovsign.com/', external: ['app.html', 'smoov-sdk.js'] },
 ];
 
@@ -106,6 +107,8 @@ export function answersLinks(html, slug) {
 
 export function rewriteIndex(html, slug, live, external = []) {
   let out = html.split(live).join(`${ORIGIN}/${slug}/`); // canonical / og:url
+  // an app mounted at /app/ is not mirrored: the line above must not move its links to this domain
+  out = out.split(`${ORIGIN}/${slug}/app/`).join(`${live}app/`);
   for (const e of external) out = out.split(`${ORIGIN}/${slug}/${e}`).join(live + e); // pages that live only on the product domain
   if (!out.includes(MARK)) out = out.replace('</head>', `${tracking(slug)}</head>`);
   return answersLinks(out, slug);
