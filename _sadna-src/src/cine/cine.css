@@ -1,0 +1,31 @@
+.cine-bg { position: fixed; inset: 0; height: 100lvh; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s; }
+.cine-ready .cine-bg { opacity: 1; }
+.cine-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cine-side, .cine-flat { position: absolute; inset: 0; }
+.cine-flat { background: #060d1c; }
+/* צד הטקסט כהה כדי שהכותרות יישארו חדות מעל הסצנה */
+.cine-side { background: linear-gradient(to left, rgba(6, 13, 28, .92) 10%, rgba(6, 13, 28, .84) 38%, transparent 58%); }
+.cine-still { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.cine-still img { width: 100%; height: 100%; object-fit: cover; }
+.cine-page { position: relative; z-index: 1; }
+.cine-ready .cine-page > div[aria-hidden] p { -webkit-text-stroke-color: rgba(255, 201, 51, .8); }
+body.hc .cine-bg, body.hc .cine-still { display: none; }
+@media (max-width: 1023px) {
+  .cine-side { background: linear-gradient(to top, rgba(6, 13, 28, .94) 24%, rgba(6, 13, 28, .74) 44%, transparent 64%); }
+  .cine-still .cine-side { background: rgba(6, 13, 28, .6); }
+}
+@media (min-width: 1024px) {
+  .cine-stage { perspective: 1500px; }
+  .cine-tilt { transition: transform .25s ease-out; }
+  .cine-on .cine-tilt, .cine-on .cine-tilt > div { transform-style: preserve-3d; }
+  .cine-on .cine-tilt > div > .z-10 { transform: translateZ(64px); }
+  /* סקשנים של תוכן נכנסים ויוצאים בעומק. במרכז המסך הם ישרים לגמרי */
+  @supports (animation-timeline: view()) {
+    .cine-on main > section:not(#top, #story, #contact) > div { animation: cine-depth linear both; animation-timeline: view(); }
+  }
+}
+@keyframes cine-depth {
+  0% { transform: perspective(1600px) translateY(70px) rotateX(11deg) scale(.93); }
+  30%, 72% { transform: perspective(1600px) translateY(0) rotateX(0deg) scale(1); }
+  100% { transform: perspective(1600px) translateY(-50px) rotateX(-9deg) scale(.94); }
+}

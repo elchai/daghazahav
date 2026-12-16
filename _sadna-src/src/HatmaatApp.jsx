@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   CalendarDays, CheckCircle2, ArrowLeft, PlayCircle, Play, ShieldCheck, Presentation, UserCheck, Bot, Plug, ListChecks,
   FileText, Phone, Send, Loader2, AlertCircle, Building2, Clock,
@@ -9,6 +9,8 @@ import { HeroVisual } from './components/HeroVisual.jsx';
 import { bindPrepositions } from './lib/nb.js';
 import { postLead, trackLead, validPhone, validEmail, ERR_MSG } from './lib/lead.js';
 import FAQ from './hatmaat-faq.json';
+import { canCine, CineBackdrop, HeroStill, PauseButton, Story, Tilt } from './cine/Cine.jsx';
+import './cine/cine.css';
 
 const BRAND = { name: 'דג הזהב', slogan: 'הטמעת AI בארגונים' };
 const WA_TEXT = 'היי אלחי, אשמח לשמוע על הטמעת AI בארגון שלנו';
@@ -80,13 +82,15 @@ const CHIPS = [
 
 const Check = ({ size = 18, className = '' }) => <CheckCircle2 size={size} strokeWidth={STROKE} className={`shrink-0 text-aqua ${className}`} />;
 
-function Hero() {
+function Hero({ cine, paused, onPause }) {
   return (
     <section id="top" className="relative overflow-hidden px-5 pb-24 pt-28 text-white sm:pt-36">
+      {!cine && <HeroStill />}
       <div className="grid-bg pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute -top-40 start-1/4 h-[560px] w-[560px] rounded-full bg-aqua/10 blur-[130px]" />
       <div className="pointer-events-none absolute -bottom-40 end-0 h-[460px] w-[460px] rounded-full bg-brand-500/25 blur-[130px]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.04fr]">
+        <div>
         <HeroText
           tag="לחברות ולרשויות מ-5 עובדים"
           l1="הטמעת AI בארגון"
@@ -98,7 +102,9 @@ function Hero() {
           </>}
           ticks={['ספק משרד הביטחון', 'מעל 400 מערכות ואתרים', 'במשרד שלכם או בזום'].map((t) => <li key={t} className="flex items-center gap-1.5"><Check size={17} />{t}</li>)}
         />
-        <HeroVisual crm={CRM} chat={CHAT} chips={CHIPS} />
+        {cine && <PauseButton paused={paused} onToggle={onPause} />}
+        </div>
+        <Tilt on={cine && !paused}><HeroVisual crm={CRM} chat={CHAT} chips={CHIPS} /></Tilt>
       </div>
     </section>
   );
@@ -293,14 +299,21 @@ function ContactForm({ track, setTrack }) {
 
 export default function HatmaatApp() {
   const [track, setTrack] = useState(UNSURE);
+  const [cine, setCine] = useState(canCine);
+  const [paused, setPaused] = useState(false);
+  const fail = useCallback(() => setCine(false), []);
+  useEffect(() => { document.documentElement.classList.toggle('cine-on', cine && !paused); }, [cine, paused]);
   useEffect(() => bindPrepositions(document.getElementById('root')), []);
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-aqua focus:px-4 focus:py-2 focus:font-bold focus:text-night">דלגו לתוכן הראשי</a>
       <Header nav={NAV} brand={BRAND} waText={WA_TEXT} cta={{ href: '#contact', label: 'שיחת אבחון', icon: CalendarDays }} />
+      <CineBackdrop on={cine} paused={paused} onFail={fail} />
+      <div className="cine-page">
       <main id="main">
-        <Hero />
+        <Hero cine={cine} paused={paused} onPause={() => setPaused((v) => !v)} />
         <Marquee words={WORDS} />
+        <Story on={cine} />
         <BigStats label="דג הזהב במספרים" items={STATS} />
         <Results />
         <Tracks onPick={setTrack} />
@@ -324,6 +337,7 @@ export default function HatmaatApp() {
       </main>
       <Wordmark name={BRAND.name} />
       <Footer brand={BRAND} links={[['/', 'לאתר דג הזהב'], ['/shraga/', 'שרגא'], ['/ai/', 'סדנאות AI']]} />
+      </div>
       <Floating waText={WA_TEXT} />
     </>
   );
