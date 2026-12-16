@@ -56,7 +56,7 @@ export async function prerender(slugs) {
     for (const slug of slugs) {
       const file = path.join(ROOT, slug, 'index.html');
       if (!fs.existsSync(file)) { out.push({ slug, error: 'no index.html' }); continue; }
-      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
       await page.route(/googletagmanager|google-analytics|googleadservices|doubleclick|facebook|connect\.facebook/, (r) => r.abort());
       await page.goto(`${base}/${slug}/`, { waitUntil: 'networkidle' });
       for (let y = 0; y < 40000; y += 700) {
