@@ -17,6 +17,7 @@ export default defineConfig({
         sadna: resolve(import.meta.dirname, 'sadna/index.html'),
         hatama: resolve(import.meta.dirname, 'sadna/hatama/index.html'),
         webinar: resolve(import.meta.dirname, 'webinar/index.html'),
+        hatmaatAi: resolve(import.meta.dirname, 'hatmaat-ai/index.html'),
       },
     },
   },

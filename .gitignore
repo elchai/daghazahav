@@ -1,3 +1,4 @@
 node_modules/
 .env
 _sadna-src/dist/
+_sadna-src/preview/

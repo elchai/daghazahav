@@ -13,20 +13,20 @@ export const WA = wa('היי אלחי, אני רוצה לשמוע על סדנת 
 export const LOGO = '/favicon-512.png?v=8';
 
 // הלוגו בסרגל: הסמל של דג הזהב ושם הסדנה, כמו נהגון ושרגא
-export function Logo() {
+export function Logo({ name = NAME, slogan = SLOGAN }) {
   return (
     <span className="flex min-w-0 items-center gap-2.5">
       <img src={LOGO} width="42" height="42" alt="" className="h-[42px] w-[42px] shrink-0 rounded-xl" />
       <span className="flex min-w-0 flex-col leading-tight">
-        <span className="text-xl font-black text-white sm:text-2xl">{NAME}</span>
-        <span className="truncate text-[10.5px] font-medium text-white/60 sm:text-xs">{SLOGAN}</span>
+        <span className="text-xl font-black text-white sm:text-2xl">{name}</span>
+        <span className="truncate text-[10.5px] font-medium text-white/60 sm:text-xs">{slogan}</span>
       </span>
     </span>
   );
 }
 
 // סרגל עליון צף בצורת גלולת זכוכית
-export function Header({ nav, cta }) {
+export function Header({ nav, cta, brand = {}, waText }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
@@ -40,7 +40,7 @@ export function Header({ nav, cta }) {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div className={`mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border backdrop-blur-xl transition duration-300 ${scrolled || open ? 'border-white/15 bg-night/85 shadow-[0_16px_44px_-18px_rgba(0,0,0,.85)]' : 'border-white/10 bg-night/55'}`}>
         <div className="flex h-16 items-center justify-between gap-3 px-3 sm:ps-4">
-          <a href="/" aria-label="דג הזהב, לדף הבית"><Logo /></a>
+          <a href="/" aria-label="דג הזהב, לדף הבית"><Logo {...brand} /></a>
           <nav aria-label="ראשי" className="hidden items-center gap-6 lg:flex">
             {nav.map(([h, l]) => <a key={h} href={h} className="whitespace-nowrap font-medium text-white/70 transition hover:text-aqua">{l}</a>)}
           </nav>
@@ -57,7 +57,7 @@ export function Header({ nav, cta }) {
               <div className="grid gap-1 px-4 py-4">
                 {nav.map(([h, l]) => <a key={h} href={h} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-medium text-white/80 hover:bg-white/10">{l}</a>)}
                 <a href={href} {...attrs} onClick={() => setOpen(false)} className="btn-cta mt-2 !py-3"><CtaIcon size={18} strokeWidth={STROKE} />{label}</a>
-                <a href={WA} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="btn mt-1 bg-[#25d366] !py-3 text-white hover:bg-[#1fb957]"><WhatsAppIcon size={19} />שאלה קצרה בוואצאפ</a>
+                <a href={waText ? wa(waText) : WA} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="btn mt-1 bg-[#25d366] !py-3 text-white hover:bg-[#1fb957]"><WhatsAppIcon size={19} />שאלה קצרה בוואצאפ</a>
               </div>
             </motion.nav>
           )}
@@ -211,21 +211,21 @@ export function JoinBlock({ id, children, side }) {
 }
 
 // כיתוב ענק בסוף העמוד, כמו חתימה
-export function Wordmark() {
+export function Wordmark({ name = NAME }) {
   return (
     <div className="overflow-hidden px-5 pb-6 pt-14" aria-hidden="true">
-      <p className="select-none whitespace-nowrap text-center text-[17vw] font-black leading-[0.9] text-transparent [-webkit-text-stroke:1.5px_rgba(255,201,51,.38)] sm:text-[13vw]">{NAME}</p>
+      <p className="select-none whitespace-nowrap text-center text-[17vw] font-black leading-[0.9] text-transparent [-webkit-text-stroke:1.5px_rgba(255,201,51,.38)] sm:text-[13vw]">{name}</p>
     </div>
   );
 }
 
-export function Footer({ links }) {
+export function Footer({ links, brand = {} }) {
   return (
     <footer className="border-t border-white/10 bg-night/80 px-5 pb-28 pt-10 text-white/70 sm:pb-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center sm:flex-row sm:flex-wrap sm:justify-between sm:text-start">
         <div className="flex items-center gap-3">
           <img src={LOGO} alt="" className="h-11 w-11 rounded-xl" width="44" height="44" />
-          <div className="text-start"><p className="font-black text-white">{NAME}</p><p className="text-sm">{SLOGAN}</p></div>
+          <div className="text-start"><p className="font-black text-white">{brand.name || NAME}</p><p className="text-sm">{brand.slogan || SLOGAN}</p></div>
         </div>
         <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
           {links.map(([h, l]) => <a key={h} className="hover:text-white" href={h}>{l}</a>)}
@@ -258,13 +258,13 @@ export function Floating({ waText }) {
   const btn = 'flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100';
   return (
     <>
-      <a href={waText ? wa(waText) : WA} target="_blank" rel="noopener" aria-label="וואצאפ" className="fixed bottom-3 end-3 z-50 grid h-11 w-11 place-items-center rounded-full bg-[#25d366] text-white shadow-lift transition hover:scale-110 sm:bottom-5 sm:end-5 sm:h-14 sm:w-14">
-        <WhatsAppIcon size={26} className="sm:h-[30px] sm:w-[30px]" />
+      <a href={waText ? wa(waText) : WA} target="_blank" rel="noopener" aria-label="וואצאפ" className="fixed bottom-3 end-3 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white shadow-lift transition hover:scale-110 sm:bottom-5 sm:end-5">
+        <WhatsAppIcon size={30} />
       </a>
       <div className="fixed bottom-3 start-3 z-50 sm:bottom-5 sm:start-5">
-        <button type="button" aria-label="אפשרויות נגישות" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="grid h-11 w-11 place-items-center rounded-full bg-[#1d4fa3] text-white shadow-lift ring-2 ring-white/70 transition hover:scale-110 hover:bg-[#173f84] sm:h-14 sm:w-14"><Accessibility size={24} strokeWidth={STROKE} /></button>
+        <button type="button" aria-label="אפשרויות נגישות" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="grid h-14 w-14 place-items-center rounded-full bg-[#1d4fa3] text-white shadow-lift ring-2 ring-white/70 transition hover:scale-110 hover:bg-[#173f84]"><Accessibility size={28} strokeWidth={STROKE} /></button>
         {open && (
-          <div role="group" aria-label="נגישות" className="absolute bottom-14 start-0 grid w-52 gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-slate-800 shadow-lift sm:bottom-16">
+          <div role="group" aria-label="נגישות" className="absolute bottom-16 start-0 grid w-52 gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-slate-800 shadow-lift">
             <button type="button" className={btn} onClick={() => setSize((s) => Math.min(150, s + 10))}><ZoomIn size={17} strokeWidth={STROKE} />הגדלת טקסט</button>
             <button type="button" className={btn} onClick={() => setSize((s) => Math.max(80, s - 10))}><ZoomOut size={17} strokeWidth={STROKE} />הקטנת טקסט</button>
             <button type="button" className={btn} aria-pressed={hc} onClick={() => setHc((v) => !v)}><Contrast size={17} strokeWidth={STROKE} />ניגודיות גבוהה</button>

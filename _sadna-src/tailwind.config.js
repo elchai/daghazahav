@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 // אותה תבנית כמו נהגון ושרגא. הצבעים: הכחול הכהה של דג הזהב ומבטא צהוב (כמו שרגא)
 export default {
-  content: ['./sadna/**/*.html', './webinar/**/*.html', './src/**/*.{js,jsx}'],
+  content: ['./sadna/**/*.html', './webinar/**/*.html', './hatmaat-ai/**/*.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: { sans: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'] },

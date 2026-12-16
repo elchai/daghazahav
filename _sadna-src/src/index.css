@@ -10,6 +10,7 @@
     background: radial-gradient(120% 70% at 50% 0%, #12325e 0%, #0a1830 42%, #060d1c 100%) #060d1c;
     background-attachment: fixed;
   }
+  #root { overflow-x: clip; }
   h1, h2, h3, p, li, summary, label, figcaption { text-wrap: balance; }
   :focus-visible { outline: 3px solid #ffc933; outline-offset: 3px; border-radius: 8px; }
   select { color-scheme: dark; }
