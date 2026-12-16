@@ -170,9 +170,9 @@ h1 em{font-style:normal;color:var(--amber-t);display:block}
 .q figcaption{font-size:13px;font-weight:700;color:var(--amber-t)}
 /* 9 */
 .formc{background:#fff;color:var(--ink);border-radius:24px;padding:32px}
-.formc .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:14px;margin-bottom:14px}
+.formc .hd{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;border-bottom:1px solid #e2e8f0;padding-bottom:14px;margin-bottom:14px}
 .formc .k{font-size:13px;font-weight:700;color:#b45309}
-.formc h2{font-size:32px;line-height:1.2;font-weight:900;margin-top:4px}
+.formc h2{grid-column:1/-1;font-size:32px;line-height:1.2;font-weight:900;white-space:nowrap}
 .tel{display:inline-flex;align-items:center;gap:8px;background:#eff4f9;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
 .f label{font-size:13px;font-weight:700;display:block}
@@ -271,7 +271,7 @@ html:not(.js) .x,html:not(.js) .go{display:none}
   .dots button{padding:6px 2px}.dots button::before{width:7px;height:7px}.dots button[aria-current]::before{width:18px}
   .faq{padding:12px}.faq-c{padding:22px 16px}
 }
-@media(max-width:720px){#dz-a11y-btn{right:auto!important;left:10px!important}#dz-a11y-panel{right:auto!important;left:10px!important}.formc .hd{flex-wrap:wrap}.formc h2{white-space:nowrap}}
+@media(max-width:720px){#dz-a11y-btn{right:auto!important;left:10px!important}#dz-a11y-panel{right:auto!important;left:10px!important}}
 @media(max-width:380px){.tb{padding:0 8px;font-size:12.5px}.brand .sq{display:none}.dots button{padding:6px 1.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -286,7 +286,7 @@ html:not(.js) .x,html:not(.js) .go{display:none}
   </a>
   <div class="acts">
     <button class="tb tb-s" type="button" id="faqOpen" aria-haspopup="dialog">שאלות</button>
-    <a class="tb tb-g" data-wa href="https://wa.me/972542012000?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%9C%D7%97%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%9E%D7%A2%D7%AA%20AI%20%D7%91%D7%90%D7%A8%D7%92%D7%95%D7%9F" target="_blank" rel="noopener">וואצאפ</a>
+    <a class="tb tb-g" data-wa href="https://wa.me/972542012000?text=%D7%94%D7%99%20%D7%90%D7%9C%D7%97%D7%99%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%9E%D7%94%20%D7%90%D7%AA%D7%94%20%D7%9E%D7%A6%D7%99%D7%A2%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%A9%D7%99%D7%97%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%98%D7%9E%D7%A2%D7%94%20%D7%90%D7%95%20%D7%94%D7%93%D7%A8%D7%9B%D7%94%20%D7%A9%D7%9C%20Ai%20%D7%9C%D7%90%D7%A8%D7%92%D7%95%D7%9F%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener">וואצאפ</a>
     <a class="tb tb-a" href="#9" data-go="9">אבחון</a>
   </div>
 </header>
@@ -430,8 +430,9 @@ html:not(.js) .x,html:not(.js) .go{display:none}
   <div class="in w-3">
     <div class="formc" id="formc">
       <div class="hd">
-        <div><p class="k">09 בואו נתחיל</p><h2>תיאום שיחת אבחון</h2></div>
+        <p class="k">09 בואו נתחיל</p>
         <a class="tel" href="tel:+972542012000" aria-label="חיוג 054-2012000"><bdi dir="ltr">054-2012000</bdi><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+        <h2>תיאום שיחת אבחון</h2>
       </div>
       <form class="f" id="lead" novalidate>
         <label>שם מלא *<input name="name" autocomplete="name" required maxlength="80" placeholder="לדוגמה: דניאל כהן"></label>
@@ -444,7 +445,7 @@ html:not(.js) .x,html:not(.js) .go{display:none}
         <p class="err full" id="err" role="alert"></p>
         <div class="send full">
           <button class="btn btn-a" type="submit">שלח פרטים לשיחת אבחון <span aria-hidden="true">←</span></button>
-          <a class="btn btn-g" data-wa href="https://wa.me/972542012000?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%9C%D7%97%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%9E%D7%A2%D7%AA%20AI" target="_blank" rel="noopener">וואצאפ ישיר</a>
+          <a class="btn btn-g" data-wa href="https://wa.me/972542012000?text=%D7%94%D7%99%20%D7%90%D7%9C%D7%97%D7%99%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%9E%D7%94%20%D7%90%D7%AA%D7%94%20%D7%9E%D7%A6%D7%99%D7%A2%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%AA%D7%9A%20%D7%A9%D7%99%D7%97%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%94%D7%98%D7%9E%D7%A2%D7%94%20%D7%90%D7%95%20%D7%94%D7%93%D7%A8%D7%9B%D7%94%20%D7%A9%D7%9C%20Ai%20%D7%9C%D7%90%D7%A8%D7%92%D7%95%D7%9F%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener">וואצאפ ישיר</a>
         </div>
         <p class="priv full">הפרטים ישמשו לחזרה אליכם לפי <a href="/privacy.html">מדיניות הפרטיות</a>.</p>
       </form>
@@ -620,23 +621,30 @@ html:not(.js) .x,html:not(.js) .go{display:none}
   $('faqGo').addEventListener('click', function () { closeFaq(); go(N - 1, true); });
   faq.addEventListener('mousedown', function (e) { if (e.target === faq) closeFaq(true); });
 
-  // WhatsApp clicks: same conversion as the rest of the site, once per visit.
-  var waSent = false;
+  // WhatsApp clicks: same conversion as the rest of the site.
   document.addEventListener('click', function (e) {
-    if (waSent || !(e.target.closest && e.target.closest('[data-wa]'))) return;
-    waSent = true;
+    if (!(e.target.closest && e.target.closest('[data-wa]'))) return;
     try {
       gtag('event', 'cta_whatsapp_click', { send_to: 'G-4LJ0HYEW9L', system: 'ai', transport_type: 'beacon' });
       gtag('event', 'conversion', { send_to: 'AW-1038551960/-Da-CLOW780aEJiXnO8D' });
     } catch (err) { /* ignore */ }
   });
 
-  // Lead form: goes straight to CRAZY CRM, like the other landing pages.
-  var LEAD_URL = 'https://us-central1-crazy-crm.cloudfunctions.net/submitLandingLead';
+  // Lead form: Formspree (mail) and Make in parallel, one of them accepting is enough. Make passes the lead to
+  // siteLeadRelay, which saves it in CRAZY CRM, alerts the leads group and answers on WhatsApp from Elchai's
+  // number. The relay reads the last line ("מקור: ...") to know the page and its campaign parameters.
+  var FORMSPREE = 'https://formspree.io/f/xykvglpz';
+  var MAKE = 'https://hook.eu1.make.com/ntxl6uxnyqka3rb7qos0rd4epetufha7';
+  function post(url, opts) {
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    opts.method = 'POST'; opts.signal = ctrl.signal; opts.keepalive = true;
+    return fetch(url, opts).then(function (r) { if (!r.ok) throw new Error('lead ' + r.status); })
+      .finally(function () { clearTimeout(timer); });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements, err = $('err'), btn = form.querySelector('[type=submit]');
-    if (btn.disabled) return;
+    if (btn.disabled || f.website.value) return;
     var phone = f.phone.value.replace(/\D/g, '').replace(/^972/, '0');
     function bad(el, msg) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg; el.focus(); }
     ['name', 'phone', 'org', 'size'].forEach(function (k) { f[k].removeAttribute('aria-invalid'); });
@@ -646,30 +654,30 @@ html:not(.js) .x,html:not(.js) .go{display:none}
     if (!/^05\d{8}$/.test(phone)) return bad(f.phone, 'מספר הטלפון צריך להתחיל ב-05 ולהכיל 10 ספרות');
     if (!org) return bad(f.org, 'נא למלא את שם הארגון');
     if (!f.size.value) return bad(f.size, 'נא לבחור את גודל הצוות');
-    var body = {
-      name: name, phone: phone, email: '', source: 'ai', _hp: f.website.value,
-      message: ['פנייה מעמוד הטמעת AI', 'ארגון: ' + org, 'גודל צוות: ' + f.size.value, 'מסלול: ' + f.track.value].concat(f.notes.value.trim() ? ['אתגר מרכזי: ' + f.notes.value.trim()] : []).join('\n')
-    };
-    var qs = new URLSearchParams(location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) { if (qs.get(k)) body[k] = qs.get(k); });
+    var notes = f.notes.value.trim(), source = 'daghazahav.com/ai' + location.search;
+    var lead = { name: name, phone: phone, org: org, team_size: f.size.value, interest: f.track.value, source: source };
+    lead.message = ['ארגון: ' + org.replace(/\|/g, '/'), 'גודל צוות: ' + lead.team_size, 'מסלול: ' + lead.interest]
+      .concat(notes ? ['אתגר מרכזי: ' + notes] : []).join(' | ') + '\nמקור: ' + source;
+    var data = new FormData();
+    Object.keys(lead).forEach(function (k) { data.append(k, lead[k]); });
     btn.disabled = true;
-    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 15000);
-    fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal })
-      .then(function (r) {
-        if (!r.ok) throw new Error('lead ' + r.status);
+    Promise.any([
+      post(FORMSPREE, { headers: { Accept: 'application/json' }, body: data }),
+      post(MAKE, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+    ])
+      .then(function () {
         try {
           gtag('event', 'generate_lead', { send_to: 'G-4LJ0HYEW9L', source: 'ai' });
           gtag('event', 'conversion', { send_to: 'AW-1038551960/lKm_CN30uswaEJiXnO8D' });
         } catch (x) { /* ignore */ }
         var box = document.createElement('div');
         box.className = 'ok';
-        box.innerHTML = '<h2 tabindex="-1"></h2><p>קיבלתי את&nbsp;הפרטים ואחזור אליכם לתיאום שיחת האבחון.</p>';
+        box.innerHTML = '<h2 tabindex="-1"></h2><p>קיבלתי את&nbsp;הפרטים ואחזור אליכם בוואצאפ לתיאום שיחת האבחון.</p>';
         box.querySelector('h2').textContent = 'תודה ' + name.split(/\s+/)[0] + '!';
         $('formc').replaceChildren(box);
         box.querySelector('h2').focus();
       })
-      .catch(function () { btn.disabled = false; err.textContent = 'השליחה נתקעה בדרך. נסו שוב בעוד רגע או כתבו לי בוואצאפ 054-2012000.'; })
-      .finally(function () { clearTimeout(timer); });
+      .catch(function () { btn.disabled = false; err.textContent = 'השליחה נתקעה בדרך. נסו שוב בעוד רגע או כתבו לי בוואצאפ 054-2012000.'; });
   });
 
   go(0);
