@@ -60,7 +60,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 28 | bill-of-materials-product-costing | עץ מוצר ותמחיר: איך יודעים כמה עולה כל מוצר באמת | תמחיר מוצר במפעל | informational | mifalon | done |
 | 29 | shop-floor-tablet-reporting | דיווח מרצפת הייצור בטאבלט: מה צריך כדי שעובדים ישתמשו | דיווח ייצור בטאבלט | informational | mifalon | done |
 | 30 | garage-digital-vehicle-inspection | בדיקת רכב דיגיטלית עם תמונות ללקוח | בדיקת רכב דיגיטלית | informational | mosachun | done |
-| 31 | settlement-emergency-team-management | ניהול צח"י וכיתת כוננות בישוב: רשימות, הקפצה והודעות | ניהול צח"י בישוב | informational | yishuvon, kehilot | todo |
+| 31 | settlement-emergency-team-management | ניהול צח"י וכיתת כוננות בישוב: רשימות, הקפצה והודעות | ניהול צח"י בישוב | informational | yishuvon, kehilot | done |
 | 32 | residents-online-voting | הצבעה מקוונת לתושבים ולדיירים: איך עושים את זה נכון | הצבעה מקוונת לתושבים | informational | yishuvon, kehilot | todo |
 | 33 | settlement-fees-collection | גביית דמי ועד בישוב: איך מסדרים חיובים ותזכורות | גביית דמי ועד | informational | yishuvon | todo |
 | 34 | guard-patrol-qr-nfc | סיורי שמירה עם נקודות ביקורת QR ו-NFC | מערכת סיורים לשומרים | informational | mishmeron | todo |
