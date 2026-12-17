@@ -57,3 +57,79 @@ body.en .hero-sub { letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   .svc:hover, .tech-item:hover, .val:hover, .btn-p:hover { transform: none; }
 }
+
+/* ── Impeccable pass (17.12.2026): defects found on the rendered page ── */
+
+/* 8. Footer: the links per industry were near-black on navy (1.03:1), so nobody could see them */
+footer .dz-niche { max-width: 980px; margin: 14px auto 0 !important; padding: 14px 20px 0; border-top: 1px solid rgba(169,179,201,.16); opacity: 1 !important; gap: 2px 4px; }
+footer .dz-niche a { color: #a9b3c9 !important; text-decoration: none; padding: 2px 0; }
+footer .dz-niche a:hover, footer .foot-phone:hover, .kd-answers a:hover { color: #fff !important; text-decoration: underline; text-underline-offset: 4px; }
+.foot-logo { background: none; -webkit-text-fill-color: currentColor; color: #FBBA35; font-weight: 600; }
+@media (max-width: 768px) {
+  .foot-in { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 20px; }
+  .foot-in .foot-logo, .foot-in .foot-copy { flex: 0 0 100%; }
+  footer .foot-phone { padding: 5px 0; }
+  footer .foot-in a[aria-label] { min-width: 44px; min-height: 44px; }
+  footer { padding-bottom: 104px; } /* room for the floating buttons under the last link */
+}
+
+/* 9. One primary-button blue across the light sections (nav, founder, form) */
+.nav-cta, .btn-p, .btn-send { background: linear-gradient(180deg, #2a63c4, #1d4fa3) !important; }
+.hero .btn-p { background: linear-gradient(135deg, #2fb8ff 0%, #1f6fe5 100%) !important; }
+.btn-send, .btn-send:hover { box-shadow: 0 10px 22px -12px rgba(17,26,46,.5); }
+.founder-more a { color: #06708e !important; }
+.story-role { color: #06708e; }
+
+/* 10. Testimonials: the slider follows the reading direction, so do its arrows and dots */
+.test-slider, .test-dots { direction: inherit; }
+.test-arrow-prev { right: auto; left: auto; inset-inline-start: -22px; }
+.test-arrow-next { right: auto; left: auto; inset-inline-end: -22px; }
+html[dir="ltr"] .test-arrow svg { transform: scaleX(-1); }
+.test-arrow:hover { background: #1d4fa3; border-color: #1d4fa3; color: #fff; box-shadow: none; }
+.test-dot, .test-dot:hover, .test-dot.active { background-clip: content-box; }
+.test-dot.active { padding: 5px; }
+.test-dot:hover:not(.active) { background-color: #7c879e; }
+.google-badge-label { letter-spacing: 0; }
+@media (max-width: 760px) {
+  /* beside the dots instead of on top of the quote */
+  .test-slider .test-arrow, .test-slider-stories .test-arrow { top: auto; bottom: -10px; transform: none; width: 44px; height: 44px; }
+  .test-slider .test-arrow-prev { inset-inline-start: calc(50% - 110px); }
+  .test-slider .test-arrow-next { inset-inline-end: calc(50% - 110px); }
+}
+
+/* 11. System cards: one long description no longer stretches every card in the row.
+   "הצג את כל המערכות" still shows every description in full. */
+.proj-grid.dz-row .proj-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+/* 12. Type: tool names in the site font at a readable size, About copy as two clear paragraphs */
+.t-name { font-family: 'Heebo', sans-serif; font-size: .9rem; font-weight: 600; letter-spacing: 0; }
+.about .about-grid .rev > p { color: var(--dim); font-size: 1.05rem; line-height: 1.75; text-wrap: pretty; max-width: 60ch; }
+.about .about-grid .rev > p + p { margin-top: 12px; }
+@media (max-width: 768px) { .hero .hero-stat span { font-size: .8rem; } }
+
+/* 13. Founder photo: the crop at the knee and the stool dissolves instead of ending in a hard line */
+.founder-photo img {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 14%), linear-gradient(to left, transparent, #000 6%);
+  mask-image: linear-gradient(to top, transparent, #000 14%), linear-gradient(to left, transparent, #000 6%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@media (max-width: 768px) { .founder-more { margin-inline-start: 0 !important; display: block !important; } }
+
+/* 14. Keyboard and browser surfaces */
+.nav-links a:not(.nav-cta) { padding-block: 6px; }
+:where(a, button, summary, input, textarea):focus-visible { outline: 3px solid #1d4fa3; outline-offset: 3px; }
+footer a:focus-visible { outline-color: #8fe0ff; }
+.lp-card:focus { outline: none; }
+::selection { background: #1d4fa3; color: #fff; }
+input, textarea { caret-color: #1d4fa3; }
+
+/* 15. On phones the floating buttons covered the contact form fields */
+@media (max-width: 768px) {
+  .fab-wa, #dz-top { transition: opacity .2s, visibility .2s; }
+  .form-in-view .fab-wa, .form-in-view #dz-top { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+/* 16. Dialog buttons: white text needs a darker ground (was 1.8:1 on cyan and 2:1 on the light green) */
+.sm-zoom-cta, .sm-zoom-cta:hover { background: linear-gradient(180deg, #2a63c4, #1d4fa3); box-shadow: 0 10px 22px -12px rgba(17,26,46,.5); }
+.lp-wa, .sm-cta:not(.sm-zoom-cta) { background: #12874a; }
+.lp-wa:hover, .sm-cta:not(.sm-zoom-cta):hover { background: #0f7440; }
