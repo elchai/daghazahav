@@ -527,8 +527,9 @@ footer {
 .foot-phone:hover { color:var(--cyan); }
 
 /* ── REVEAL ── */
-.rev { opacity:0; transform:translateY(28px); transition:opacity 0.6s ease,transform 0.6s ease; }
-.rev.vis { opacity:1; transform:translateY(0); }
+.js .rev { opacity:0; transform:translateY(16px); transition:opacity 0.5s cubic-bezier(.22,1,.36,1),transform 0.5s cubic-bezier(.22,1,.36,1); }
+.js .rev.vis { opacity:1; transform:translateY(0); } /* keeps its own layer above the gears */
+@media (prefers-reduced-motion: reduce) { .js .rev { opacity:1; transform:translateY(0); transition:none; } }
 .d1 { transition-delay:0.1s; } .d2 { transition-delay:0.2s; } .d3 { transition-delay:0.3s; } .d4 { transition-delay:0.4s; }
 
 /* ── RESPONSIVE ── */
@@ -766,12 +767,12 @@ body.en .foot-phone { direction:ltr; }
     <button class="sm-close" id="smClose" onclick="closeSuccess()" aria-label="סגור" data-en-aria="Close">✕</button>
     <div class="sm-check" aria-hidden="true">✓</div>
     <h2 id="smTitle" data-en="Your message was sent">הטופס נשלח בהצלחה</h2>
-    <p class="sm-sub sm-default" data-en="We received your request. You can also continue directly on WhatsApp:">פנייתך התקבלה. אפשר גם להמשיך ישירות ב-WhatsApp:</p>
+    <p class="sm-sub sm-default" data-en="We received your request. You can also continue directly on WhatsApp:">פנייתך התקבלה. אפשר גם להמשיך ישירות בוואצאפ:</p>
     <p class="sm-sub sm-zoom" data-en="Your details were received. Now pick a time for the call:">הפרטים התקבלו. עכשיו בוחרים מועד לשיחה:</p>
     <a id="smZoom" href="https://cal.com/elchai/zoom40" target="_blank" rel="noopener" class="sm-cta sm-zoom-cta sm-zoom" onclick="trackZoomBooking();closeSuccess()" data-en="Pick a time for Zoom">לבחירת מועד לזום</a>
     <a id="smLink" href="#" target="_blank" rel="noopener noreferrer" class="sm-cta" onclick="trackWhatsApp('form_followup');closeSuccess()" data-en="<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true' style='vertical-align:-5px;margin-left:8px;'><path fill='currentColor' d='M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.2-.6.2-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.9-2.1-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.2 2.9.1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z'/><path fill='currentColor' d='M20.5 3.5C18.3 1.2 15.3 0 12.1 0 5.5 0 .1 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.6 1.4 5.5 1.4h.1c6.6 0 12-5.4 12.1-12 0-3.2-1.2-6.2-3.4-8.4zm-8.4 18.3c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9.9-3.5-.2-.4c-1-1.5-1.4-3.3-1.4-5.1 0-5.4 4.5-9.9 9.9-9.9 2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.4 2.9 7 0 5.6-4.5 10-9.9 10z'/></svg> Open WhatsApp">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="vertical-align:-5px;margin-left:8px;"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.4-.2-.6.2-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.9-2.1-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.2 2.9.1.2 2 3.1 4.9 4.4.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path fill="currentColor" d="M20.5 3.5C18.3 1.2 15.3 0 12.1 0 5.5 0 .1 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.7.9 3.6 1.4 5.5 1.4h.1c6.6 0 12-5.4 12.1-12 0-3.2-1.2-6.2-3.4-8.4zm-8.4 18.3c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.6.9.9-3.5-.2-.4c-1-1.5-1.4-3.3-1.4-5.1 0-5.4 4.5-9.9 9.9-9.9 2.6 0 5.1 1 7 2.9 1.9 1.9 2.9 4.4 2.9 7 0 5.6-4.5 10-9.9 10z"/></svg>
-      פתח WhatsApp
+      פתחו שיחה בוואצאפ
     </a>
   </div>
 </div>
@@ -1358,11 +1359,11 @@ body.en .foot-phone { direction:ltr; }
       <div class="rev">
         <span class="tag" data-en="About Us">מי אנחנו</span>
         <h2 class="sec-title" data-en="Building systems <span class='grad'>that work for you</span>">בונים מערכות <span class="grad">שעובדות בשבילך</span></h2>
-        <p data-en="DAGHAZAHAV,<br>led by Elchai Fine, Major (Res.),<br>specializes in building advanced management systems, with a focus on the defense sector, IDF units, and other organizations - large and small - that want a system to save the organization time and enable more efficient work.">DAGHAZAHAV,<br>בניהולו של אלחי פיין רס"ן (מיל'),<br>מתמחה בבניית מערכות ניהול מתקדמות בדגש על מערכת הביטחון, יחידות צה"ל וארגונים נוספים גדולים וקטנים המעוניינים בפיתוח מערכת שתחסוך לארגון זמן ותאפשר עבודה יעילה יותר.</p>
-        <p data-en="Over the past decade, DAGHAZAHAV has built more than 400 websites and systems,<br>integrated with advanced automation tools.">בעשור האחרון פיתחה DAGHAZAHAV למעלה מ־400 אתרי אינטרנט ומערכות<br>בשילוב כלי אוטומציה מתקדמים.</p>
+        <p data-en="DAGHAZAHAV, led by Elchai Fine, Major (Res.), specializes in building advanced management systems, with a focus on the defense sector, IDF units, and other organizations - large and small - that want a system to save the organization time and enable more efficient work.">DAGHAZAHAV, בניהולו של אלחי פיין רס"ן (מיל'), מתמחה בבניית מערכות ניהול מתקדמות בדגש על מערכת הביטחון, יחידות צה"ל וארגונים נוספים גדולים וקטנים המעוניינים בפיתוח מערכת שתחסוך לארגון זמן ותאפשר עבודה יעילה יותר.</p>
+        <p data-en="Over the past decade, DAGHAZAHAV has built more than 400 websites and systems, integrated with advanced automation tools.">בעשור האחרון פיתחה DAGHAZAHAV למעלה מ־400 אתרי אינטרנט ומערכות בשילוב כלי אוטומציה מתקדמים.</p>
         <div class="stats">
           <div class="stat">
-            <div class="stat-n" data-target="400" data-prefix="+">0</div>
+            <div class="stat-n" data-target="400" data-prefix="+">+400</div>
             <div class="stat-l" data-en="Systems &amp; Websites">מערכות ואתרים</div>
           </div>
           <div class="stat">
@@ -1616,8 +1617,8 @@ body.en .foot-phone { direction:ltr; }
           </div>
         </div>
       </div>
-      <button class="test-arrow test-arrow-prev" type="button" aria-label="המלצה קודמת">‹</button>
-      <button class="test-arrow test-arrow-next" type="button" aria-label="המלצה הבאה">›</button>
+      <button class="test-arrow test-arrow-prev" type="button" data-en-aria="Previous testimonial" aria-label="המלצה קודמת"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="test-arrow test-arrow-next" type="button" data-en-aria="Next testimonial" aria-label="המלצה הבאה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="test-dots">
         <button class="test-dot active" data-i="0" type="button" aria-label="המלצה 1"></button>
         <button class="test-dot" data-i="1" type="button" aria-label="המלצה 2"></button>
@@ -1666,8 +1667,8 @@ body.en .foot-phone { direction:ltr; }
           </div>
         </div>
       </div>
-      <button class="test-arrow test-arrow-prev" type="button" aria-label="המלצה קודמת">‹</button>
-      <button class="test-arrow test-arrow-next" type="button" aria-label="המלצה הבאה">›</button>
+      <button class="test-arrow test-arrow-prev" type="button" data-en-aria="Previous testimonial" aria-label="המלצה קודמת"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="test-arrow test-arrow-next" type="button" data-en-aria="Next testimonial" aria-label="המלצה הבאה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="test-dots">
         <button class="test-dot active" data-i="0" type="button" aria-label="המלצה 1"></button>
         <button class="test-dot" data-i="1" type="button" aria-label="המלצה 2"></button>
@@ -1749,7 +1750,7 @@ body.en .foot-phone { direction:ltr; }
           </a>
           <a href="https://wa.me/972542012000?text=שלום%20אלחי,%20אשמח%20לקבל%20פרטים%20על%20בניית%20מערכת%20בהתאמה%20אישית" target="_blank" rel="noopener" class="con-item" onclick="trackWhatsApp('contact')">
             <div class="cico cico-w"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
-            <span data-en="Send a WhatsApp message">שלח הודעת WhatsApp</span>
+            <span data-en="Send a WhatsApp message">שלחו הודעה בוואצאפ</span>
           </a>
         </div>
       </div>
@@ -1846,9 +1847,10 @@ function toggleMob(){
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById('mobMenu').classList.contains('open')) closeMob(); });
 
 // Scroll reveal
+document.documentElement.classList.add('js');
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
-}, { threshold: 0.1, rootMargin:'0px 0px -40px 0px' });
+}, { threshold: 0, rootMargin:'0px 0px 6% 0px' });
 document.querySelectorAll('.rev').forEach(el => obs.observe(el));
 
 // Counter animation
@@ -1864,7 +1866,7 @@ function runCounter(el) {
     if (p < 1) requestAnimationFrame(tick);
   })(start);
 }
-const cntObs = new IntersectionObserver(entries => {
+const cntObs = matchMedia('(prefers-reduced-motion: reduce)').matches ? { observe(){} } : new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ runCounter(e.target); cntObs.unobserve(e.target); } });
 }, { threshold: 0.5 });
 document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
@@ -1925,15 +1927,16 @@ document.addEventListener('keydown', function(e) {
     var prevBtn = slider.querySelector('.test-arrow-prev');
     var nextBtn = slider.querySelector('.test-arrow-next');
     var i = 0, autoTimer;
+    function rtl(){ return document.documentElement.dir !== 'ltr'; }
     function goTo(n){
       if (slider.dataset.playing) { slider.querySelectorAll('.story-screen iframe').forEach(function(f){ var s = f.parentNode; f.remove(); s.querySelector('.story-play').hidden = false; }); delete slider.dataset.playing; }
       i = (n + cards.length) % cards.length;
-      track.style.transform = 'translateX(' + (-i * 100) + '%)';
+      track.style.transform = 'translateX(' + (i * (rtl() ? 100 : -100)) + '%)';
       dots.forEach(function(d,k){ d.classList.toggle('active', k === i); });
     }
     function nextSlide(){ goTo(i + 1); }
     function prevSlide(){ goTo(i - 1); }
-    function startAuto(){ clearInterval(autoTimer); autoTimer = setInterval(function(){ if (!slider.dataset.playing) nextSlide(); }, 6500); }
+    function startAuto(){ clearInterval(autoTimer); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; autoTimer = setInterval(function(){ if (!slider.dataset.playing) nextSlide(); }, 6500); }
     slider.querySelectorAll('.story-play').forEach(function(b){
       b.addEventListener('click', function(){
         var s = b.parentNode, f = document.createElement('iframe');
@@ -1950,9 +1953,12 @@ document.addEventListener('keydown', function(e) {
     var startX = 0, dx = 0;
     track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; stopAuto(); }, {passive:true});
     track.addEventListener('touchmove',  function(e){ dx = e.touches[0].clientX - startX; }, {passive:true});
-    track.addEventListener('touchend',   function(){ if(Math.abs(dx) > 40){ if(dx > 0) prevSlide(); else nextSlide(); } dx = 0; startAuto(); });
+    track.addEventListener('touchend',   function(){ if(Math.abs(dx) > 40){ if((dx > 0) === rtl()) nextSlide(); else prevSlide(); } dx = 0; startAuto(); });
     slider.addEventListener('mouseenter', stopAuto);
     slider.addEventListener('mouseleave', startAuto);
+    slider.addEventListener('focusin', stopAuto);
+    slider.addEventListener('focusout', startAuto);
+    new MutationObserver(function(){ goTo(i); }).observe(document.documentElement, { attributes:true, attributeFilter:['dir'] });
     startAuto();
   });
 })();
@@ -2125,19 +2131,19 @@ document.querySelectorAll('.proj-link-form').forEach(function(a){a.addEventListe
 <link rel="stylesheet" href="light.css?v=20261118g">
 <link rel="stylesheet" href="home-v2.css?v=20261119c">
 <link rel="stylesheet" href="hero-dark.css?v=20261125">
-<link rel="stylesheet" href="unslop.css?v=20261128">
+<link rel="stylesheet" href="unslop.css?v=20261217">
 
 <a href="https://wa.me/972542012000?text=שלום%20אלחי,%20אשמח%20לקבל%20פרטים%20על%20בניית%20מערכת%20בהתאמה%20אישית" target="_blank" rel="noopener" class="fab-wa" aria-label="דברו איתנו בוואצאפ" onclick="trackWhatsApp('fab')">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <div class="lp-overlay" id="leadPopup" aria-hidden="true">
-  <div class="lp-card" role="dialog" aria-modal="true">
+  <div class="lp-card" role="dialog" aria-modal="true" aria-labelledby="lpTitle lpTitleZoom" tabindex="-1">
     <button class="lp-close" onclick="closeLeadPopup()" aria-label="סגור" data-en-aria="Close">✕</button>
     <div class="lp-eyebrow" data-en="Golden Fish · Ministry of Defense Supplier">דג הזהב · ספק משרד הביטחון</div>
-    <div class="lp-title lp-default" data-en="Want a <span class='cy'>custom-built</span> management system for your business?">רוצה מערכת ניהול <span class="cy">בהתאמה אישית</span> לעסק שלך?</div>
+    <div class="lp-title lp-default" id="lpTitle" data-en="Want a <span class='cy'>custom-built</span> management system for your business?">רוצה מערכת ניהול <span class="cy">בהתאמה אישית</span> לעסק שלך?</div>
     <div class="lp-sub lp-default" data-en="Leave your details and we'll get back to you with a quote.<br>Or talk to us right now on WhatsApp.">השאירו פרטים ונחזור אליכם עם הצעה.<br>או דברו איתנו עכשיו בוואצאפ.</div>
-    <div class="lp-title lp-zoom" data-en="Book a <span class='cy'>free</span> Zoom call">תיאום שיחת זום <span class="cy">חינמית</span></div>
+    <div class="lp-title lp-zoom" id="lpTitleZoom" data-en="Book a <span class='cy'>free</span> Zoom call">תיאום שיחת זום <span class="cy">חינמית</span></div>
     <div class="lp-sub lp-zoom" data-en="Leave your name, phone and email,<br>then pick a time that suits you.">השאירו שם טלפון ומייל<br>ומיד אחר כך בוחרים מועד שנוח לכם.</div>
     <form class="lp-form" id="lpForm" onsubmit="lpSubmit(event)">
       <input type="hidden" name="_subject" value="ליד מהפופאפ - daghazahav.com">
@@ -2160,11 +2166,19 @@ document.querySelectorAll('.proj-link-form').forEach(function(a){a.addEventListe
 <script>
 (function(){
   var shown = false;
+  // Never interrupt: someone typing in the contact form, an open dialog or menu, a playing testimonial.
+  function busy(){
+    var a = document.activeElement, f = document.getElementById('cForm');
+    return (a && f.contains(a)) || ['fn','fp','fe','fo','fm'].some(function(id){ return document.getElementById(id).value.trim(); }) ||
+      document.querySelector('.sm.show, .mob-menu.open, .test-slider[data-playing]');
+  }
   function openPopup(){
-    if(shown || sessionStorage.getItem('dz_lp_seen')) return;
+    if(shown || sessionStorage.getItem('dz_lp_seen') || busy()) return;
     shown = true; sessionStorage.setItem('dz_lp_seen','1');
     document.getElementById('leadPopup').classList.add('show');
     document.getElementById('leadPopup').setAttribute('aria-hidden','false');
+    lpOpener = document.activeElement;
+    document.querySelector('#leadPopup .lp-card').focus({preventScroll:true});
   }
   // timed trigger (15s)
   setTimeout(openPopup, 15000);
@@ -2175,13 +2189,33 @@ document.querySelectorAll('.proj-link-form').forEach(function(a){a.addEventListe
     if((window.scrollY + window.innerHeight) / document.body.scrollHeight > 0.6) openPopup();
   }, {passive:true});
 })();
+var lpOpener = null;
 function closeLeadPopup(){
   var p=document.getElementById('leadPopup'); p.classList.remove('show'); p.setAttribute('aria-hidden','true');
   p.querySelector('.lp-card').classList.remove('zoom');
+  if(lpOpener && lpOpener !== document.body && lpOpener.focus) lpOpener.focus({preventScroll:true});
+  lpOpener = null;
 }
+// Both dialogs: Escape closes, Tab stays inside, a click on the backdrop closes the lead popup.
+document.addEventListener('keydown', function(e){
+  var lp = document.getElementById('leadPopup'), sm = document.getElementById('successModal');
+  var box = lp.classList.contains('show') ? lp : sm.classList.contains('show') ? sm : null;
+  if(!box) return;
+  if(e.key === 'Escape' && box === lp){ closeLeadPopup(); return; }
+  if(e.key !== 'Tab') return;
+  var f = Array.from(box.querySelectorAll('a[href],button,input:not([type=hidden]),textarea')).filter(function(n){ return n.getClientRects().length; });
+  var a = document.activeElement, first = f[0], last = f[f.length-1];
+  if(!box.contains(a) || a.classList.contains('lp-card')){ e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  else if(e.shiftKey ? a === first : a === last){ e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+});
+document.getElementById('leadPopup').addEventListener('mousedown', function(e){ if(e.target === this) closeLeadPopup(); });
+// On phones the floating buttons step aside while the contact form is on screen.
+new IntersectionObserver(function(en){ document.body.classList.toggle('form-in-view', en[0].isIntersecting); }, {rootMargin:'0px 0px -20% 0px'})
+  .observe(document.getElementById('cForm'));
 // Zoom CTA: collect name + phone first (the real lead), then offer the booking link.
 function openZoomLead(e){
   if(e) e.preventDefault();
+  lpOpener = document.activeElement;
   try{ sessionStorage.setItem('dz_lp_seen','1'); }catch(_){}
   var p=document.getElementById('leadPopup');
   p.querySelector('.lp-card').classList.add('zoom');
