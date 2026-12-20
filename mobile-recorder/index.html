@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מקליט שיחות לאנדרואיד</title>
 <meta name="claude:search" content="דף מכירה לאפליקציית הקלטת שיחות לאנדרואיד. מסביר מה האפליקציה עושה, איך ההקלטות נשמרות בגוגל דרייב של הקונה, ומציע לבחור גרסה לפיקסל או לשאר טלפוני האנדרואיד ולשלם. עמוד נחיתה לבן עם הדמיית טלפון ונקודת הקלטה אדומה.">
-<meta name="description" content="אפליקציה לאנדרואיד שמקליטה שיחות טלפון ווואטסאפ ושומרת אותן בגוגל דרייב שלכם. 150 ₪, תשלום אחד, בלי מנוי.">
+<meta name="description" content="אפליקציה לאנדרואיד שמקליטה שיחות טלפון ווואצאפ ושומרת אותן בגוגל דרייב שלכם. 150 ₪, תשלום אחד, בלי מנוי.">
 <meta property="og:title" content="מקליט שיחות לאנדרואיד">
 <meta property="og:description" content="כל שיחה נשמרת בדרייב שלכם. 150 ₪, תשלום אחד, בלי מנוי.">
 <link rel="icon" href="/favicon.png?v=8">
@@ -83,6 +83,7 @@ footer a{margin:0 10px}
 @media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.phone{width:min(270px,80%)}.grid,.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.cta{flex-direction:column}}
 </style>
+<link rel="alternate" type="text/markdown" href="https://daghazahav.com/mobile-recorder.md">
 </head>
 <body>
 <header class="w">
@@ -93,13 +94,13 @@ footer a{margin:0 10px}
 <section class="w hero">
   <div>
     <h1>כל שיחה נשמרת.<br>בדרייב שלכם.</h1>
-    <p class="lead">אפליקציה לאנדרואיד שמקליטה שיחות טלפון ווואטסאפ, ומעלה כל הקלטה לגוגל דרייב שלכם עם שם המתקשר. בלי לזכור ללחוץ על כלום.</p>
+    <p class="lead">אפליקציה לאנדרואיד שמקליטה שיחות טלפון ווואצאפ, ומעלה כל הקלטה לגוגל דרייב שלכם עם שם המתקשר. בלי לזכור ללחוץ על כלום.</p>
     <div class="price"><strong>150 ₪</strong><span>תשלום אחד, בלי מנוי</span></div>
     <div class="cta">
       <a class="btn" href="#buy"><span class="dot"></span>לבחור טלפון ולקנות</a>
       <a class="btn o" href="#how">איך זה עובד</a>
     </div>
-    <ul class="ticks"><li>אנדרואיד 12 ומעלה</li><li>שיחות רגילות ווואטסאפ</li><li>ההקלטות לא עוברות אלינו</li></ul>
+    <ul class="ticks"><li>אנדרואיד 12 ומעלה</li><li>שיחות רגילות ווואצאפ</li><li>ההקלטות לא עוברות אלינו</li></ul>
   </div>
   <div class="phone" aria-hidden="true">
     <div class="scr">
@@ -151,7 +152,7 @@ footer a{margin:0 10px}
         <a class="btn" data-pay="android" href="#buy"><span class="dot"></span>לקנות לאנדרואיד · 150 ₪</a>
       </div>
     </div>
-    <p class="note" id="paynote" hidden>התשלום ייפתח כאן בקרוב.</p>
+    <p class="note" id="paynote" hidden>התשלום עוד לא פתוח. רוצים לקנות? כתבו לנו בוואצאפ 054-2012000.</p>
   </div>
 </section>
 
@@ -201,7 +202,7 @@ footer a{margin:0 10px}
     clean: '<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
   };
   const feats = [
-    ["call", "טלפון וגם וואטסאפ", "מקליט שיחות רגילות ושיחות קוליות בוואטסאפ, נכנסות ויוצאות."],
+    ["call", "טלפון וגם וואצאפ", "מקליט שיחות רגילות ושיחות קוליות בוואצאפ, נכנסות ויוצאות."],
     ["auto", "מספר לא שמור? מוקלט לבד", "שיחה ממספר שלא שמור אצלכם נשמרת אוטומטית, בלי לגעת בכלום."],
     ["ask", "אנשי קשר לפי בחירה", "בשיחה עם איש קשר קופצת שאלה אם לשמור. \"לא\" מוחק את ההקלטה."],
     ["drive", "נשמר בדרייב שלכם", "כל הקלטה עולה לתיקייה \"הקלטות שיחות\" בגוגל דרייב, וזמינה מכל מחשב."],
