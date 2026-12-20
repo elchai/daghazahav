@@ -22,7 +22,9 @@ const MODIFIED = PUBLISHED;
 // Hebrew function words must never end a line: bind them to the next word with a no-break space
 // (same list as the product sites' nb.js).
 const BIND = /(?<=^|\s)(ובלי|בלי|ללא|על|של|עם|את|אל|לפי|מול|בין|כל|לכל|או|גם|עד|ועד|לא|אם|כי|כמו|וגם|ולא)[ \t\n\r]+/g;
-const bind = (s) => s.replace(BIND, '$1 ');
+// כלל קבוע של אלחי (20.12.2026): המילה הראשונה של משפט לא נשארת לבד בסוף שורה. נקשרת למילה שאחריה
+const FIRST = /(?<=^\s*|[.!?:]\s+)([^\s<]+)[ \t\n\r]+(?=[^\s<])/g;
+const bind = (s) => s.replace(BIND, '$1 ').replace(FIRST, '$1 ');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const t = (s) => esc(bind(s)).replace(/ /g, '&nbsp;');
 const attr = (s) => esc(s);
