@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סיורי שמירה עם נקודות ביקורת QR ו-NFC: איך עושים את זה נכון | דג הזהב</title>
+<meta name="description" content="איך בונים סיור שמירה שאפשר לסמוך עליו: מה סריקה מוכיחה, QR מול NFC, איפה ממקמים נקודות ביקורת, כמה זמן נותנים לסבב, איך מזהים סריקה מזויפת, מה עושים כשנקודה פוספסה ומה מראים ללקוח.">
+<link rel="canonical" href="https://daghazahav.com/articles/guard-patrol-qr-nfc/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="דג הזהב">
+<meta property="og:title" content="סיורי שמירה עם נקודות ביקורת QR ו-NFC: איך עושים את זה נכון | דג הזהב">
+<meta property="og:description" content="איך בונים סיור שמירה שאפשר לסמוך עליו: מה סריקה מוכיחה, QR מול NFC, איפה ממקמים נקודות ביקורת, כמה זמן נותנים לסבב, איך מזהים סריקה מזויפת, מה עושים כשנקודה פוספסה ומה מראים ללקוח.">
+<meta property="og:url" content="https://daghazahav.com/articles/guard-patrol-qr-nfc/">
+<meta property="og:image" content="https://daghazahav.com/og-daghazahav-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="סיורי שמירה עם נקודות ביקורת QR ו-NFC: איך עושים את זה נכון | דג הזהב">
+<meta name="twitter:description" content="איך בונים סיור שמירה שאפשר לסמוך עליו: מה סריקה מוכיחה, QR מול NFC, איפה ממקמים נקודות ביקורת, כמה זמן נותנים לסבב, איך מזהים סריקה מזויפת, מה עושים כשנקודה פוספסה ומה מראים ללקוח.">
+<meta name="twitter:image" content="https://daghazahav.com/og-daghazahav-2026.jpg">
+<link rel="icon" href="/favicon.ico?v=8" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/articles/articles.css?v=7">
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4LJ0HYEW9L"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4LJ0HYEW9L');gtag('config','AW-1038551960');</script>
+<script src="/lead-tracking.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://daghazahav.com/#org","name":"דג הזהב","alternateName":"DAGHAZAHAV","url":"https://daghazahav.com/","logo":{"@type":"ImageObject","url":"https://daghazahav.com/daghazahav-logo-new.png"},"telephone":"+972-54-201-2000","founder":{"@type":"Person","@id":"https://elchai.co.il/#elchai","name":"אלחי פיין","url":"https://elchai.co.il/about/"}},{"@type":"Person","@id":"https://elchai.co.il/#elchai","name":"אלחי פיין","url":"https://elchai.co.il/about/","jobTitle":"מייסד דג הזהב","worksFor":{"@id":"https://daghazahav.com/#org"},"sameAs":["https://elchai.co.il/about/"]},{"@type":"Article","@id":"https://daghazahav.com/articles/guard-patrol-qr-nfc/#article","headline":"סיורי שמירה עם נקודות ביקורת QR ו-NFC","description":"איך בונים סיור שמירה שאפשר לסמוך עליו: מה סריקה מוכיחה, QR מול NFC, איפה ממקמים נקודות ביקורת, כמה זמן נותנים לסבב, איך מזהים סריקה מזויפת, מה עושים כשנקודה פוספסה ומה מראים ללקוח.","inLanguage":"he-IL","image":["https://daghazahav.com/og-daghazahav-2026.jpg"],"datePublished":"2026-11-10","dateModified":"2026-12-20","mainEntityOfPage":"https://daghazahav.com/articles/guard-patrol-qr-nfc/","author":{"@id":"https://elchai.co.il/#elchai"},"publisher":{"@id":"https://daghazahav.com/#org"},"articleSection":"מדריכים","wordCount":2291,"about":{"@type":"Thing","name":"פיתוח מערכת ניהול בהתאמה אישית"},"isPartOf":{"@id":"https://daghazahav.com/articles/custom-management-system-development/#article"}},{"@type":"FAQPage","@id":"https://daghazahav.com/articles/guard-patrol-qr-nfc/#faq","mainEntity":[{"@type":"Question","name":"מה עדיף לסיורי שמירה, QR או NFC?","acceptedAnswer":{"@type":"Answer","text":"QR מתאים כמעט לכל טלפון וקל להחליף אותו. NFC קשה יותר להעתקה ועובד בחושך אבל דורש טלפון מתאים. באתרים רבים נכון לשלב: QR ברוב הנקודות ו-NFC במקומות שבהם חשוב במיוחד לוודא שהשומר הגיע."}},{"@type":"Question","name":"אפשר לזייף סריקה של QR?","acceptedAnswer":{"@type":"Answer","text":"אפשר לצלם את הקוד ולסרוק את הצילום. מזהים את זה לפי המיקום ולפי זמן לא הגיוני בין נקודות רחוקות. בנקודות רגישות משתמשים בתג NFC או מבקשים גם תמונה מהמקום."}},{"@type":"Question","name":"כמה נקודות ביקורת צריך באתר?","acceptedAnswer":{"@type":"Answer","text":"אין מספר קבוע. סופרים את המקומות שבהם יש מה לבדוק, מודדים סבב אמיתי ברגליים ומוודאים שהשומר מספיק לסיים אותו בזמן בלי להשאיר את העמדה ריקה יותר ממה שסוכם עם הלקוח."}},{"@type":"Question","name":"מה קורה כשאין קליטה בנקודה?","acceptedAnswer":{"@type":"Answer","text":"זה תלוי במערכת ולכן בודקים את זה לפני ההתקנה. עוברים עם טלפון בכל הנקודות ושואלים את הספק אם סריקה בלי רשת נשמרת ואיזו שעה נרשמת לה. אפשר גם להזיז את הנקודה כמה מטרים למקום עם קליטה."}},{"@type":"Question","name":"השומרים צריכים מכשיר מיוחד?","acceptedAnswer":{"@type":"Answer","text":"לסריקת QR מספיק טלפון עם מצלמה. ל-NFC צריך טלפון שתומך בזה. במשמרון השומר סורק מהטלפון שלו דרך קישור אישי בוואצאפ בלי להתקין אפליקציה."}},{"@type":"Question","name":"הלקוח יכול לראות את הסיורים באתר שלו?","acceptedAnswer":{"@type":"Answer","text":"במשמרון כן. הלקוח רואה דוחות, סיורים ואירועים רק באתרים שלו ומקבל דוח חודשי בתחילת כל חודש."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"עמוד הבית","item":"https://daghazahav.com/"},{"@type":"ListItem","position":2,"name":"מאמרים","item":"https://daghazahav.com/articles/"},{"@type":"ListItem","position":3,"name":"המדריך המלא","item":"https://daghazahav.com/articles/custom-management-system-development/"},{"@type":"ListItem","position":4,"name":"סיורי שמירה עם QR ו-NFC","item":"https://daghazahav.com/articles/guard-patrol-qr-nfc/"}]}]}</script>
+<link rel="stylesheet" href="/dz-logo.css?v=1">
+<link rel="alternate" type="text/markdown" href="https://daghazahav.com/articles/guard-patrol-qr-nfc.md">
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+<a href="/" class="nav-logo" aria-label="דג הזהב, לעמוד הבית"><span class="dz-logo" aria-hidden="true"><svg class="dz-mark" viewBox="40 40 792 655" aria-hidden="true" focusable="false"><path fill="#FFDF80" d="M40 108H178V435L230 368H362L298 462L178 628H40Z M300 280L462 40H598L530 140L362 368Z M696 368H832L600 695L532 602Z"/><path fill="#F7B021" d="M178 108L362 368H230L178 300Z M530 140L598 40L832 368H696Z M298 462L362 368L600 695H464Z"/></svg><span class="dz-words"><span class="dz-name">DAG HAZAHAV</span><span class="dz-tag">פיתוח מערכות ניהול מתקדמות</span></span></span></a>
+<nav aria-label="ראשי"><ul class="nav-links">
+<li class="hide-sm"><a href="/#projects">המערכות</a></li>
+<li><a href="/articles/" aria-current="page">מאמרים</a></li>
+<li class="hide-sm"><a href="/answers/">שאלות ותשובות</a></li>
+<li><a href="/#contact" class="nav-cta">צור קשר</a></li>
+</ul></nav>
+</div></header>
+<main>
+<section class="wrap narrow" aria-labelledby="h1">
+<nav class="crumbs" aria-label="פירורי לחם"><a href="/">עמוד הבית</a> / <a href="/articles/">מאמרים</a> / <a href="/articles/custom-management-system-development/">המדריך המלא</a> / <span aria-current="page">סיורי שמירה עם&nbsp;QR ו-NFC</span></nav>
+<span class="tag">מדריך</span>
+<h1 id="h1">סיורי שמירה עם&nbsp;נקודות ביקורת QR ו-NFC</h1>
+<p class="meta">מאת <a href="https://elchai.co.il/about/" rel="author">אלחי פיין</a> · דג הזהב · <time datetime="2026-12-20">20 בדצמבר 2026</time> · 13 דקות קריאה</p>
+<p class="answer">סיור שמירה עם&nbsp;נקודות ביקורת עובד כך: בכל מקום שהשומר צריך להגיע אליו מותקנת מדבקת QR או&nbsp;תג NFC, השומר סורק אותה מהטלפון והמערכת רושמת מי סרק, איפה ומתי. מדבקת QR זולה ונסרקת בכל טלפון עם&nbsp;מצלמה אבל אפשר לצלם אותה. תג NFC דורש לקרב אליו את&nbsp;הטלפון ולכן קשה יותר לעקוף אותו. כדי שהסיור יהיה שווה משהו ללקוח צריך עוד ארבעה דברים: נקודות שנמצאות במקומות שבאמת צריך לבדוק, חלון זמן שאפשר לעמוד בו בהליכה רגילה, התראה לאחראי כשנקודה לא&nbsp;נסרקה ואדם שיודע מה לעשות עם&nbsp;ההתראה. סריקה מוכיחה שהטלפון היה ליד הנקודה. היא לא&nbsp;מוכיחה שהשומר הסתכל מסביב, ולכן קובעים לכל&nbsp;נקודה גם&nbsp;מה בודקים בה.</p>
+<nav class="toc" aria-label="תוכן המדריך"><p>במדריך</p><ol><li><a href="#proof">מה סריקה מוכיחה ומה היא לא&nbsp;מוכיחה</a></li><li><a href="#qr-nfc">QR או&nbsp;NFC: במה הם שונים בשטח</a></li><li><a href="#placement">איפה ממקמים נקודות ביקורת</a></li><li><a href="#timing">כמה נקודות וכמה זמן לסבב: חשבון פשוט</a></li><li><a href="#cheating">איך סיור מזויף נראה בנתונים</a></li><li><a href="#missed">נקודה לא&nbsp;נסרקה: מה עושים ברבע השעה הקרובה</a></li><li><a href="#field">מרתף בלי&nbsp;קליטה, סוללה ריקה וגשם</a></li><li><a href="#events">מצאתי משהו בדרך: דיווח מתוך הסיור</a></li><li><a href="#report">מה מראים ללקוח בסוף החודש</a></li><li><a href="#guards">המיקום של&nbsp;השומרים: מה אומרים להם ומה שומרים</a></li><li><a href="#start">איך מתחילים: אתר אחד ושבועיים של&nbsp;תיקונים</a></li><li><a href="#demo">שבע בדיקות שעושים בהדגמה</a></li><li><a href="#mishmeron">איך עובדים סיורים במשמרון</a></li><li><a href="#faq">שאלות נפוצות</a></li></ol></nav>
+</section>
+<article class="wrap narrow">
+<h2 id="proof">מה סריקה מוכיחה ומה היא לא&nbsp;מוכיחה</h2>
+<p>לקוח ששואל &quot;הסתובבו אצלי בלילה?&quot; רוצה תשובה שלא נשענת על&nbsp;המילה של&nbsp;השומר. נקודת ביקורת נותנת אותה, אבל רק חלק ממנה. כדאי להבין איזה חלק לפני שמבטיחים ללקוח משהו:</p>
+<div class="table-wrap" role="region" aria-label="מה אפשר ללמוד מכל פרט שנרשם בסיור" tabindex="0"><table><caption>מה אפשר ללמוד מכל פרט שנרשם בסיור</caption>
+<thead><tr><th scope="col">מה נרשם</th><th scope="col">מה זה אומר</th><th scope="col">מה זה לא&nbsp;אומר</th></tr></thead>
+<tbody><tr><th scope="row">סריקה של&nbsp;הנקודה</th><td>מישהו הגיע לתג או&nbsp;החזיק צילום שלו</td><td>שהוא בדק את&nbsp;הדלת שליד התג</td></tr>
+<tr><th scope="row">שעת הסריקה</th><td>מתי זה קרה</td><td>כמה זמן השומר נשאר במקום</td></tr>
+<tr><th scope="row">מיקום הטלפון</th><td>שהטלפון היה בסביבת האתר</td><td>באיזו קומה הוא היה</td></tr>
+<tr><th scope="row">הזמן בין&nbsp;שתי סריקות</th><td>אם&nbsp;קצב ההליכה הגיוני</td><td>מה קרה בדרך</td></tr>
+<tr><th scope="row">תמונה מהנקודה</th><td>איך המקום נראה באותו רגע</td><td>מה היה מחוץ לתמונה</td></tr></tbody></table></div>
+<p>אף שורה בטבלה לא&nbsp;מספיקה לבדה. ביחד הן נותנות תמונה שקשה לביים לאורך חודש שלם. לכן כשבוחרים מערכת לא&nbsp;מספיק לשאול אם&nbsp;יש בה סריקה. שואלים מה נשמר עם&nbsp;כל&nbsp;סריקה ומי רואה את&nbsp;זה.</p>
+<h2 id="qr-nfc">QR או&nbsp;NFC: במה הם שונים בשטח</h2>
+<p>שתי השיטות עושות אותו דבר: מזהים נקודה בעזרת הטלפון של&nbsp;השומר. ההבדלים מתגלים בלילה, בגשם ומול שומר שמחפש קיצור דרך:</p>
+<div class="table-wrap" role="region" aria-label="השוואה בין מדבקת QR לתג NFC בסיור שמירה" tabindex="0"><table><caption>השוואה בין&nbsp;מדבקת QR לתג NFC בסיור שמירה</caption>
+<thead><tr><th scope="col">מה בודקים</th><th scope="col">מדבקת QR</th><th scope="col">תג NFC</th></tr></thead>
+<tbody><tr><th scope="row">איך סורקים</th><td>מכוונים מצלמה</td><td>מקרבים את&nbsp;הטלפון למרחק של&nbsp;סנטימטרים בודדים</td></tr>
+<tr><th scope="row">אילו טלפונים מתאימים</th><td>כמעט כל&nbsp;טלפון עם&nbsp;מצלמה</td><td>רק טלפון עם&nbsp;NFC, ולפעמים צריך להפעיל אותו בהגדרות</td></tr>
+<tr><th scope="row">בחושך</th><td>צריך פנס או&nbsp;תאורה</td><td>עובד בלי&nbsp;אור</td></tr>
+<tr><th scope="row">לכלוך ושריטות</th><td>קוד פגום לא&nbsp;נקרא</td><td>לכלוך על&nbsp;התג בדרך כלל לא&nbsp;מפריע</td></tr>
+<tr><th scope="row">התקנה על&nbsp;מתכת</th><td>אין בעיה</td><td>צריך תג שמיועד למתכת</td></tr>
+<tr><th scope="row">העתקה</th><td>צילום של&nbsp;המדבקה מספיק</td><td>דורשת ידע וכלים מתאימים</td></tr>
+<tr><th scope="row">החלפה של&nbsp;נקודה שנהרסה</th><td>מדפיסים מדבקה חדשה</td><td>צריך להחזיק תגים במלאי</td></tr></tbody></table></div>
+<p>בפועל לא&nbsp;חייבים לבחור שיטה אחת לכל&nbsp;האתר. אפשר לשים QR ברוב הנקודות ו-NFC במקומות שבהם חשוב יותר לוודא הגעה, למשל בקצה הרחוק של&nbsp;המתחם או&nbsp;בקומת המרתף. לפני שמזמינים תגים בודקים את&nbsp;הטלפונים של&nbsp;השומרים שעובדים באתר הזה. שומר אחד עם&nbsp;טלפון בלי&nbsp;NFC מספיק כדי שהסבב שלו ייראה חסר בכל לילה.</p>
+<p>עניין נוסף הוא מה כתוב על&nbsp;המדבקה. אל&nbsp;תכתבו עליה &quot;חדר שרתים&quot; או&nbsp;&quot;כספת&quot;. שם קצר או&nbsp;מספר מספיק לשומר ולא&nbsp;מספר לעובר אורח מה נמצא מאחורי הדלת.</p>
+<h2 id="placement">איפה ממקמים נקודות ביקורת</h2>
+<p>הטעות הנפוצה היא להדביק את&nbsp;הנקודות במסלול שנוח ללכת בו. מתחילים הפוך: מה הלקוח מפחד שיקרה, ואיפה צריך לעמוד כדי לראות את&nbsp;זה בזמן. עשו את&nbsp;הסיור הזה ברגליים יחד עם&nbsp;הלקוח ופעם אחת גם&nbsp;בחושך.</p>
+<div class="table-wrap" role="region" aria-label="סוגי מקומות ומה בודקים בכל אחד (דוגמאות)" tabindex="0"><table><caption>סוגי מקומות ומה בודקים בכל אחד (דוגמאות)</caption>
+<thead><tr><th scope="col">המקום</th><th scope="col">איפה לשים את&nbsp;התג</th><th scope="col">מה השומר בודק</th></tr></thead>
+<tbody><tr><th scope="row">שער או&nbsp;דלת חירום</th><td>ליד הידית ולא&nbsp;על&nbsp;הקיר שממול</td><td>שהדלת נעולה ושאף אחד לא&nbsp;חסם אותה</td></tr>
+<tr><th scope="row">גדר היקפית</th><td>בפינות הרחוקות ובמקום שלא נראה מהעמדה</td><td>חיתוך, טיפוס או&nbsp;חפץ שהונח ליד הגדר</td></tr>
+<tr><th scope="row">חניון</th><td>בקומה התחתונה ובצד שרחוק מהמעלית</td><td>רכב חריג, תאורה כבויה ונזילה</td></tr>
+<tr><th scope="row">חדר חשמל או&nbsp;משאבות</th><td>ליד הדלת מבחוץ אם&nbsp;השומר לא&nbsp;אמור להיכנס</td><td>ריח שרוף, רעש חריג ומים</td></tr>
+<tr><th scope="row">מחסן או&nbsp;רמפה</th><td>במקום שממנו רואים את&nbsp;כל&nbsp;הפתחים</td><td>פתח שנשאר פתוח וסחורה בחוץ</td></tr>
+<tr><th scope="row">גג</th><td>ליד דלת היציאה</td><td>שהדלת סגורה ושאין מי שנשאר שם</td></tr></tbody></table></div>
+<p>העמודה האחרונה היא החשובה. נקודה שאף אחד לא&nbsp;יודע לומר מה בודקים בה היא נקודה מיותרת, והיא גוזלת זמן מנקודה שכן צריך. כתבו לכל&nbsp;נקודה שורה אחת של&nbsp;הנחיה וודאו ששומר שמגיע לאתר בפעם הראשונה יכול לקרוא אותה.</p>
+<h2 id="timing">כמה נקודות וכמה זמן לסבב: חשבון פשוט</h2>
+<p>סבב שאי אפשר לסיים בזמן מלמד את&nbsp;השומרים לעגל פינות. לכן קודם מודדים ורק אחר כך קובעים חלון זמן. הנה חשבון לאתר לדוגמה (המספרים להמחשה):</p>
+<ol class="steps"><li><strong>הליכה:</strong> כל&nbsp;המסלול בקצב רגיל לוקח 25 דקות.</li><li><strong>בדיקה:</strong> 12 נקודות ודקה אחת בכל נקודה הן 12 דקות.</li><li><strong>רזרבה:</strong> עוד 8 דקות לדלת שצריך לנעול או&nbsp;לאדם ששואל שאלה.</li><li><strong>סך הכול:</strong> סבב של&nbsp;45 דקות.</li><li><strong>במשמרת:</strong> ארבעה סבבים במשמרת של&nbsp;8 שעות הם 3 שעות שבהן השומר לא&nbsp;נמצא בעמדה.</li></ol>
+<p>השורה האחרונה היא זו ששוכחים. אם&nbsp;באתר יש שומר אחד שאחראי גם&nbsp;על&nbsp;השער, שלוש שעות סיור הן שלוש שעות בלי&nbsp;שומר בשער. זה דיון שצריך לנהל עם&nbsp;הלקוח לפני שחותמים על&nbsp;מספר הסבבים ולא&nbsp;אחרי התלונה הראשונה.</p>
+<p>גם&nbsp;השעה הקבועה היא בעיה. סיור שיוצא בדיוק בחצות, בשתיים ובארבע מלמד את&nbsp;מי שמסתכל מבחוץ מתי הדרך פנויה. עדיף להגדיר חלון, למשל סבב אחד בין&nbsp;חצות לשתיים, ולתת לשומר לשנות את&nbsp;שעת היציאה ואת כיוון ההליכה. שאלו את&nbsp;הספק אם&nbsp;אפשר להגדיר חלון זמן או&nbsp;רק שעה מדויקת.</p>
+<h2 id="cheating">איך סיור מזויף נראה בנתונים</h2>
+<p>רוב השומרים עושים את&nbsp;העבודה. הבקרה קיימת בשביל המיעוט וגם&nbsp;כדי להגן על&nbsp;מי שעבד באמת כשלקוח טוען שלא עבר אף אחד. אלה קיצורי הדרך המוכרים והסימן שכל אחד משאיר:</p>
+<div class="table-wrap" role="region" aria-label="קיצורי דרך בסיור ואיך מגלים אותם" tabindex="0"><table><caption>קיצורי דרך בסיור ואיך מגלים אותם</caption>
+<thead><tr><th scope="col">מה עושים</th><th scope="col">הסימן בנתונים</th><th scope="col">מה מקשה על&nbsp;זה</th></tr></thead>
+<tbody><tr><th scope="row">מצלמים את&nbsp;כל&nbsp;קודי ה-QR וסורקים מהכיסא</th><td>כמה נקודות רחוקות שנסרקו בתוך דקה אחת</td><td>תג NFC בנקודות הרחוקות ובדיקה של&nbsp;המיקום</td></tr>
+<tr><th scope="row">מעבירים מדבקה קרוב לעמדה</th><td>נקודה אחת שנסרקת תמיד צמוד לסריקה בעמדה</td><td>מדבקה שנקרעת בהסרה ובדיקה פיזית פעם בחודש</td></tr>
+<tr><th scope="row">שומר אחד סורק בשביל חבר</th><td>סריקות של&nbsp;שני שומרים באותו מקום ובאותה דקה</td><td>כניסה אישית לכל&nbsp;שומר במקום טלפון משותף</td></tr>
+<tr><th scope="row">עושים את&nbsp;כל&nbsp;הסבבים ברצף</th><td>ארבעה סבבים בתחילת המשמרת ואחריהם שקט</td><td>חלון זמן נפרד לכל&nbsp;סבב</td></tr>
+<tr><th scope="row">רצים בין&nbsp;הנקודות</th><td>סבב של&nbsp;45 דקות שנגמר ב-15</td><td>הנחיה לבדיקה בכל נקודה ותמונה במקומות נבחרים</td></tr></tbody></table></div>
+<p>לפני שמאשימים מישהו בודקים את&nbsp;ההסבר הפשוט. מיקום בתוך מבנה או&nbsp;במרתף לא&nbsp;מדויק, ושומר ישר יכול להופיע ברחוב ליד. נתון אחד חריג הוא סיבה לשאול. דפוס שחוזר שלושה לילות הוא סיבה לשיחה.</p>
+<h2 id="missed">נקודה לא&nbsp;נסרקה: מה עושים ברבע השעה הקרובה</h2>
+<p>התראה שמגיעה לאחראי היא רק התחלה. אם&nbsp;לא&nbsp;סיכמתם מראש מה קורה אחריה היא תהיה עוד הודעה שקוראים בבוקר. כתבו סדר פעולות קצר שכל אחראי משמרת מכיר:</p>
+<ol class="steps"><li><strong>מתקשרים לשומר.</strong> הסיבה ברוב המקרים פשוטה: הוא מטפל במשהו, הסוללה נגמרה או&nbsp;שהמדבקה נהרסה.</li><li><strong>השומר לא&nbsp;עונה.</strong> מנסים שוב אחרי כמה דקות ובודקים מתי ואיפה הייתה הסריקה האחרונה שלו.</li><li><strong>עדיין אין תשובה.</strong> שולחים לאתר סייר או&nbsp;שומר נוסף. בשלב הזה הדאגה היא לשומר ולא&nbsp;לדוח.</li><li><strong>השומר ענה.</strong> הוא חוזר לנקודה וסורק באיחור. הסריקה נשארת רשומה כאיחור ולא&nbsp;מתקנים את&nbsp;השעה.</li><li><strong>רושמים את&nbsp;הסיבה.</strong> מילה או&nbsp;שתיים מספיקות כדי שבסוף החודש תדעו אם&nbsp;הבעיה היא השומר, המסלול או&nbsp;המדבקה.</li></ol>
+<p>שומר שעובד לבד בלילה יכול להיפצע או&nbsp;להרגיש רע, ונקודה שלא נסרקה עשויה להיות הסימן הראשון לכך. זו סיבה טובה להסביר לשומרים את&nbsp;המערכת כך: היא יודעת לשים לב כשמשהו קרה להם.</p>
+<p>כוונו גם&nbsp;את&nbsp;הרגישות. התראה על&nbsp;כל&nbsp;איחור של&nbsp;דקה תגרום לאחראי להשתיק את&nbsp;הטלפון. התחילו עם&nbsp;מרווח סביר, ספרו כמה התראות היו בשבוע הראשון וכמה מהן דרשו פעולה ותקנו לפי&nbsp;זה.</p>
+<h2 id="field">מרתף בלי&nbsp;קליטה, סוללה ריקה וגשם</h2>
+<p>הסיור מתוכנן במשרד ונכשל בקומה מינוס שלוש. אלה התקלות שכדאי לבדוק לפני הלילה הראשון:</p>
+<ul class="list"><li><strong>אין קליטה.</strong> לכו עם&nbsp;הטלפון לכל&nbsp;נקודה ובדקו שהסריקה עוברת. שאלו את&nbsp;הספק מה קורה לסריקה בלי&nbsp;רשת: האם היא נשמרת ונשלחת אחר כך, ואיזו שעה נרשמת, שעת הסריקה או&nbsp;שעת השליחה.</li><li><strong>סוללה.</strong> מצלמה, מסך ופנס לאורך לילה מרוקנים טלפון. מטען בעמדה פותר את&nbsp;רוב המקרים.</li><li><strong>גשם ושמש.</strong> מדבקת נייר לא&nbsp;תחזיק חורף. השתמשו במדבקה עמידה במים ומקמו אותה תחת גגון כשאפשר.</li><li><strong>תג שנהרס.</strong> קבעו איך השומר מדווח על&nbsp;נקודה שלא נקראת ומי מחליף אותה. עד&nbsp;ההחלפה תמונה של&nbsp;המקום היא תחליף סביר.</li><li><strong>טלפון פרטי.</strong> אם&nbsp;השומרים סורקים מהטלפון שלהם סכמו איתם מראש על&nbsp;חבילת הגלישה ועל מה שהמערכת רואה במכשיר.</li></ul>
+<p>גם&nbsp;הדרך לפתוח את&nbsp;הסריקה חשובה. שומר שצריך להתקין אפליקציה, לזכור סיסמה ולחפש תפריט יוותר באמצע המשמרת השנייה. מתי דפדפן מספיק ומתי צריך אפליקציה מהחנות מוסבר במדריך <a href="/articles/pwa-or-native-app-for-business/">אפליקציה או&nbsp;מערכת בדפדפן לעסק</a>.</p>
+<h2 id="events">מצאתי משהו בדרך: דיווח מתוך הסיור</h2>
+<p>המטרה של&nbsp;הסיור היא למצוא דברים. דלת פתוחה, נזילה, מצלמה שלא משדרת או&nbsp;אדם שלא אמור להיות שם. אם&nbsp;הדיווח נמצא במקום אחר מהסריקה הוא ייכתב בקבוצת וואצאפ וייעלם בין&nbsp;ההודעות.</p>
+<p>דיווח טוב מהשטח כולל ארבעה דברים: סוג האירוע, תמונה, מקום ושעה. את&nbsp;השניים האחרונים המערכת צריכה למלא לבד. השומר צריך רק לצלם ולבחור. קבעו גם&nbsp;מראש מה מצדיק שיחת טלפון מיידית ומה יכול לחכות לבוקר. נורה שרופה היא דיווח. חשד לפריצה הוא קודם כול שיחה למוקד או&nbsp;למשטרה ורק אחר כך תמונה.</p>
+<p>לדיווח צריך להיות גם&nbsp;סוף. מי קיבל אותו, מה נעשה ומתי נסגר. לקוח שרואה שלושה חודשים ברצף &quot;תאורה כבויה בחניון&quot; בלי&nbsp;שום המשך ישאל למה הוא משלם על&nbsp;סיור.</p>
+<h2 id="report">מה מראים ללקוח בסוף החודש</h2>
+<p>רשימה של&nbsp;1,440 סריקות היא לא&nbsp;דוח. אף לקוח לא&nbsp;יקרא אותה. הוא רוצה לדעת אם&nbsp;קיבל את&nbsp;מה ששילם עליו, מה לא&nbsp;בוצע ומה מצאתם. כך זה יכול להיראות באתר לדוגמה שלנו, עם&nbsp;12 נקודות וארבעה סבבים בלילה לאורך 30 לילות:</p>
+<div class="table-wrap" role="region" aria-label="סיכום סיורים חודשי ללקוח (מספרים להמחשה)" tabindex="0"><table><caption>סיכום סיורים חודשי ללקוח (מספרים להמחשה)</caption>
+<thead><tr><th scope="col">מה בודקים</th><th scope="col">תוכנן</th><th scope="col">בוצע</th><th scope="col">הערה ללקוח</th></tr></thead>
+<tbody><tr><th scope="row">סבבים שהושלמו במלואם</th><td>120</td><td>117</td><td>בשלושה סבבים חסרו נקודות</td></tr>
+<tr><th scope="row">סריקות</th><td>1,440</td><td>1,431</td><td>תשע סריקות חסרות: שש בגלל תג שנהרס ושלוש בזמן טיפול באירוע</td></tr>
+<tr><th scope="row">אירועים שדווחו</th><td>אין יעד</td><td>4</td><td>שתי דלתות פתוחות, נזילה ותאורה כבויה</td></tr>
+<tr><th scope="row">אירועים שעדיין פתוחים</th><td>0</td><td>1</td><td>התאורה הועברה לטיפול הלקוח</td></tr></tbody></table></div>
+<p>שימו לב שהחוסרים מופיעים עם&nbsp;הסבר. דוח של&nbsp;100% בכל חודש מעורר חשד. דוח שאומר מה לא&nbsp;בוצע ולמה בונה אמון, והוא גם&nbsp;מגן עליכם כשמגיעה תלונה. תנו ללקוח גישה לפירוט המלא אם&nbsp;הוא מבקש, ותנו לו לראות רק את&nbsp;האתרים שלו. איך נראית כניסה כזאת ומה בודקים בה מפורט במדריך <a href="/articles/customer-portal-without-app/">פורטל לקוח בלי&nbsp;אפליקציה</a>.</p>
+<h2 id="guards">המיקום של&nbsp;השומרים: מה אומרים להם ומה שומרים</h2>
+<p>מערכת סיורים אוספת מידע על&nbsp;אנשים: איפה היו ומתי. יש הבדל גדול בין&nbsp;רישום של&nbsp;מיקום ברגע הסריקה לבין מעקב רציף אחרי הטלפון לאורך המשמרת. הראשון מספיק כדי להוכיח סיור. השני פולשני בהרבה ודורש הצדקה.</p>
+<ul class="check"><li>השומרים יודעים מה נרשם, מתי ולאיזו מטרה, וההסבר ניתן בכתב.</li><li>המיקום נרשם בזמן המשמרת בלבד.</li><li>רק מי שמנהל את&nbsp;המשמרת או&nbsp;מטפל בלקוח רואה את&nbsp;הנתונים.</li><li>נקבע כמה זמן שומרים את&nbsp;הסריקות ומה נמחק אחר כך.</li><li>הדוח ללקוח מציג את&nbsp;הסיורים ולא&nbsp;מידע אישי שהלקוח לא&nbsp;צריך.</li></ul>
+<p>מעקב אחרי מיקום של&nbsp;עובדים נוגע לדיני פרטיות ועבודה. לפני שמפעילים בדקו את&nbsp;ההודעה לעובדים ואת היקף האיסוף עם&nbsp;עורך דין. מה לשאול את&nbsp;הספק על&nbsp;הרשאות, גיבוי ומחיקה מפורט במדריך <a href="/articles/privacy-data-security-management-system/">הגנת פרטיות ואבטחת מידע במערכת ניהול</a>.</p>
+<h2 id="start">איך מתחילים: אתר אחד ושבועיים של&nbsp;תיקונים</h2>
+<p>לא&nbsp;מדביקים תגים בכל האתרים ביום אחד. האתר הראשון ילמד אתכם דברים שאי אפשר לנחש מראש:</p>
+<ol class="steps"><li>בוחרים אתר אחד עם&nbsp;לקוח שמוכן לשמוע מה לא&nbsp;עבד.</li><li>הולכים את&nbsp;המסלול עם&nbsp;הלקוח, כותבים רשימת נקודות ולכל נקודה מה בודקים בה.</li><li>מודדים סבב אמיתי עם&nbsp;שומר שעובד באתר ולא&nbsp;עם&nbsp;מנהל שרץ.</li><li>מתקינים את&nbsp;התגים, סורקים כל&nbsp;אחד ומצלמים איפה הוא מותקן. התמונות יעזרו כשצריך להחליף.</li><li>מסבירים לשומרים מה נרשם ומה עושים כשתג לא&nbsp;נקרא.</li><li>בשבוע הראשון מסתכלים על&nbsp;ההתראות יחד עם&nbsp;האחראים ולא&nbsp;שולחים דוח ללקוח.</li><li>בשבוע השני מתקנים חלונות זמן, מזיזים נקודות ומוחקים את&nbsp;המיותרות.</li><li>רק אחרי שהאתר עובד בשקט עוברים לאתר הבא.</li></ol>
+<p>אם&nbsp;רשימת האתרים והעמדות יושבת היום באקסל סדרו אותה לפני ההתקנה. איך מנקים קובץ לפני שמעבירים אותו מפורט במדריך <a href="/articles/excel-to-management-system/">מעבר מאקסל למערכת ניהול</a>.</p>
+<h2 id="demo">שבע בדיקות שעושים בהדגמה</h2>
+<p>בקשו מהספק להגדיר שלוש נקודות במשרד שלכם ונסו לשבור את&nbsp;הסיור:</p>
+<ul class="check"><li>סרקו נקודה ובדקו מה נשמר איתה: שם, שעה ומיקום.</li><li>צלמו את&nbsp;קוד ה-QR, סרקו את&nbsp;הצילום ממקום אחר ובדקו אם&nbsp;האחראי יכול לראות שמשהו לא&nbsp;מסתדר.</li><li>דלגו על&nbsp;נקודה ומדדו כמה זמן עובר עד&nbsp;שההתראה מגיעה ולמי.</li><li>העבירו טלפון למצב טיסה, סרקו וחברו אותו שוב. בדקו איזו שעה נרשמה.</li><li>דווחו על&nbsp;אירוע עם&nbsp;תמונה תוך כדי סיור וספרו כמה לחיצות זה דרש.</li><li>היכנסו כלקוח ובדקו שרואים רק את&nbsp;האתר שלו.</li><li>הוציאו דוח חודשי ושאלו את&nbsp;עצמכם אם&nbsp;הייתם שולחים אותו כמו&nbsp;שהוא.</li></ul>
+<p>סיורים הם חלק אחד מהמשמרת. מה לבדוק בשיבוץ, בהחלפות ובשעות לשכר מפורט במדריך <a href="/articles/security-shift-scheduling-software/">סידור משמרות לחברת שמירה</a>.</p>
+<h2 id="mishmeron">איך עובדים סיורים במשמרון</h2>
+<p>ב<a href="/articles/mishmeron-security-company-management/">משמרון</a>, המערכת של&nbsp;דג הזהב לחברות שמירה, לכל&nbsp;אתר מוגדרות העמדות ונקודות הביקורת שלו. בכל נקודה מדביקים מדבקת QR או&nbsp;תג NFC. השומר נכנס מקישור אישי בוואצאפ בלי&nbsp;להתקין אפליקציה, רואה את&nbsp;הנקודה הבאה ועד&nbsp;מתי לסרוק אותה וסורק מהטלפון. המערכת שומרת שעה ומיקום לכל&nbsp;סריקה.</p>
+<p>נקודה שלא נסרקה בזמן שולחת התראה לאחראי. בלוח החי שלו הוא רואה מי במשמרת, מי איחר ומי לא&nbsp;סרק ויכול להתקשר או&nbsp;לשלוח הודעה בלחיצה. אירוע מהשטח נשלח עם&nbsp;תמונה וסוג אירוע, והשעה והמיקום נשמרים לבד. הסיורים והאירועים נכנסים לדוח החודשי שנבנה מהנתונים ונשלח ללקוח בתחילת כל&nbsp;חודש, והלקוח רואה רק את&nbsp;האתרים שלו.</p>
+<p>הדבקת המדבקות היא חלק מההקמה, יחד עם&nbsp;העברת השומרים והאתרים מהאקסל וחיבור הוואצאפ של&nbsp;החברה. את&nbsp;המסלול, חלונות הזמן ורמת הבקרה של&nbsp;האתרים שלכם עוברים בשיחת ההיכרות. התמונה הרחבה על&nbsp;בחירה ובנייה של&nbsp;מערכת נמצאת ב<a href="/articles/custom-management-system-development/">המדריך המלא</a>.</p>
+<h2 id="faq">שאלות נפוצות</h2>
+<details><summary>מה עדיף לסיורי שמירה, QR או&nbsp;NFC?</summary><p>QR מתאים כמעט לכל&nbsp;טלפון וקל להחליף אותו. NFC קשה יותר להעתקה ועובד בחושך אבל דורש טלפון מתאים. באתרים רבים נכון לשלב: QR ברוב הנקודות ו-NFC במקומות שבהם חשוב במיוחד לוודא שהשומר הגיע.</p></details>
+<details><summary>אפשר לזייף סריקה של&nbsp;QR?</summary><p>אפשר לצלם את&nbsp;הקוד ולסרוק את&nbsp;הצילום. מזהים את&nbsp;זה לפי&nbsp;המיקום ולפי זמן לא&nbsp;הגיוני בין&nbsp;נקודות רחוקות. בנקודות רגישות משתמשים בתג NFC או&nbsp;מבקשים גם&nbsp;תמונה מהמקום.</p></details>
+<details><summary>כמה נקודות ביקורת צריך באתר?</summary><p>אין מספר קבוע. סופרים את&nbsp;המקומות שבהם יש מה לבדוק, מודדים סבב אמיתי ברגליים ומוודאים שהשומר מספיק לסיים אותו בזמן בלי&nbsp;להשאיר את&nbsp;העמדה ריקה יותר ממה שסוכם עם&nbsp;הלקוח.</p></details>
+<details><summary>מה קורה כשאין קליטה בנקודה?</summary><p>זה תלוי במערכת ולכן בודקים את&nbsp;זה לפני ההתקנה. עוברים עם&nbsp;טלפון בכל הנקודות ושואלים את&nbsp;הספק אם&nbsp;סריקה בלי&nbsp;רשת נשמרת ואיזו שעה נרשמת לה. אפשר גם&nbsp;להזיז את&nbsp;הנקודה כמה מטרים למקום עם&nbsp;קליטה.</p></details>
+<details><summary>השומרים צריכים מכשיר מיוחד?</summary><p>לסריקת QR מספיק טלפון עם&nbsp;מצלמה. ל-NFC צריך טלפון שתומך בזה. במשמרון השומר סורק מהטלפון שלו דרך קישור אישי בוואצאפ בלי&nbsp;להתקין אפליקציה.</p></details>
+<details><summary>הלקוח יכול לראות את&nbsp;הסיורים באתר שלו?</summary><p>במשמרון כן. הלקוח רואה דוחות, סיורים ואירועים רק באתרים שלו ומקבל דוח חודשי בתחילת כל&nbsp;חודש.</p></details>
+<section class="cta" aria-labelledby="cta-h">
+<h2 id="cta-h">רוצים לבדוק מה מתאים לארגון שלכם?</h2>
+<p>כל&nbsp;פרויקט בדג הזהב מתחיל בשיחת זום חינמית. כתבו לנו בוואצאפ ונבין יחד אם&nbsp;צריך מערכת חדשה, התאמה של&nbsp;מערכת קיימת או&nbsp;שבכלל לא.</p>
+<div class="btns">
+<a class="btn btn-wa" href="https://wa.me/972542012000?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%9C%D7%97%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%A1%D7%99%D7%95%D7%A8%D7%99%20%D7%A9%D7%9E%D7%99%D7%A8%D7%94%20%D7%A2%D7%9D%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA%20%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%AA%20QR%20%D7%95-NFC%22%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94" target="_blank" rel="noopener" onclick="window.trackWhatsApp&&trackWhatsApp('guide_guard-patrol-qr-nfc')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.62-.24-.37a9.8 9.8 0 0 1-1.5-5.22c0-5.42 4.42-9.84 9.85-9.84 2.63 0 5.1 1.03 6.96 2.89a9.78 9.78 0 0 1 2.88 6.96c0 5.43-4.42 9.84-9.86 9.84zm8.38-18.22A11.77 11.77 0 0 0 12.04 0C5.5 0 .17 5.33.16 11.88c0 2.1.55 4.14 1.6 5.94L.06 24l6.33-1.66a11.86 11.86 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.52-8.4z"/></svg><span>שיחה בוואצאפ</span></a>
+<a class="btn btn-p" href="/">לעמוד הבית של&nbsp;דג הזהב <span class="arr" aria-hidden="true">←</span></a>
+<a class="btn btn-s" href="tel:054-2012000">054-2012000</a>
+</div>
+</section>
+<div class="about"><img src="/elchai-fine.png" alt="אלחי פיין" width="72" height="72" loading="lazy"><p>כתב: <b>אלחי פיין</b>, מייסד דג הזהב, רס&quot;ן (מיל') וספק משרד הביטחון. דג הזהב מפתחת מערכות ניהול לחברות וארגונים, לרשויות ועיריות, לישובים, למוסכים, למפעלים, לאולמות אירועים ולמערכת הביטחון. <a href="/answers/elchai-fine-management-systems-experience/">עוד על&nbsp;אלחי פיין</a> · <a href="/">לכל המערכות</a></p></div>
+<h2>המשך קריאה</h2>
+<div class="posts guides"><a class="post post-guide post-pillar rv" data-d="0" href="/articles/custom-management-system-development/">
+<div class="post-body"><span class="post-kind">המדריך המלא</span><h3>פיתוח מערכת ניהול בהתאמה אישית: המדריך המלא</h3><p>מה נחשב מערכת בהתאמה אישית, מתי זה הצעד הנכון, הדרכים לקבל מערכת, איך עובר פרויקט ומה קובע את&nbsp;המחיר. נקודת ההתחלה לכל&nbsp;המדריכים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/off-the-shelf-vs-custom-system/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת מדף או&nbsp;מערכת בהתאמה אישית: איך מחליטים</h3><p>חמש שאלות שמכריעות, טבלת השוואה, האפשרות שבאמצע ומבחן מעשי שעושים על&nbsp;תהליך אמיתי אחד לפני שמחליטים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/custom-system-cost-factors/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מה משפיע על&nbsp;המחיר של&nbsp;פיתוח מערכת ניהול</h3><p>הגורמים שקובעים את&nbsp;ההיקף, מה מגדיל ומה מקטין כל&nbsp;אחד מהם, ומה חייב להופיע בהצעת מחיר כדי שאפשר יהיה להשוות.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/custom-system-development-process/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>איך עובר פרויקט פיתוח מערכת ניהול: מהאפיון ועד&nbsp;העלייה לאוויר</h3><p>מה קורה בכל שלב מהשיחה הראשונה ועד&nbsp;שהצוות עובד במערכת, מה הארגון צריך להביא לכל&nbsp;שלב ואיפה פרויקטים נוטים להיתקע.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/excel-to-management-system/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מעבר מאקסל למערכת ניהול: מדריך מעשי</h3><p>סימנים שהאקסל כבר לא&nbsp;מספיק, רשימת בדיקה לניקוי נתונים, ייבוא ובדיקת מדגם ויום מעבר שלא עוצר את&nbsp;העבודה.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/whatsapp-management-system-integration/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>חיבור וואצאפ למערכת ניהול: מה אפשר לעשות ומה חשוב לבדוק</h3><p>הודעות לפי&nbsp;סטטוס, תזכורות, אישורים בקישור ובוט, ומה לבדוק לפני שמחברים: מספר, קצב שליחה, דרך החיבור, הסכמה ותקלות.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/custom-crm-development/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>פיתוח CRM בהתאמה אישית: מה הוא כולל ומתי צריך אותו</h3><p>אבני הבניין של&nbsp;CRM, איך מתכננים שלבי מכירה שאפשר לסמוך עליהם, קליטת לידים מכל ערוץ, מה קורה אחרי הסגירה ומה להביא לשיחה הראשונה.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/management-system-invoicing-integration/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>חיבור מערכת ניהול לחשבוניות: Morning, iCount ומספר הקצאה</h3><p>אילו מסמכי מס יש ומי מפיק אותם, מה זה מספר הקצאה ולמה המערכת צריכה להכיר אותו, שלוש רמות של&nbsp;חיבור ומה לסגור באפיון כדי שלא תיתקעו עם&nbsp;חשבונית שגויה.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/garage-management-software-guide/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול מוסך: מה חשוב לבדוק לפני שבוחרים</h3><p>מה לבדוק בכל שלב מהקבלה ועד&nbsp;התזכורת לטסט, מה משתנה לפי&nbsp;סוג המוסך, איך עוברים ממערכת קיימת ואיך בודקים בהדגמה על&nbsp;רכב אמיתי מהשבוע שעבר.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/factory-erp-or-dedicated-system/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מפעל קטן: ERP או&nbsp;מערכת ניהול ייעודית</h3><p>מה ERP כולל ומה מפעל קטן משתמש בו בפועל, שש שאלות שמכריעות, איך מתחלקת העבודה עם&nbsp;רואה החשבון ושני מבחנים שעושים על&nbsp;מוצר אמיתי לפני שחותמים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/settlement-secretariat-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה למזכירות ישוב: מה היא צריכה לכלול</h3><p>משקי בית, פניות, גבייה, הודעות, הצבעות, חירום ופורטל לתושב: מה לבדוק בכל תחום, מי רואה מה, איך עוברים מאקסל ומקבוצות וואצאפ ואיך בודקים על&nbsp;מקרה אמיתי מהחודש שעבר.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/event-venue-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול אולם אירועים: מה לבדוק לפני שבוחרים</h3><p>מה לבדוק בכל שלב מהבירור בערב ועד&nbsp;המשוב אחרי האירוע, מה משתנה בין&nbsp;אולם אחד לגן ולחברת הפקה, איך עוברים מאקסל ואיך בודקים בהדגמה על&nbsp;אירוע שסגרתם בחודש שעבר.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/security-shift-scheduling-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>סידור משמרות לחברת שמירה: איך בוחרים תוכנה</h3><p>מה הסידור חייב לדעת לפני שהוא משבץ, איך הסידור מגיע לשומר ואיך סוגרים החלפה בלי&nbsp;טלפון בלילה, מה קורה כששומר לא&nbsp;מגיע, איך השעות הופכות לשכר ואיך בודקים תוכנה על&nbsp;הסידור האמיתי של&nbsp;השבוע שעבר.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/print-shop-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול בית דפוס: מהליד ועד&nbsp;המסירה</h3><p>מה לבדוק בכל שלב מהפנייה הראשונה ועד&nbsp;שהעבודה יוצאת מהדלת, איפה בית דפוס מפסיד על&nbsp;הדפסות חוזרות, מה המפעיל צריך לראות ואיך בודקים תוכנה על&nbsp;הזמנה אמיתית מהחודש שעבר.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/accessibility-standard-5568-systems/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>נגישות במערכת ניהול: מה דורש תקן ת&quot;י 5568</h3><p>אילו חלקים במערכת ניהול חייבים להיות נגישים, מה בודקים בטפסים, בטבלאות ובגרפים, מה הוסיפה WCAG 2.2 למסכי עבודה ואיך בודקים בעצמכם לפני שחותמים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/restaurant-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול מסעדה: מה חשוב לבדוק לפני שבוחרים</h3><p>לרוב המסעדות כבר יש קופה ומערכת להזמנת שולחן. המדריך עובר על&nbsp;כל&nbsp;מה שנשאר מסביבן: הטלפונים בבוקר, הצוות, הספקים, האישורים, המועדון והאירועים, ומה לבדוק בכל אחד לפני שבוחרים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/municipality-community-department-system/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת לאגף קהילה ברשות מקומית: מה חשוב לבדוק</h3><p>אגף שמפעיל קהילות בבניינים מנהל מבנה של&nbsp;מרכזים, רכזים, דיירים, ספקים ומענק. מה לבדוק בכל שכבה, איך מונעים הצבעה כפולה, איך שולטים בתקציב ואיך בודקים בהדגמה על&nbsp;בניין אמיתי.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/hospitality-field-school-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול בית ספר שדה ומתחם אירוח: מה לבדוק לפני שבוחרים</h3><p>למה תוכנה למלון לא&nbsp;מחזיקה טיול שנתי של&nbsp;תשעים תלמידים, מה לבדוק בכל שלב מהבירור של&nbsp;רכזת השכבה ועד&nbsp;המשוב למורה, ואיך מחברים אירוח טיולים ותפעול למקום אחד.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/shooting-range-software-checklist/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול מטווח: רשימת בדיקה לפני שבוחרים</h3><p>למה יומן הזמנות רגיל לא&nbsp;מחזיק מטווח, מה לבדוק בכל שלב מההזמנה ועד&nbsp;יומן המקצים, איך יודעים שכל כדור שנופק רשום ואיך מעבירים בהדגמה יום אמיתי עם&nbsp;קבוצה לריענון.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/transport-company-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה לניהול חברת הסעות והובלה: מה היא צריכה לכלול</h3><p>למה לוח סידור באקסל ובקבוצת וואצאפ נשבר דווקא ביום עמוס, מה לבדוק מהשיבוץ ועד&nbsp;החיוב החודשי, איך יודעים שרכב לא&nbsp;יוצא בלי&nbsp;מסמך בתוקף ואיך מעבירים בהדגמה יום אמיתי מהצי שלכם.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/nonprofit-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת ניהול לעמותה: תרומות קבלות ומתנדבים במקום אחד</h3><p>למה עמותה שמנהלת תרומות במערכת קבלות, מתנדבים באקסל ופרוטוקולים בקלסר מגלה את&nbsp;הבעיות מאוחר, מה לבדוק מהתרומה ועד&nbsp;הדוח לרשם העמותות ואיך מעבירים בהדגמה שבוע אמיתי של&nbsp;העמותה שלכם.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/automatic-pricing-quotes-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תמחור אוטומטי והצעות מחיר: איך מפסיקים לחשב באקסל</h3><p>למה מחיר שנקבע באקסל או&nbsp;לפי&nbsp;תחושה מאבד רווח בכל פעם שספק מעדכן מחיר, איך מחשבים שעת עבודה ותקורה, מה ההבדל בין&nbsp;תוספת על&nbsp;העלות לרווח מהמחיר ואיך בודקים מערכת תמחור על&nbsp;מוצר אמיתי שלכם.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/meeting-transcription-summary-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת לתמלול וסיכום פגישות: מה לבדוק לפני שבוחרים</h3><p>למה החלטות ומשימות הולכות לאיבוד דווקא אחרי פגישה טובה, מה ההבדל בין&nbsp;תמלול לסיכום ולרשימת משימות, מה קשה במיוחד בעברית ואיך בודקים מערכת על&nbsp;הקלטה של&nbsp;פגישה שלכם.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/personal-ai-agent-for-business-owners/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>סוכן AI אישי לבעל עסק: מה הוא עושה בשבילך מהוואצאפ</h3><p>ההבדל בין&nbsp;בוט ללקוחות לסוכן שעובד בשבילכם, איך מחליטים מה הוא עושה לבד ועל מה הוא שואל, למה הודעה של&nbsp;לקוח היא לא&nbsp;פקודה ואיך מתכוננים לפגישת האפיון.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/digital-signature-software-for-business/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת לחתימה דיגיטלית על&nbsp;מסמכים: מה לבדוק לפני שבוחרים</h3><p>מה צריך לקרות מהרגע שמעלים PDF ועד&nbsp;שהמסמך החתום שמור אצלכם, איך מוכיחים מי חתם ומתי, מתי צריך סדר חתימות ומתי מספיק קישור לכל&nbsp;חותם, ואיך בודקים מערכת על&nbsp;המסמך שאתם שולחים הכי הרבה.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/event-production-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>תוכנה להפקת אירועים: ספקים לוחות זמנים ותקציב</h3><p>מה משתנה כשאתם מפיקים אירועים במקומות שאינם שלכם, איך מחזיקים תקציב לכל&nbsp;אירוע מול&nbsp;עשרה ספקים, איך הלו&quot;ז מגיע לכל&nbsp;מי שצריך ואיך בודקים תוכנה על&nbsp;הפקה שכבר עשיתם.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/privacy-data-security-management-system/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>הגנת פרטיות ואבטחת מידע במערכת ניהול: מה לבדוק</h3><p>שבעה תרחישים שבהם מידע דולף ממערכת ניהול, מה בודקים בכל אחד מהם, מה לשאול ספק על&nbsp;הפרדה בין&nbsp;ארגונים ועל קישורים ללקוחות, ואיך מוודאים שיש גיבוי שאפשר לשחזר ממנו.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/questions-to-ask-software-vendor/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>שאלות לשאול חברת פיתוח לפני שחותמים</h3><p>שמונה נושאים ובכל אחד השאלות שמפרידות בין&nbsp;ספק שחשב על&nbsp;הפרויקט שלכם לבין ספק שמוכר מסכים. מה נחשב תשובה טובה, אילו תשובות מדליקות נורה ומה לבקש בכתב לפני החתימה.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/management-system-requirements-doc/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>איך כותבים אפיון למערכת ניהול: מבנה ודוגמה</h3><p>תשעה פרקים שכל אפיון טוב צריך, איך כותבים כל&nbsp;אחד ודוגמה כתובה מהמסלול של&nbsp;הזמנה בבית דפוס. מה להביא לשיחת האפיון ואיך בודקים מסמך שקיבלתם מספק.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/customer-portal-without-app/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>פורטל לקוח בלי&nbsp;אפליקציה: קישור אישי בוואצאפ</h3><p>מה לקוח צריך לראות ולעשות בפורטל, איך נכנסים אליו בלי&nbsp;להתקין כלום, מה בודקים באבטחה של&nbsp;קישור אישי, באיזה רגע שולחים אותו ואיך אותו רעיון משרת גם&nbsp;ספקים ועובדים בשטח.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/digital-signature-quotes/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>הצעת מחיר עם&nbsp;חתימה דיגיטלית מהנייד: איך זה עובד</h3><p>המסלול של&nbsp;הצעה אחת מהשליחה בוואצאפ ועד&nbsp;המקדמה וההזמנה: מה צריך להופיע בעמוד שהלקוח פותח, מתי אישור חלקי עדיף על&nbsp;כן או&nbsp;לא, מה עושים כשההצעה משתנה אחרי שנחתמה ואיך מוודאים שהחתימה מזיזה את&nbsp;העבודה ולא&nbsp;רק נשמרת.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/bit-paybox-automatic-receipts/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>הפקת קבלה אוטומטית מתשלומים בביט ופייבוקס: מה לבדוק לפני שבוחרים</h3><p>למה תשלומים בביט ובפייבוקס נשארים בלי&nbsp;קבלה, מה ההבדל בין&nbsp;הקלדה ידנית למעבר לסליקה ולהפקה מההתראה בטלפון, אילו מקרים מפילים אוטומציה כזאת ואיך בודקים אותה על&nbsp;תשלום אמיתי שלכם.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/inventory-management-small-business/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>ניהול מלאי לעסק קטן: מתי האקסל כבר לא&nbsp;מספיק</h3><p>למה היתרה בקובץ והכמות על&nbsp;המדף נפרדות, שלושת הרגעים שבהם המלאי משתנה, איך קובעים מינימום ותדירות ספירה ומה לבדוק בכלי שמחליף את&nbsp;האקסל.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/business-opening-guidance-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת לליווי יזמים בפתיחת עסק: מסלול אישי ליזם ותמונת מצב למלווה</h3><p>למה יזמים נתקעים דווקא בין&nbsp;המפגשים, מה הופך רשימת שלבים למסלול שמבצעים לבד, איך עוזר דיגיטלי עונה בלי&nbsp;להמציא ומה גוף מלווה צריך לראות כדי לעזור בזמן.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/leads-from-facebook-and-site-to-crm/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>קליטת לידים מפייסבוק, מהאתר ומוואצאפ למקום אחד</h3><p>איפה פניות נשפכות היום, שלוש דרכים לחבר כל&nbsp;ערוץ, מה ליד צריך להביא איתו, מה עושים כשאותו אדם פונה פעמיים, מי מקבל כל&nbsp;ליד ואיך בודקים שהחיבור עדיין עובד.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/lost-leads-follow-up/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>למה לידים הולכים לאיבוד ואיך עוצרים את&nbsp;זה</h3><p>חמש נקודות שבהן ליד מת אחרי שכבר נקלט, הכלל של&nbsp;צעד הבא עם&nbsp;תאריך, מה עושים עם&nbsp;לקוח שלא עונה ועם הצעה שלא נענתה, ואיך סקירה שבועית קצרה מוצאת את&nbsp;מה שנשכח.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/affiliate-program-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת לניהול תוכנית שותפים: מי הביא את&nbsp;הלקוח וכמה מגיע לו</h3><p>איך הופכים המלצות של&nbsp;לקוחות מרוצים לתוכנית שותפים מסודרת: איך המערכת יודעת מי הביא כל&nbsp;מכירה, איזו עמלה מתאימה לאיזה עסק, למה מאשרים מכירה לפני שמזכים שותף ומה השותף צריך לראות בנייד.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/business-accounts-management-software/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>מערכת לניהול חשבונות לעסק: מהצעת המחיר ועד&nbsp;רואה החשבון</h3><p>להפיק חשבונית יודעת כל&nbsp;תוכנה. ההבדל מתגלה כשלקוח משלם חצי, כשחשבונית יצאה עם&nbsp;טעות וכשרואה החשבון מבקש את&nbsp;החומר. מה לבדוק בכל אחד מהמקרים ואיך עוברים ממערכת קיימת.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/pwa-or-native-app-for-business/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>אפליקציה או&nbsp;מערכת בדפדפן לעסק: מה ההבדל ומה מתאים</h3><p>השאלה היא לא&nbsp;&quot;אפליקציה או&nbsp;אתר&quot; אלא מי ישתמש במערכת ובאיזה מכשיר. מה מערכת PWA יודעת לעשות מהטלפון, איפה היא מוגבלת, מתי אפליקציה בחנות שווה את&nbsp;המחיר ואיך בודקים את&nbsp;זה לפני שמחליטים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/bill-of-materials-product-costing/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>עץ מוצר ותמחיר: איך יודעים כמה עולה כל&nbsp;מוצר באמת</h3><p>עץ מוצר הוא המתכון של&nbsp;המוצר, והתמחיר טוב רק כמו&nbsp;המתכון. איך בונים אותו נכון מהיחידות ועד&nbsp;הפחת, דוגמה מחושבת שלב אחרי שלב ואיך משווים בין&nbsp;מה שתכננתם למה שקרה ברצפה.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/shop-floor-tablet-reporting/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>דיווח מרצפת הייצור בטאבלט: מה צריך כדי שעובדים ישתמשו</h3><p>טאבלט בתחנה מחליף את&nbsp;הטופס רק אם&nbsp;הדיווח בו מהיר יותר. מה העובד מדווח, איך בנוי המסך, איזה ציוד צריך ואיך מכניסים את&nbsp;זה לרצפה כך שימשיכו לדווח גם&nbsp;אחרי השבוע הראשון.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/garage-digital-vehicle-inspection/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>בדיקת רכב דיגיטלית עם&nbsp;תמונות ללקוח</h3><p>תמונה של&nbsp;רפידה שחוקה לא&nbsp;אומרת כלום ללקוח שלא יודע איך נראית רפידה תקינה. איך בונים את&nbsp;רשימת הבדיקה, איך מצלמים ומנסחים ממצא ומה קורה איתו עד&nbsp;שהלקוח מחליט.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="0" href="/articles/settlement-emergency-team-management/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>ניהול צח&quot;י וכיתת כוננות בישוב: רשימות, הקפצה והודעות</h3><p>שמונה חברים בכיתת הכוננות על&nbsp;הנייר, ושלושה מהם במילואים. אילו רשימות צח&quot;י צריך, איך הן נשארות נכונות, מי לוחץ על&nbsp;ההקפצה ומה עושים כשאין רשת.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="1" href="/articles/residents-online-voting/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>הצבעה מקוונת לתושבים ולדיירים: איך עושים את&nbsp;זה נכון</h3><p>סקר בקבוצת הוואצאפ נגמר ב-23 קולות ובוויכוח על&nbsp;מי הצביע. מה מחליטים לפני שפותחים הצבעה: יחידת ההצבעה, ניסוח השאלה, מועד הסגירה, מה נחשב תוצאה ומה עושים עם&nbsp;מי שאין לו סמארטפון.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a>
+<a class="post post-guide rv" data-d="2" href="/articles/settlement-fees-collection/">
+<div class="post-body"><span class="post-kind">מדריך</span><h3>גביית דמי ועד&nbsp;בישוב: איך מסדרים חיובים ותזכורות</h3><p>חוב לוועד מתחיל לא&nbsp;פעם מחיוב לא&nbsp;ברור ומתזכורת שלא יצאה. איך בונים רשימת חיובים, יתרה שאפשר להסביר לתושב, לוח חודשי קבוע ותזכורות שלא מקלקלות יחסים עם&nbsp;השכנים.</p><span class="post-more">לקריאת המדריך <span class="arr" aria-hidden="true">←</span></span></div>
+</a></div>
+<h2>מערכות שקשורות למדריך</h2>
+<div class="posts related"><a class="post rv" data-d="0" href="/articles/mishmeron-security-company-management/">
+<div class="post-img"><img data-sk src="/screenshots/sys-mishmeron.jpg?v=1" alt="מסכי המערכת משמרון עם נתוני הדגמה" width="1230" height="1025" loading="lazy" decoding="async"></div>
+<div class="post-body"><span class="post-kind">חברות שמירה ואבטחה</span><h3>משמרון: מערכת מתקדמת לניהול חברות שמירה</h3><p>שיבוץ אוטומטי, סיורים עם&nbsp;סריקת נקודות ביקורת, דיווח אירועים עם&nbsp;תמונה, הסמכות עם&nbsp;תוקף, שעות לשכר ודוח חודשי ללקוח.</p><span class="post-more">לקריאת המאמר <span class="arr" aria-hidden="true">←</span></span></div>
+</a></div>
+<h2>תשובות קצרות באותו נושא</h2>
+<ul class="list"><li><a href="/answers/security-company-shift-management-system/">איזו מערכת מתאימה לניהול חברת שמירה, כולל משמרות ושיבוץ מאבטחים?</a></li><li><a href="/answers/security-company-shift-management-comparison/">מערכות לניהול חברות שמירה ומשמרות בישראל: השוואה</a></li></ul>
+<p><a href="/articles/">לכל המאמרים והמדריכים</a></p>
+</article>
+</main>
+<footer><div class="wrap foot-in">
+<span class="foot-logo">DAGHAZAHAV</span>
+<nav class="foot-links" aria-label="קישורים בתחתית">
+<a href="/">עמוד הבית</a>
+<a href="/articles/">מאמרים</a>
+<a href="/answers/">שאלות ותשובות</a>
+<a href="/accessibility.html">הצהרת נגישות</a>
+<a href="tel:054-2012000">054-2012000</a>
+</nav>
+<span class="foot-copy">© 2026 DAGHAZAHAV. כל הזכויות שמורות.</span>
+</div></footer>
+<a class="fab-wa" href="https://wa.me/972542012000?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%9C%D7%97%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9E%D7%90%D7%9E%D7%A8%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9C%D7%90%D7%A8%D7%92%D7%95%D7%9F%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="דברו איתנו בוואצאפ" onclick="window.trackWhatsApp&&trackWhatsApp('article_fab_guide_guard-patrol-qr-nfc')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.62-.24-.37a9.8 9.8 0 0 1-1.5-5.22c0-5.42 4.42-9.84 9.85-9.84 2.63 0 5.1 1.03 6.96 2.89a9.78 9.78 0 0 1 2.88 6.96c0 5.43-4.42 9.84-9.86 9.84zm8.38-18.22A11.77 11.77 0 0 0 12.04 0C5.5 0 .17 5.33.16 11.88c0 2.1.55 4.14 1.6 5.94L.06 24l6.33-1.66a11.86 11.86 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.52-8.4z"/></svg></a>
+<script>
+(function(){document.querySelectorAll('img[data-sk]').forEach(function(i){var d=function(){i.classList.add('loaded');if(i.parentElement)i.parentElement.classList.add('loaded');};if(i.complete)d();else i.addEventListener('load',d);});
+var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in');});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.add('in');},(+el.dataset.d||0)*80);io.unobserve(el);}});},{rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(e){io.observe(e);});})();
+</script>
+<script src="/a11y.js" defer></script>
+</body>
+</html>
