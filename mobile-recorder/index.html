@@ -74,6 +74,7 @@ nav a{font-weight:700;text-decoration:none;font-size:15px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{font-weight:800;font-size:18px;cursor:pointer;min-height:32px}
 details p{margin-top:10px}
+details a{color:var(--red);font-weight:700}
 .last{background:var(--dark);color:#fff;padding:64px 0;text-align:center}
 .last p{color:#c3c9d2}
 .last .btn.o{color:#fff;border-color:#fff}
@@ -214,14 +215,14 @@ footer a{margin:0 10px}
 
   const faq = [
     ["למה האפליקציה לא בחנות של גוגל?", "גוגל לא מאשרת בחנות אפליקציות שמקליטות שיחות בדרך שהאפליקציה הזאת עובדת. לכן מקבלים קובץ התקנה ישירות, וההוראות מסבירות איך לאשר אותו בטלפון."],
-    ["זה חוקי להקליט שיחות?", "בישראל מותר להקליט שיחה שאתם משתתפים בה. האפליקציה מקליטה רק את השיחות שלכם. האזנה לשיחה של אחרים אסורה בחוק."],
+    ["זה חוקי להקליט שיחות?", "בישראל מותר להקליט שיחה שאתם משתתפים בה. האפליקציה מקליטה רק את השיחות שלכם.", 'האזנה לשיחה של אחרים אסורה בחוק. <a href="https://fs.knesset.gov.il/9/law/9_lsr_208328.PDF" rel="noopener">המקור: חוק האזנת סתר, התשל"ט 1979, באתר הכנסת</a>'],
     ["איפה ההקלטות נשמרות?", "בטלפון ובגוגל דרייב שלכם, בתיקייה \"הקלטות שיחות\". הן לא עוברות אלינו."],
     ["מה ההבדל בין הקובץ לפיקסל לקובץ לאנדרואיד?", "כל טלפון מטפל אחרת באפליקציות שלא מהחנות. כל קובץ מגיע עם הוראות שמתאימות לטלפון שלכם."],
     ["יש אייפון?", "לא. האפליקציה עובדת רק באנדרואיד 12 ומעלה."],
     ["על כמה טלפונים אפשר להתקין?", "רכישה אחת היא לטלפון אחד. הקוד האישי שתקבלו מפעיל את האפליקציה במכשיר שלכם."]
   ];
-  document.getElementById("faq").innerHTML = faq.map(([q, a]) =>
-    `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  document.getElementById("faq").innerHTML = faq.map(([q, a, more]) =>
+    `<details><summary>${q}</summary><p>${a}</p>${more ? `<p>${more}</p>` : ""}</details>`).join("");
 
   document.querySelectorAll("[data-pay]").forEach(a => {
     const url = PAY[a.dataset.pay];
