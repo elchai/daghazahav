@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { ARTICLES, PUBLISHED } from './articles-data.mjs';
 import { GUIDES, GUIDES_PUBLISHED, GUIDES_MODIFIED, PILLAR } from './guides-data.mjs';
 import { buildMarkdown } from './build-markdown.mjs';
+import { addGtm } from './gtm.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://daghazahav.com';
@@ -424,17 +425,17 @@ function sitemap() {
 }
 
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, 'index.html'), index());
+fs.writeFileSync(path.join(OUT, 'index.html'), addGtm(index()));
 for (const a of ARTICLES) {
   for (const s of a.related) if (!bySlug[s]) throw new Error(`${a.slug}: unknown related ${s}`);
   fs.mkdirSync(path.join(OUT, a.slug), { recursive: true });
-  fs.writeFileSync(path.join(OUT, a.slug, 'index.html'), article(a));
+  fs.writeFileSync(path.join(OUT, a.slug, 'index.html'), addGtm(article(a)));
 }
 for (const g of GUIDES) {
   const refs = [...g.systems, ...g.sections.flatMap((x) => x.body.flatMap((b) => b.systems || b.guides || []))];
   for (const s of refs) if (!bySlug[s]) throw new Error(`${g.slug}: unknown slug ${s}`);
   fs.mkdirSync(path.join(OUT, g.slug), { recursive: true });
-  fs.writeFileSync(path.join(OUT, g.slug, 'index.html'), guide(g));
+  fs.writeFileSync(path.join(OUT, g.slug, 'index.html'), addGtm(guide(g)));
 }
 sitemap();
 
