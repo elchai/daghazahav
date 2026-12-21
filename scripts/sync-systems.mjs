@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addGtm } from './gtm.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://daghazahav.com';
@@ -111,7 +112,7 @@ export function rewriteIndex(html, slug, live, external = []) {
   out = out.split(`${ORIGIN}/${slug}/app/`).join(`${live}app/`);
   for (const e of external) out = out.split(`${ORIGIN}/${slug}/${e}`).join(live + e); // pages that live only on the product domain
   if (!out.includes(MARK)) out = out.replace('</head>', `${tracking(slug)}</head>`);
-  return answersLinks(out, slug);
+  return addGtm(answersLinks(out, slug));
 }
 
 async function get(url) {
