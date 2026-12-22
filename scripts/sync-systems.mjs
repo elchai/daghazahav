@@ -40,6 +40,8 @@ export const SYSTEMS = [
   // app.html and smoov-sdk.js stay on smoovsign.com: the product itself, not mirrored.
   { slug: 'mefitson', live: 'https://mefitson.web.app/' },
   { slug: 'papiros', live: 'https://papiros.web.app/' },
+  // המערכת עצמה נשארת ב-tmichon.web.app/app/: תוסף השליטה מקבל פקודות רק משם
+  { slug: 'tmichon', live: 'https://tmichon.web.app/' },
   { slug: 'smoovsign', live: 'https://smoovsign.com/', external: ['app.html', 'smoov-sdk.js'] },
 ];
 
