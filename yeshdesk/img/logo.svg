@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 52 920 920" role="img" aria-label="YeshDesk">
+  <defs>
+    <linearGradient id="yd-c" gradientUnits="userSpaceOnUse" x1="735" y1="325" x2="330" y2="770"><stop offset="0" stop-color="#43de44"/><stop offset=".45" stop-color="#2ccb55"/><stop offset="1" stop-color="#00a86b"/></linearGradient>
+    <linearGradient id="yd-a" gradientUnits="userSpaceOnUse" x1="110" y1="560" x2="285" y2="735"><stop offset="0" stop-color="#4ade3a"/><stop offset="1" stop-color="#4ade3a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="yd-w" gradientUnits="userSpaceOnUse" x1="800" y1="135" x2="900" y2="388"><stop offset="0" stop-color="#4ade3a"/><stop offset="1" stop-color="#12b562"/></linearGradient>
+  </defs>
+  <g fill="#ffffff">
+    <path d="M190 509V418A83 83 0 0 1 273 335H656L598 352Q588 356 595 364L638 384L628 392H286A39 39 0 0 0 247 431V566Z"/>
+    <path d="M774 396V702A83 83 0 0 1 691 785H380L436 724H669A47 47 0 0 0 716 677V483L725 501L738 509Z"/>
+    <path d="M416 780H547C551 817 558 842 571 866H392C405 842 412 817 416 780Z"/>
+    <rect x="326" y="859" width="312" height="33" rx="16.5"/>
+  </g>
+  <path d="M85 602C70 587 72 567 87 553L105 539C131 524 163 526 184 543L298 659Q304 666 314 660C324 655 331 646 338 638C425 542 540 462 666 383L614 362L788 309L734 487L701 419C580 525 480 640 357 768C326 804 288 805 257 776Z" fill="url(#yd-c)"/>
+  <path d="M85 602C70 587 72 567 87 553L105 539C131 524 163 526 184 543L298 659Q304 666 314 660C324 655 331 646 338 638C425 542 540 462 666 383L614 362L788 309L734 487L701 419C580 525 480 640 357 768C326 804 288 805 257 776Z" fill="url(#yd-a)"/>
+  <g fill="none" stroke="url(#yd-w)" stroke-width="25" stroke-linecap="round"><path d="M730 146A230 230 0 0 1 960 376"/><path d="M730 198A177 178 0 0 1 907 376"/><path d="M730 250A124 126 0 0 1 854 376"/></g>
+</svg>
