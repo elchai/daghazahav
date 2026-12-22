@@ -1,0 +1,17 @@
+{
+  "name": "YeshDesk",
+  "short_name": "YeshDesk",
+  "description": "עזרה מרחוק עם שיחה חיה",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "https://yeshdesk.web.app/app/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/yeshdesk/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/yeshdesk/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/yeshdesk/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
