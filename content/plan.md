@@ -65,7 +65,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 33 | settlement-fees-collection | גביית דמי ועד בישוב: איך מסדרים חיובים ותזכורות | גביית דמי ועד | informational | yishuvon | done |
 | 34 | guard-patrol-qr-nfc | סיורי שמירה עם נקודות ביקורת QR ו-NFC | מערכת סיורים לשומרים | informational | mishmeron | done |
 | 35 | certification-expiry-tracking | מעקב הסמכות ותוקף רישיונות לעובדים | מעקב תוקף רישיונות עובדים | informational | mishmeron, mitvachon | done |
-| 36 | venue-calendar-double-booking | יומן תפוסה לאולם: איך מונעים הזמנה כפולה | יומן תפוסה לאולם אירועים | informational | hafakon, iruchon | todo |
+| 36 | venue-calendar-double-booking | יומן תפוסה לאולם: איך מונעים הזמנה כפולה | יומן תפוסה לאולם אירועים | informational | hafakon, iruchon | done |
 | 37 | feedback-and-google-reviews | משוב אחרי שירות וביקורות בגוגל: איך בונים תהליך | איך לקבל ביקורות בגוגל | informational | hafakon, iruchon | todo |
 | 38 | print-proof-approval | אישור הדמיה לפני הדפסה: תהליך שחוסך טעויות | אישור הדמיה בית דפוס | informational | dfuson | todo |
 | 39 | guide-scheduling-field-trips | שיבוץ מדריכים לטיולים: זמינות, הסמכות ותיק טיול | שיבוץ מדריכי טיולים | informational | iruchon | todo |
