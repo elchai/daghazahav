@@ -48,7 +48,7 @@
   const NAMES = {
     yishuvon: 'ישובון', gadudon: 'גדודון', hafakon: 'הפקון', mosachun: 'מוסכון',
     kehilot: 'קהילה בבניין', iruchon: 'אירוחון', mifalon: 'מפעלון',
-    mishmeron: 'משמרון', mitvachon: 'מטווחון', dfuson: 'דפוסון', misadon: 'מסעדון', nahagon: 'נהגון', atzmaon: 'עצמאון', kablon: 'קבלון', amooton: 'עמותון', timchuron: 'תמחורון', timlulon: 'תמלולון', shraga: 'SHRAGA', smoovsign: 'SmoovSign', mefitson: 'מפיצון', papiros: 'פפירוס', tmichon: 'תמיכון', ai: 'תותח AI'
+    mishmeron: 'משמרון', mitvachon: 'מטווחון', dfuson: 'דפוסון', misadon: 'מסעדון', nahagon: 'נהגון', atzmaon: 'עצמאון', kablon: 'קבלון', amooton: 'עמותון', timchuron: 'תמחורון', timlulon: 'תמלולון', shraga: 'SHRAGA', smoovsign: 'SmoovSign', mefitson: 'מפיצון', papiros: 'פפירוס', yeshdesk: 'YeshDesk', ai: 'תותח AI'
   };
   const systemName = NAMES[system] || system;
   const sent = new Set(); // in memory only: no names or phones in storage or analytics
