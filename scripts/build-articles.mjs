@@ -39,8 +39,8 @@ const heDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.62-.24-.37a9.8 9.8 0 0 1-1.5-5.22c0-5.42 4.42-9.84 9.85-9.84 2.63 0 5.1 1.03 6.96 2.89a9.78 9.78 0 0 1 2.88 6.96c0 5.43-4.42 9.84-9.86 9.84zm8.38-18.22A11.77 11.77 0 0 0 12.04 0C5.5 0 .17 5.33.16 11.88c0 2.1.55 4.14 1.6 5.94L.06 24l6.33-1.66a11.86 11.86 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.52-8.4z"/></svg>';
 
 const ORG = {
-  '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID, name: 'דג הזהב', alternateName: 'DAGHAZAHAV', url: `${ORIGIN}/`,
-  logo: { '@type': 'ImageObject', url: `${ORIGIN}/daghazahav-logo-new.png` }, telephone: '+972-54-201-2000',
+  '@type': ['Organization', 'ProfessionalService'], '@id': ORG_ID, name: 'דג הזהב', alternateName: ['DAG HAZAHAV', 'DAGHAZAHAV'], url: `${ORIGIN}/`,
+  logo: { '@type': 'ImageObject', url: `${ORIGIN}/brand/dag-hazahav-logo-1200.png` }, telephone: '+972-54-201-2000',
   founder: { '@type': 'Person', '@id': PERSON_ID, name: 'אלחי פיין', url: 'https://elchai.co.il/about/' },
 };
 const PERSON = {
@@ -95,14 +95,14 @@ function head({ title, description, canonical, image, type, ld }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4LJ0HYEW9L');gtag('config','AW-1038551960');</script>
 <script src="/lead-tracking.js" defer></script>
 <script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': ld })}</script>
-<link rel="stylesheet" href="/dz-logo.css?v=1">
+<link rel="stylesheet" href="/dz-logo.css?v=2">
 </head>`;
 }
 
 function nav(current) {
   const cur = (k) => (k === current ? ' aria-current="page"' : '');
   return `<header class="nav"><div class="nav-in">
-<a href="/" class="nav-logo" aria-label="דג הזהב, לעמוד הבית"><span class="dz-logo" aria-hidden="true"><svg class="dz-mark" viewBox="40 40 792 655" aria-hidden="true" focusable="false"><path fill="#FFDF80" d="M40 108H178V435L230 368H362L298 462L178 628H40Z M300 280L462 40H598L530 140L362 368Z M696 368H832L600 695L532 602Z"/><path fill="#F7B021" d="M178 108L362 368H230L178 300Z M530 140L598 40L832 368H696Z M298 462L362 368L600 695H464Z"/></svg><span class="dz-words"><span class="dz-name">DAG HAZAHAV</span><span class="dz-tag">פיתוח מערכות ניהול מתקדמות</span></span></span></a>
+<a href="/" class="nav-logo" aria-label="דג הזהב, לעמוד הבית"><img class="dz-logo" src="/brand/dag-hazahav-logo-slogan-light.svg" width="237" height="38" alt=""></a>
 <nav aria-label="ראשי"><ul class="nav-links">
 <li class="hide-sm"><a href="/#projects">המערכות</a></li>
 <li><a href="/articles/"${cur('articles')}>מאמרים</a></li>
@@ -115,7 +115,7 @@ function nav(current) {
 function foot(sys) {
   const msg = encodeURIComponent('שלום אלחי, הגעתי מהמאמרים באתר ואשמח לפרטים על מערכת לארגון שלי');
   return `<footer><div class="wrap foot-in">
-<span class="foot-logo">DAGHAZAHAV</span>
+<img class="dz-logo dz-logo--foot" src="/brand/dag-hazahav-logo-slogan-dark.svg" width="212" height="34" alt="DAG HAZAHAV">
 <nav class="foot-links" aria-label="קישורים בתחתית">
 <a href="/">עמוד הבית</a>
 <a href="/articles/">מאמרים</a>
@@ -123,7 +123,7 @@ function foot(sys) {
 <a href="/accessibility.html">הצהרת נגישות</a>
 <a href="tel:${PHONE}">${PHONE}</a>
 </nav>
-<span class="foot-copy">© 2026 DAGHAZAHAV. כל הזכויות שמורות.</span>
+<span class="foot-copy">© 2026 DAG&nbsp;HAZAHAV. כל הזכויות שמורות.</span>
 </div></footer>
 <a class="fab-wa" href="${WA}${msg}" target="_blank" rel="noopener" aria-label="דברו איתנו בוואצאפ" onclick="window.trackWhatsApp&&trackWhatsApp('article_fab_${sys}')">${WA_ICON}</a>
 <script>
@@ -353,7 +353,7 @@ ${foot(`guide_${g.slug}`)}`;
 const LATEST = GUIDES_MODIFIED > MODIFIED ? GUIDES_MODIFIED : MODIFIED;
 function index() {
   const canonical = `${ORIGIN}/articles/`;
-  const title = 'מאמרים ומדריכים על מערכות ניהול | DAGHAZAHAV';
+  const title = 'מאמרים ומדריכים על מערכות ניהול | DAG HAZAHAV';
   const description = 'מדריכים לפיתוח מערכת ניהול בהתאמה אישית ומאמר מעמיק על כל מערכת של דג הזהב: ישובון, הפקון, מוסכון, קהילה בבניין, אירוחון, מפעלון, משמרון, מטווחון, דפוסון ו-CRAZY CRM.';
   const guides = [pillar, ...GUIDES.filter((g) => !g.pillar)];
   const all = [...guides, ...ARTICLES];

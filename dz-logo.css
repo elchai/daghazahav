@@ -1,9 +1,8 @@
-/* לוגו דג הזהב בסרגל העליון: סמל וקטורי וטקסט חי, חד בכל מסך ובכל זום.
-   הגודל נקבע ב-font-size של .dz-logo (גובה הלוגו בפיקסלים), והכל נגזר ממנו ב-em. */
-.dz-logo { display: inline-flex; align-items: center; gap: .2em; font-size: 42px; line-height: 1; direction: rtl; vertical-align: middle; }
-.dz-mark { display: block; flex: none; height: .9em; width: auto; }
-.dz-words { display: flex; flex-direction: column; direction: ltr; }
-.dz-name { font-family: 'Orbitron', sans-serif; font-weight: 600; font-size: .464em; letter-spacing: .03em; word-spacing: .18em; line-height: 1; color: #FBBA35; white-space: nowrap; }
-.dz-tag { font-family: 'Heebo', sans-serif; font-weight: 500; font-size: .348em; line-height: 1.1; margin-top: .2em; color: #0f1729; direction: rtl; white-space: nowrap; text-align: justify; text-align-last: justify; }
+/* לוגו דג הזהב: הקובץ מספר המותג (SVG באותיות מצוירות), חד בכל מסך ובכל זום.
+   --dz-h הוא גובה הלוגו. היחס רוחב לגובה הוא 6.229, לכן 29px גובה = 180.6px רוחב, המינימום בספר המותג. */
+.dz-logo { --dz-h: 38px; display: block; flex: none; height: var(--dz-h); width: auto; aspect-ratio: 1365.05 / 219.16; max-width: none; }
+.dz-logo--foot { --dz-h: 34px; }
+/* גובר על כללי .nav-logo img הישנים שבדפים ובקובץ light.css, אחרת הם קובעים את הגובה */
+.nav .nav-logo img.dz-logo { height: var(--dz-h) !important; }
 .nav-logo .nav-slogan { display: none !important; }
-@media (max-width: 480px) { .dz-logo { font-size: 32px; } }
+@media (max-width: 480px) { .dz-logo, .dz-logo--foot { --dz-h: 29px; } }
