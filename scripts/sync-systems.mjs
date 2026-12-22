@@ -158,6 +158,7 @@ export async function sync(sys) {
     // same for an app mounted at /app/ (kablon: signup, login and dashboard on kabalon.web.app/app/)
     text = text.replace(/(["'])\/app\/(["'?#])/g, (m, q, end) => q + sys.live + 'app/' + end);
     if (p === 'index.html') text = rewriteIndex(text, sys.slug, sys.live, sys.external);
+    else if (ext === '.html') text = addGtm(text); // privacy, accessibility and terms carry the tag too
     for (const e of entries) {
       const m = text.match(new RegExp(`["'\`(=]/${escape(e)}[/"'\`)?#]`));
       if (m) leftovers.push(`${p}: ${m[0]}`);
