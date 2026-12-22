@@ -34,6 +34,7 @@ a{color:var(--accent)}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 header.top{position:sticky;top:0;z-index:5;background:rgba(13,13,20,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.top a:has(img){flex:none}
 .top img{height:34px;width:auto;display:block}
 .top nav{display:flex;gap:18px;font-size:15px}
 .top nav a{color:var(--dim);text-decoration:none}
@@ -69,6 +70,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
 footer a{color:var(--dim)}
 .hub li{margin-bottom:14px}
 .hub a{font-weight:600;font-size:18px}
+@media (max-width:480px){.top img{height:29px}.top .wrap{gap:10px}.top nav{gap:10px;font-size:13.5px}.top nav a{white-space:nowrap}}
 @media (max-width:560px){.top nav a.hide-sm{display:none}body{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.related a{transition:none}}
 </style>
@@ -80,7 +82,7 @@ footer a{color:var(--dim)}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <header class="top"><div class="wrap">
-<a href="/" aria-label="דג הזהב - עמוד הבית"><img src="/daghazahav-logo-new.png" alt="דג הזהב"></a>
+<a href="/" aria-label="דג הזהב - עמוד הבית"><img src="/brand/dag-hazahav-logo-slogan-dark.svg" width="212" height="34" alt="דג הזהב"></a>
 <nav><a href="/" class="hide-sm">עמוד הבית</a><a href="/answers/">שאלות ותשובות</a><a href="/#contact">צור קשר</a></nav>
 </div></header>
 <main class="wrap">

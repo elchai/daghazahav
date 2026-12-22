@@ -1,4 +1,4 @@
-/* DAGHAZAHAV upgrade layer: additive only, no change to tracking, i18n or the CMS loader. */
+/* DAG HAZAHAV upgrade layer: additive only, no change to tracking, i18n or the CMS loader. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

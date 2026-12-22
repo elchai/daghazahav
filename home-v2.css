@@ -11,7 +11,7 @@
 
 /* ── HERO ── */
 .hero-content { max-width: 1040px; }
-/* One brand presence: the nav logo with its slogan. The old DAGHAZAHAV wordmark and the
+/* One brand presence: the nav logo with its slogan. The old DAG HAZAHAV wordmark and the
    spaced "ד ג ה ז ה ב" line predate the two-line headline and doubled the brand above it
    (reported from mobile 19.11.2026). The H1 stays in the DOM for search engines and screen readers. */
 .hero-content .hero-brand {
@@ -51,7 +51,7 @@
   .hero-stat b { font-size: 1.3rem; }
   .hero-stat span { font-size: .76rem; white-space: normal; line-height: 1.3; }
   /* "About" paragraphs come from the CMS with desktop line breaks; on a phone they cut
-     sentences mid-way and leave "DAGHAZAHAV," alone on a line, so the text flows instead */
+     sentences mid-way and leave "DAG HAZAHAV," alone on a line, so the text flows instead */
   .about .about-grid .rev > p br { display: none; }
 }
 
