@@ -168,11 +168,11 @@
 
 [לאתר מקליטון](https://daghazahav.com/recorder/)
 
-### תמיכון - עזרה מרחוק עם שיחה חיה
+### YeshDesk - עזרה מרחוק עם שיחה חיה
 
 קוד אחד מחבר בין שני מחשבים. רואים את המסך, מדברים תוך כדי, מסמנים, מעבירים קבצים ושולטים באישור.
 
-[לאתר תמיכון](https://daghazahav.com/tmichon/)
+[לאתר YeshDesk](https://daghazahav.com/yeshdesk/)
 
 המייסד
 
