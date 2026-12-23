@@ -39,7 +39,7 @@ body::before {
 .nav-logo img { mix-blend-mode: normal; }
 .nav-links a { color: #3c465c; }
 .nav-cta { color: #fff !important; background: linear-gradient(135deg, #0a8fb5, #0b6fa0) !important; }
-.mob-menu { background: rgba(255,255,255,0.97); }
+.mob-menu { background: #fff; }
 .burger span { background: var(--text); }
 
 /* Cards: white with soft shadow instead of glow */
