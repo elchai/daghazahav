@@ -5490,7 +5490,7 @@ YeshDesk מחברת בין שני מחשבים עם מספר אחד.
 [הורדה ל-Windows](https://github.com/elchai/yeshdesk-control/releases/latest/download/YeshDesk-Setup.exe) Mac בקרוב [שאלה בוואצאפ](https://wa.me/972542012000?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20YeshDesk) [פתיחה בדפדפן](https://yeshdesk.web.app/app/)
 
 - חינם לכולם
-- כל חיבור באישור
+- חיבור באישור שלכם
 - בעברית מלאה
 
 המחשב של יעל
@@ -5669,7 +5669,7 @@ Ctrl + C Ctrl + V Alt + Tab Win + R
 
 אשרו רק אדם שאתם מכירים או שפניתם אליו בעצמכם.
 
-### כל חיבור באישור
+### חיבור באישור שלכם
 
 הבקשה מופיעה על המסך ואתם מחליטים מה לפתוח.
 
