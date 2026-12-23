@@ -207,7 +207,7 @@ td { color: #26304a; }
 .about b { color: var(--text); }
 
 /* Footer: dark, as on the home page */
-footer { background: #0f1729; color: #a9b3c9; margin-top: 70px; padding: 34px 0 96px; position: relative; z-index: 1; }
+footer { background: #12325E; color: #a9b3c9; margin-top: 70px; padding: 34px 0 96px; position: relative; z-index: 1; }
 .foot-in { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; justify-content: space-between; }
 .foot-logo { font-family: 'Orbitron', 'Heebo', sans-serif; font-weight: 700; letter-spacing: 2px; color: #fff; font-size: 18px; }
 footer a { color: #e2e8f4; text-decoration: none; }
