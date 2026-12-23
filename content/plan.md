@@ -18,6 +18,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 
 | # | slug | כותרת | שאילתת יעד | intent | מאמרי מערכות לקישור | status |
 |---|------|-------|------------|--------|---------------------|--------|
+| 54 | business-automation-software | תוכנה לאוטומציות לעסק: איך מתחילים ומה לבדוק לפני שבוחרים | תוכנה לאוטומציות לעסק | commercial | otomaton | done |
 | 53 | remote-support-software-for-business | תוכנה לתמיכה מרחוק בעברית: מה לבדוק לפני שמתחברים ללקוח | תוכנה לתמיכה מרחוק | commercial | yeshdesk | done |
 | 52 | business-accounts-management-software | מערכת לניהול חשבונות לעסק: מהצעת המחיר ועד רואה החשבון | מערכת לניהול חשבונות לעסק | commercial | papiros | done |
 | 51 | affiliate-program-management-software | מערכת לניהול תוכנית שותפים: מי הביא את הלקוח וכמה מגיע לו | מערכת לניהול תוכנית שותפים | commercial | mefitson | done |
