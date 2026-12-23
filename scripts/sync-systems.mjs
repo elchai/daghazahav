@@ -42,6 +42,8 @@ export const SYSTEMS = [
   { slug: 'papiros', live: 'https://papiros.web.app/' },
   // המערכת עצמה נשארת ב-yeshdesk.web.app/app/: תוסף השליטה מקבל פקודות רק משם
   { slug: 'yeshdesk', live: 'https://yeshdesk.web.app/' },
+  // העורך עצמו נשאר ב-otomaton.web.app/app/ (כניסה, ניסיון וייבוא)
+  { slug: 'otomaton', live: 'https://otomaton.web.app/' },
   { slug: 'smoovsign', live: 'https://smoovsign.com/', external: ['app.html', 'smoov-sdk.js'] },
 ];
 
@@ -72,6 +74,9 @@ export function refs(text, fromPath, live) {
     const p = path.posix.normalize(path.posix.join('/', ref.startsWith('/') ? '' : dir, ref)).slice(1);
     if (p && !p.startsWith('..')) out.add(p);
   }
+  // Paths built at runtime, `/img/brands/${file}` with file = "gmail.svg": try every bare file name in that folder.
+  const bare = [...out].filter((p) => !p.includes('/'));
+  for (const m of text.matchAll(/`\/([A-Za-z0-9_\-./]+\/)\$\{[\w$.]+\}`/g)) for (const f of bare) out.add(m[1] + f);
   // Absolute links to the product's own domain (og:image, canonical assets).
   if (live) for (const m of text.matchAll(new RegExp(escape(live) + `(${FILE})`, 'g'))) out.add(m[1]);
   return out;

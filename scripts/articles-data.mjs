@@ -648,7 +648,7 @@ export const ARTICLES = [
     tagline: 'מערכת מתקדמת לניהול מטווחים',
     product: 'https://daghazahav.com/mitvachon/',
     productLabel: 'לאתר מטווחון',
-    img: '/screenshots/sys-mitvachon.jpg?v=1',
+    img: '/screenshots/sys-mitvachon.jpg?v=2',
     answers: '/answers/shooting-range-management-system/',
     title: 'מטווחון: מערכת לניהול מטווח ירי, נשק ותחמושת | דג הזהב',
     description: 'מה זה מטווחון: לוח מסלולים חי, הזמנות וקורסים, רישום יורים עם רישיון והצהרת בריאות, תדריך בטיחות בחתימה דיגיטלית, נשק ותחמושת ודוחות לרגולציה.',
