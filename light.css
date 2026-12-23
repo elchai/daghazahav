@@ -106,7 +106,7 @@ body::before {
 .story-phone { box-shadow: 0 30px 50px -24px rgba(17,26,46,.45); }
 
 /* Footer stays dark: anchors the page */
-footer { background: #0f1729; border-top: 0; }
+footer { background: #12325E; border-top: 0; }
 footer .foot-copy, footer .foot-phone, footer .foot-about { color: #a9b3c9; }
 footer a { color: #e2e8f4; }
 
