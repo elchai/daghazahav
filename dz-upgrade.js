@@ -262,3 +262,4 @@
     hero.parentNode.insertBefore(strip, hero.nextSibling);
   }
 })();
+import('./nb.js').then(function (m) { m.bindPrepositions(document.body); }); // כל משפט בשורה משלו
