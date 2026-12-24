@@ -68,7 +68,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 34 | guard-patrol-qr-nfc | סיורי שמירה עם נקודות ביקורת QR ו-NFC | מערכת סיורים לשומרים | informational | mishmeron | done |
 | 35 | certification-expiry-tracking | מעקב הסמכות ותוקף רישיונות לעובדים | מעקב תוקף רישיונות עובדים | informational | mishmeron, mitvachon | done |
 | 36 | venue-calendar-double-booking | יומן תפוסה לאולם: איך מונעים הזמנה כפולה | יומן תפוסה לאולם אירועים | informational | hafakon, iruchon | done |
-| 37 | feedback-and-google-reviews | משוב אחרי שירות וביקורות בגוגל: איך בונים תהליך | איך לקבל ביקורות בגוגל | informational | hafakon, iruchon | todo |
+| 37 | feedback-and-google-reviews | משוב אחרי שירות וביקורות בגוגל: איך בונים תהליך | איך לקבל ביקורות בגוגל | informational | hafakon, iruchon | done |
 | 38 | print-proof-approval | אישור הדמיה לפני הדפסה: תהליך שחוסך טעויות | אישור הדמיה בית דפוס | informational | dfuson | todo |
 | 39 | guide-scheduling-field-trips | שיבוץ מדריכים לטיולים: זמינות, הסמכות ותיק טיול | שיבוץ מדריכי טיולים | informational | iruchon | todo |
 | 40 | ai-in-management-systems | בינה מלאכותית במערכת ניהול: שימושים מעשיים | בינה מלאכותית במערכת ניהול | informational | mifalon, mosachun, crazy-crm | todo |
