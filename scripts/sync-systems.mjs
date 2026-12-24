@@ -44,6 +44,8 @@ export const SYSTEMS = [
   { slug: 'yeshdesk', live: 'https://yeshdesk.web.app/' },
   // העורך עצמו נשאר ב-otomaton.web.app/app/ (כניסה, ניסיון וייבוא)
   { slug: 'otomaton', live: 'https://otomaton.web.app/' },
+  // קביעת התור עצמה וה-API נשארים ב-pgishon.web.app
+  { slug: 'pgishon', live: 'https://pgishon.web.app/', external: ['dag-hazahav', 'v1/openapi.json'] },
   { slug: 'smoovsign', live: 'https://smoovsign.com/', external: ['app.html', 'smoov-sdk.js'] },
 ];
 
