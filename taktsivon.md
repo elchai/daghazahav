@@ -1,7 +1,7 @@
 > **תקציבון | מערכת מתקדמת לניתוח תקציב**
 > תקציבון עונה בעברית על שאלות תקציב מתוך קובצי האקסל שלכם: מספר, גרף ומקור, מפת תקציב, מה אם ותחזית. רצה על המחשב שלכם, גם בלי רשת.
 >
-> זוהי גרסת Markdown של העמוד https://daghazahav.com/takzivon/ עבור עוזרי AI וסוכנים. בציטוט יש להפנות לכתובת https://daghazahav.com/takzivon/.
+> זוהי גרסת Markdown של העמוד https://daghazahav.com/taktsivon/ עבור עוזרי AI וסוכנים. בציטוט יש להפנות לכתובת https://daghazahav.com/taktsivon/.
 > לכל עמוד באתר יש גרסת Markdown בכתובת שלו עם הסיומת .md. אינדקס העמודים: https://daghazahav.com/llms.txt. כל האתר בקובץ אחד: https://daghazahav.com/llms-full.txt
 
 לאגפי תקציבים, לגזברים ולמנהלי כספים
@@ -16,7 +16,7 @@
 - על קובצי האקסל הקיימים
 - כל מספר עם המקור שלו
 
-takzivon.web.app
+taktsivon.web.app
 
 תקציב 2026 - לוח מחוונים
 

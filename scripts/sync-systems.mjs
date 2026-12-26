@@ -46,8 +46,8 @@ export const SYSTEMS = [
   { slug: 'otomaton', live: 'https://otomaton.web.app/' },
   // קביעת התור עצמה וה-API נשארים ב-pgishon.web.app
   { slug: 'pgishon', live: 'https://pgishon.web.app/', external: ['dag-hazahav', 'v1/openapi.json'] },
-  // המערכת עצמה רצה במחשב של הלקוח; דף הכניסה נשאר ב-takzivon.web.app/app/
-  { slug: 'takzivon', live: 'https://takzivon.web.app/' },
+  // המערכת עצמה רצה במחשב של הלקוח; דף הכניסה נשאר ב-taktsivon.web.app/app/
+  { slug: 'taktsivon', live: 'https://taktsivon.web.app/' },
   { slug: 'smoovsign', live: 'https://smoovsign.com/', external: ['app.html', 'smoov-sdk.js'] },
 ];
 
