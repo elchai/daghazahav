@@ -18,6 +18,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 
 | # | slug | כותרת | שאילתת יעד | intent | מאמרי מערכות לקישור | status |
 |---|------|-------|------------|--------|---------------------|--------|
+| 56 | budget-analysis-software | מערכת לניתוח תקציב: מה לבדוק לפני שסומכים על המספרים | מערכת לניתוח תקציב | commercial | taktsivon | done |
 | 55 | appointment-scheduling-software | מערכת לקביעת תורים לעסק: מה לבדוק לפני ששולחים קישור ללקוחות | מערכת לקביעת תורים לעסק | commercial | pgishon | done |
 | 54 | business-automation-software | תוכנה לאוטומציות לעסק: איך מתחילים ומה לבדוק לפני שבוחרים | תוכנה לאוטומציות לעסק | commercial | otomaton | done |
 | 53 | remote-support-software-for-business | תוכנה לתמיכה מרחוק בעברית: מה לבדוק לפני שמתחברים ללקוח | תוכנה לתמיכה מרחוק | commercial | yeshdesk | done |
