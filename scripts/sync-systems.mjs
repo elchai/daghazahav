@@ -99,22 +99,41 @@ export function rewrite(text, slug, entries, ext) {
 // The answer page that names this product. Linking the product page to it (and it back to
 // the product) is what lets Google and AI engines connect the question to the product.
 export const ANSWERS = {
-  mosachun: ['garage-management-system-whatsapp-quotes', 'מערכת ניהול למוסך עם הצעת מחיר בוואצאפ'],
-  mifalon: ['management-system-small-medium-factory', 'מערכת ניהול למפעל קטן או בינוני'],
-  yishuvon: ['settlement-moshav-management-system', 'מערכת לניהול ישוב או מושב'],
+  mosachun: ['garage-management-system-whatsapp-quotes', 'מערכת ניהול למוסך עם הצעת מחיר בוואצאפ', 'garage-management-whatsapp-quote-comparison'],
+  mifalon: ['management-system-small-medium-factory', 'מערכת ניהול למפעל קטן או בינוני', 'factory-management-system-israel-comparison'],
+  yishuvon: ['settlement-moshav-management-system', 'מערכת לניהול ישוב או מושב', 'yishuv-moshav-management-systems-comparison'],
   kehilot: ['building-neighborhood-community-management-system', 'מערכת לניהול קהילה בבניין או בשכונה'],
   hafakon: ['event-production-management-system', 'מערכת לניהול חברת הפקת אירועים'],
-  iruchon: ['hospitality-compound-management-system', 'מערכת לניהול מתחם אירוח וצימרים'],
-  mishmeron: ['security-company-shift-management-system', 'מערכת לניהול חברת שמירה ומשמרות'],
-  mitvachon: ['shooting-range-management-system', 'מערכת לניהול מטווח ירי, נשק ותחמושת'],
+  iruchon: ['hospitality-compound-management-system', 'מערכת לניהול מתחם אירוח וצימרים', 'zimmer-guesthouse-management-systems-comparison'],
+  mishmeron: ['security-company-shift-management-system', 'מערכת לניהול חברת שמירה ומשמרות', 'security-company-shift-management-comparison'],
+  mitvachon: ['shooting-range-management-system', 'מערכת לניהול מטווח ירי, נשק ותחמושת', 'shooting-range-management-system-israel'],
 };
 const AMARK = '<!-- daghazahav:answers -->';
+const AEND = '<!-- /daghazahav:answers -->';
+const ACSS = `<style>.dz-qa{background:#f6f8fc;color:#111a2e;font:17px/1.75 Heebo,system-ui,sans-serif;padding:44px 18px 36px;text-align:right}.dz-qa>div{max-width:860px;margin:0 auto}.dz-qa h2{font-size:clamp(22px,3.6vw,30px);line-height:1.3;font-weight:800;margin:0 0 14px;color:#12325e;text-wrap:balance}.dz-qa p{margin:0 0 14px;color:#111a2e;text-wrap:pretty}.dz-qa .tbl{overflow-x:auto;margin:14px 0 18px;border:1px solid #dbe3f0;border-radius:14px;background:#fff}.dz-qa table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px}.dz-qa caption{text-align:right;padding:12px 14px;color:#4f5a72;font-size:14px}.dz-qa th,.dz-qa td{padding:11px 14px;border-top:1px solid #dbe3f0;text-align:right;vertical-align:top;color:#111a2e}.dz-qa thead th{color:#12325e;border-top:0}.dz-qa details{background:#fff;border:1px solid #dbe3f0;border-radius:14px;padding:13px 17px;margin-bottom:10px}.dz-qa summary{cursor:pointer;font-weight:600}.dz-qa details p{margin:10px 0 0}.dz-qa a{color:#1d4fa3}</style>`;
+
+// The full answer from the comparison page, on the product page itself. AI engines know the product pages and not the
+// answer pages (27.12.2026: of 23 answer pages none was ever returned by the engine's search), so the answer has to be here too.
+export function answersBlock(slug, read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')) {
+  const a = ANSWERS[slug];
+  if (!a) return '';
+  const links = `<p><a href="${ORIGIN}/answers/${a[2] || a[0]}/">${a[1]}: ${a[2] ? 'ההשוואה המלאה' : 'שאלות ותשובות'}</a><br><a href="${ORIGIN}/answers/">כל השאלות והתשובות של&nbsp;דג הזהב</a></p>`;
+  let html = '';
+  try { html = a[2] ? read(`answers/${a[2]}/index.html`) : ''; } catch { /* page not there yet: links only */ }
+  const answer = html.match(/<p class="answer">([\s\S]*?)<\/p>/)?.[1];
+  const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1];
+  const table = html.match(/<div class="tbl">[\s\S]*?<\/table><\/div>/)?.[0] || '';
+  const faq = (html.match(/<details>[\s\S]*?<\/details>/g) || []).slice(0, 4).join('\n');
+  const body = answer ? `<h2>${h1}</h2>\n<p>${answer}</p>\n${table}\n${faq}\n` : '';
+  return `${AMARK}${ACSS}<section class="dz-qa" dir="rtl" aria-label="שאלות ותשובות"><div>${body}${links}</div></section>${AEND}\n`;
+}
 
 export function answersLinks(html, slug) {
-  const a = ANSWERS[slug];
-  if (!a || html.includes(AMARK)) return html;
-  const nav = `${AMARK}<nav aria-label="שאלות ותשובות" dir="rtl" style="max-width:72rem;margin:0 auto;padding:16px 20px 28px;text-align:center;font:14px/1.7 Heebo,system-ui,sans-serif;opacity:.85"><a href="${ORIGIN}/answers/${a[0]}/" style="color:inherit">${a[1]}: שאלות ותשובות</a> · <a href="${ORIGIN}/answers/" style="color:inherit">כל השאלות והתשובות של&nbsp;דג הזהב</a></nav>\n`;
-  return html.replace('</body>', `${nav}</body>`);
+  const block = answersBlock(slug);
+  if (!block) return html;
+  // Replace what an earlier sync left (the old short nav, or this block).
+  const clean = html.replace(new RegExp(`${AMARK}(?:<nav[\\s\\S]*?</nav>|[\\s\\S]*?${AEND})\\n?`), '');
+  return clean.replace('</body>', () => `${block}</body>`);
 }
 
 export function rewriteIndex(html, slug, live, external = []) {
