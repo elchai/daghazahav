@@ -60,3 +60,18 @@ html.big body{zoom:1.15}html.con{--mut:#14233a;--line:#5b6f8c;--bg:#fff;--tint:#
 .strip-cta svg{width:20px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){.strip,.strip-mon,.strip-cta,.strip-cta svg{animation:none}}
+
+/* האייקון בצד שמאל מול הכותרת, 64 פיקסלים, והטקסט מתחת ברוחב מלא (כלל 6, 28.12.2026) */
+.card:has(>.ico){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
+.card:has(>.ico)>*{grid-column:1/-1}
+.card>.ico{grid-column:2;grid-row:1;width:64px;height:64px;border-radius:18px;transition:transform .3s}
+.card>.ico svg{width:32px;height:32px}
+.card:hover>.ico{transform:rotate(-6deg) scale(1.08)}
+.card:has(>.ico)>h3{grid-column:1;grid-row:1;align-self:center;margin-top:0}
+.card:has(>.ico)>p{margin-top:12px}
+.card:has(>.ico)>q{justify-self:start}
+.steps .card>em{position:static;grid-column:1;grid-row:1;align-self:center}
+.steps .card:has(>.ico)>h3{grid-column:1/-1;grid-row:2;margin-top:14px}
+.steps .card:has(>.ico)>p{margin-top:6px}
+@media(min-width:641px) and (max-width:1023px){.card:has(>.ico){padding:20px 18px;column-gap:8px}.card>.ico{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.card:hover>.ico{transform:none}}
