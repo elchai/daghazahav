@@ -57,7 +57,7 @@
   if (grid && filters && ctl) (function () {
     var cards = $$('.proj', grid);
     var pauseBtn = $('.dz-car-pause', ctl), allBtn = $('.dz-car-all', ctl);
-    var SPEED = 34, HOLD_MS = 900, ARROW_HOLD_MS = 2500;   // px per second; rest after a swipe / an arrow
+    var SPEED = 40.8, HOLD_MS = 900, ARROW_HOLD_MS = 2500;   // px per second; rest after a swipe / an arrow
     var cat = 'all', expanded = false, userPaused = false, hover = false, focusIn = false, touching = false;
     var inView = false, holdUntil = 0, looping = false, perView = 3, setW = 0, base = 0, step = 0;
     var x = 0, vel = 0, frac = 0, synced = false, last = 0, raf = 0, endTimer = 0, lastW = window.innerWidth;
