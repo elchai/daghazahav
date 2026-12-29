@@ -133,3 +133,53 @@ input, textarea { caret-color: #1d4fa3; }
 .sm-zoom-cta, .sm-zoom-cta:hover { background: linear-gradient(180deg, #2a63c4, #1d4fa3); box-shadow: 0 10px 22px -12px rgba(17,26,46,.5); }
 .lp-wa, .sm-cta:not(.sm-zoom-cta) { background: #12874a; }
 .lp-wa:hover, .sm-cta:not(.sm-zoom-cta):hover { background: #0f7440; }
+
+/* ── Design rules pass (29.12.2026) ── */
+
+/* 17. System cards: the whole card is the link. The button's link is stretched over the card, so a tap, a middle
+   click and "open in a new tab" all behave like a normal link. The link itself must stay unpositioned for that. */
+.proj-grid .proj { cursor: pointer; }
+.proj-grid .proj-link:not(.proj-link-wa) { position: static; }
+.proj-grid .proj-link:not(.proj-link-wa)::after,
+.proj-grid .proj-link.proj-link-form::after { content: ''; display: block; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.proj-grid .proj-link.proj-link-wa { z-index: 3; }
+.proj-grid .proj-link:hover { transform: none; }
+.proj-grid .proj:has(.proj-link:not(.proj-link-wa):hover) .proj-link:not(.proj-link-wa) { background-color: #1d4fa3; border-color: #1d4fa3; color: #fff; }
+.proj-grid .proj:has(.proj-link:not(.proj-link-wa):focus-visible) { outline: 3px solid #1d4fa3; outline-offset: 3px; }
+
+/* 18. Card buttons sit in the middle of the card with the label in the middle of the button (rule 5). The arrow is
+   a drawn icon on the end side, balanced by equal padding, instead of a text glyph that pushed the label aside. */
+.proj-grid .proj-body { display: flex; flex-direction: column; }
+.proj-grid .proj-body > .proj-link, .proj-grid .proj-body > .proj-actions,
+.proj-grid.dz-row .proj-body > .proj-link, .proj-grid.dz-row .proj-body > .proj-actions { margin-top: auto; align-self: center; justify-content: center; }
+.proj-grid .proj-body > .proj-link {
+  justify-content: center; min-height: 44px; padding: 8px 42px; white-space: nowrap;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4fa3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 17L7 7M7 15V7h8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 17px 17px; background-position: left 16px center;
+}
+.proj-grid .proj-body > .proj-link:hover {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 17L7 7M7 15V7h8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 17px 17px; background-position: left 16px center;
+}
+.proj-grid .proj-actions .proj-link { min-height: 44px; }
+.proj-grid.dz-row { will-change: transform; }
+
+/* 19. Running text is even on both sides (rule 4) */
+.proj-desc, .founder p, .about .about-grid .rev > p, .val p, .exp p, .svc p, .test-slider-text .test-card p { text-align: justify; text-align-last: start; text-wrap: pretty; }
+.exp-why p { text-align: center; text-align-last: center; text-wrap: balance; }
+
+/* 20. Hebrew has no italics: the browser was slanting the letters by itself */
+.exp p em, .exp-why p em { font-style: normal; font-weight: 700; }
+
+/* 21. White text on blue passes 4.5:1 (was 2.2 on the hero button and 3.7 on the step numbers) */
+.hero .btn-p { background: linear-gradient(135deg, #1774cf 0%, #1f62d6 100%) !important; }
+.hv2-n { background: linear-gradient(135deg, #06708e, #1d4fa3); }
+
+/* 22. Tighter rhythm: less empty space between sections, contact details level with the form (rule 7) */
+@media (min-width: 769px) {
+  section:not(.hero):not(#dz-strip) { padding-block: 80px; }
+  .con-grid { align-items: center; }
+}
+
+/* narrow columns: fill each line, so justified words do not spread apart */
+@media (max-width: 768px) { .founder p, .val p, .exp p, .proj-desc { text-wrap: wrap; } }
