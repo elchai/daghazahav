@@ -57,10 +57,10 @@
   if (grid && filters && ctl) (function () {
     var cards = $$('.proj', grid);
     var pauseBtn = $('.dz-car-pause', ctl), allBtn = $('.dz-car-all', ctl);
-    var SPEED = 32, STEP_WAIT = 3.8, STEP_MS = 700, HOLD_MS = 5000;
+    var SPEED = 34, HOLD_MS = 900, ARROW_HOLD_MS = 2500;   // px per second; rest after a swipe / an arrow
     var cat = 'all', expanded = false, userPaused = false, hover = false, focusIn = false, touching = false;
     var inView = false, holdUntil = 0, looping = false, perView = 3, setW = 0, base = 0, step = 0;
-    var x = 0, synced = false, last = 0, raf = 0, wait = 0, tween = null, endTimer = 0, lastW = window.innerWidth;
+    var x = 0, vel = 0, frac = 0, synced = false, last = 0, raf = 0, endTimer = 0, lastW = window.innerWidth;
 
     // each card showed itself on scroll; inside a moving row that would leave blanks
     cards.forEach(function (c) { c.classList.remove('rev', 'd1', 'd2', 'd3'); });
@@ -82,7 +82,7 @@
     }
 
     function build() {
-      cancelAnimationFrame(raf); raf = 0; tween = null; wait = 0; synced = false;
+      stop();
       $$('.dz-clone', grid).forEach(function (n) { n.remove(); });
       grid.classList.toggle('dz-row', !expanded);
       grid.style.removeProperty('--dz-card-h');
@@ -91,7 +91,7 @@
         cards.forEach(function (c) { c.hidden = false; tall = Math.max(tall, c.offsetHeight); });
         grid.style.setProperty('--dz-card-h', tall + 'px');
       }
-      var shown = cards.filter(function (c) { var ok = cat === 'all' || c.dataset.cat === cat; c.hidden = !ok; return ok; });
+      var shown = cards.filter(function (c) { var ok = (cat === 'all' || c.dataset.cat === cat) && (expanded || !c.hasAttribute('data-list-only')); c.hidden = !ok; return ok; });
       grid.classList.toggle('dz-filtered', cat !== 'all');
       grid.classList.remove('dz-static');
       ctl.classList.toggle('is-open', expanded);
@@ -110,7 +110,10 @@
       perView = Math.max(1, Math.round(grid.clientWidth / step));
       var before = document.createDocumentFragment(), after = document.createDocumentFragment();
       shown.forEach(function (c) { before.appendChild(copy(c)); after.appendChild(copy(c)); });
+      var firstCopy = after.firstChild;
       grid.insertBefore(before, grid.firstChild); grid.appendChild(after);
+      // measured, not computed: a rounding error here is the jump people see when the loop closes
+      setW = Math.abs(firstCopy.getBoundingClientRect().left - shown[0].getBoundingClientRect().left) || setW;
       // three identical sets in a row; the view stays inside the middle one
       var rtl = getComputedStyle(grid).direction === 'rtl';
       base = rtl ? -2 * setW : setW;
@@ -138,36 +141,43 @@
       return best || 0;
     }
 
+    // Whole device pixels go to the scroll position and the remainder to a transform: scroll positions
+    // are rounded when painted, so at this speed scrolling alone moves in visible steps.
+    function put(v) {
+      var q = 1 / (window.devicePixelRatio || 1), whole = Math.floor(v / q) * q;
+      frac = v - whole;
+      grid.scrollLeft = whole;
+      grid.style.transform = 'translate3d(' + (-frac) + 'px,0,0)';
+    }
+    function drop() { vel = 0; frac = 0; synced = false; grid.style.transform = ''; }
+
+    // one constant drift on every screen size, no stop between cards; it eases in and out of a pause
     function tick(t) {
       raf = requestAnimationFrame(tick);
       var dt = Math.min(64, t - last) / 1000; last = t;
-      if (!moving()) { synced = false; tween = null; wait = 0; return; }
-      if (!synced) { x = wrap(grid.scrollLeft); synced = true; }
-      if (perView > 1) x = wrap(x + SPEED * dt);          // wide screens: a slow steady drift
-      else if (tween) {                                     // phones: one card at a time
-        var p = Math.min(1, (t - tween.t0) / STEP_MS), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        x = tween.from + tween.dist * e;
-        if (p === 1) { tween = null; wait = 0; x = wrap(x); }
-      } else {
-        wait += dt;
-        if (wait >= STEP_WAIT) { x = wrap(x); tween = { t0: t, from: x, dist: offset(true) || step }; }
-        return;
-      }
-      grid.scrollLeft = x;
+      if (touching || performance.now() <= holdUntil) { if (synced || frac) drop(); return; }
+      var go = moving();
+      if (!go && vel < 1) { vel = 0; synced = false; return; }
+      vel += ((go ? SPEED : 0) - vel) * Math.min(1, dt * 7);
+      if (!synced) { x = grid.scrollLeft + frac; synced = true; }
+      x = wrap(x + vel * dt);
+      put(x);
     }
     function play() { if (!raf && looping && inView && !reduce) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-    function stop() { cancelAnimationFrame(raf); raf = 0; synced = false; tween = null; }
-    function hold() { holdUntil = performance.now() + HOLD_MS; }
+    function stop() { cancelAnimationFrame(raf); raf = 0; drop(); }
+    function hold(ms) { holdUntil = Math.max(holdUntil, performance.now() + (ms || HOLD_MS)); }
 
-    // after the visitor scrolls by hand: jump back into the middle set, then rest on a card
+    // after the visitor scrolls by hand: jump back into the middle set. With reduced motion the row also rests on a card.
     grid.addEventListener('scroll', function () {
+      if (performance.now() <= holdUntil) hold();   // a swipe is still gliding: wait for it to end
       clearTimeout(endTimer);
       endTimer = setTimeout(function () {
-        if (!looping || touching || moving()) return;
+        if (!looping || touching || focusIn || moving()) return;   // wrapping would swap a focused card for its copy
         var v = grid.scrollLeft, w = wrap(v);
         if (w !== v) grid.scrollLeft = w;
+        if (!reduce) return;
         var d = offset(false);
-        if (Math.abs(d) > 2) grid.scrollBy({ left: d, behavior: reduce ? 'auto' : 'smooth' });
+        if (Math.abs(d) > 2) grid.scrollBy({ left: d, behavior: 'auto' });
       }, 170);
     }, { passive: true });
 
@@ -179,13 +189,13 @@
       grid.addEventListener(ev, function () { touching = false; hold(); }, { passive: true });
     });
     grid.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(); }, { passive: true });
-    grid.addEventListener('focusin', function (e) { focusIn = !!(e.target.matches && e.target.matches(':focus-visible')); });
+    grid.addEventListener('focusin', function (e) { focusIn = !!(e.target.matches && e.target.matches(':focus-visible')); if (focusIn) drop(); });
     grid.addEventListener('focusout', function () { focusIn = false; });
 
     $$('.dz-car-btn[data-dir]', ctl).forEach(function (b) {
       b.addEventListener('click', function () {
         if (!looping) return;
-        hold();
+        drop(); hold(ARROW_HOLD_MS);
         grid.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduce ? 'auto' : 'smooth' });
       });
     });
