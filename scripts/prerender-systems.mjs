@@ -89,7 +89,9 @@ export async function prerender(slugs) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const only = process.argv.slice(2);
-  const slugs = (only.length ? SYSTEMS.filter((s) => only.includes(s.slug)) : SYSTEMS).map((s) => s.slug);
+  // crazycrm is not synced: its page loads the landing page straight from crazycrm.app (see crazycrm/index.html)
+  const all = [...SYSTEMS.map((s) => s.slug), 'crazycrm'];
+  const slugs = only.length ? all.filter((s) => only.includes(s)) : all;
   const res = await prerender(slugs);
   let bad = false;
   for (const r of res) { console.log(r.error ? `${r.slug}: ${r.error}` : `${r.slug}: ${r.words} words baked in`); if (r.error) bad = true; }
