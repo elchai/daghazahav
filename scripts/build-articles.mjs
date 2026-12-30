@@ -230,7 +230,7 @@ ${a.faq.map(([q, ans]) => `<details><summary>${t(q)}</summary><p>${t(ans)}</p></
 <a class="btn btn-s" href="tel:${PHONE}">${PHONE}</a>
 </div>
 </section>
-<div class="about"><img src="/elchai-fine.png" alt="אלחי פיין" width="72" height="72" loading="lazy"><p>${t(`${a.name} היא אחת המערכות של `)}<b>דג הזהב</b>${t(', בית התוכנה של אלחי פיין, רס"ן (מיל\') וספק משרד הביטחון. דג הזהב מפתחת מערכות ניהול לחברות וארגונים, לרשויות ועיריות, לישובים, למוסכים, למפעלים, לאולמות אירועים ולמערכת הביטחון.')}<br><a href="/">לכל המערכות</a>${a.answers ? ` · <a href="${a.answers}">שאלות ותשובות על ${t(a.name)}</a>` : ''}</p></div>
+<div class="about"><img src="/elchai-fine.png" alt="אלחי פיין" width="72" height="72" loading="lazy"><p>${t(`${a.name} היא אחת המערכות של `)}<b>דג הזהב</b>${t(', בית התוכנה של אלחי פיין, רס"ן (מיל\') וספק משרד הביטחון. דג הזהב מפתחת מערכות ניהול לחברות וארגונים, לרשויות ועיריות, לישובים, למוסכים, למפעלים, לאולמות אירועים ולמערכת הביטחון. ')}<a href="/">לכל המערכות</a>${a.answers ? ` · <a href="${a.answers}">שאלות ותשובות על ${t(a.name)}</a>` : ''}</p></div>
 <h2>מאמרים נוספים</h2>
 <div class="posts related">${a.related.map((s, i) => card(bySlug[s], 'h3', i)).join('\n')}</div>
 <p><a href="/articles/">לכל המאמרים</a></p>
