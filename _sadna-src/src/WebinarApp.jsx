@@ -393,7 +393,7 @@ function Offer() {
         <span className="eyebrow">אחרי הוובינר</span>
         <h2 className="text-3xl font-black leading-tight sm:text-5xl">רוצה לבנות את זה <span className="text-aqua">אצלך בעסק?</span></h2>
         <div className="grid gap-0.5 text-lg leading-relaxed text-white/70"><p>בסדנת תותח AI בונים יחד ב-5 מפגשים צוות סוכני AI לעסק שלך.</p><p>הכל לפי השיטה שאני מראה בוובינר, בקבוצה קטנה בזום או פרונטלית.</p></div>
-        <div className="grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
+        <div className="grid w-full gap-3 sm:flex sm:flex-wrap sm:justify-center">
           <a href="/sadna/hatama/?from=webinar" className="btn-cta"><CalendarDays size={19} strokeWidth={STROKE} />לקביעת שיחת התאמה</a>
           <a href="/sadna/" className="btn-line">מה עושים בכל מפגש<ArrowLeft size={18} strokeWidth={STROKE} /></a>
         </div>
