@@ -642,11 +642,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     } catch (err) { /* ignore */ }
   });
 
-  // Lead form: Formspree (mail) and Make in parallel, one of them accepting is enough. Make passes the lead to
+  // Lead form: Formspree (mail) and Otomaton in parallel, one of them accepting is enough. Otomaton passes the lead to
   // siteLeadRelay, which saves it in CRAZY CRM, alerts the leads group and answers on WhatsApp from Elchai's
   // number. The relay reads the last line ("מקור: ...") to know the page and its campaign parameters.
   var FORMSPREE = 'https://formspree.io/f/xykvglpz';
-  var MAKE = 'https://hook.eu1.make.com/ntxl6uxnyqka3rb7qos0rd4epetufha7';
+  var LEADS = 'https://otomaton.web.app/hook/QM2WzFy7ifUB-Y_6ph3F-EVF';
   function post(url, opts) {
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 15000);
     opts.method = 'POST'; opts.signal = ctrl.signal; opts.keepalive = true;
@@ -675,7 +675,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     btn.disabled = true;
     Promise.any([
       post(FORMSPREE, { headers: { Accept: 'application/json' }, body: data }),
-      post(MAKE, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      post(LEADS, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
     ])
       .then(function () {
         try {

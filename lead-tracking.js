@@ -70,7 +70,7 @@
         post('https://formspree.io/f/xykvglpz', {
           method: 'POST', headers: { Accept: 'application/json' }, body: data
         }),
-        post('https://hook.eu1.make.com/ntxl6uxnyqka3rb7qos0rd4epetufha7', {
+        post('https://otomaton.web.app/hook/QM2WzFy7ifUB-Y_6ph3F-EVF', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, phone, email, message, source: source === 'contact' ? 'contact-form' : source })
         })
