@@ -62,20 +62,20 @@ body.en .hm-bar i::after { transform-origin: left; }
 @media (max-width: 480px) { .hero .hero-title .ht-l1, .hero .hero-title .ht-l2 { min-height: 2.24em; } }
 /* the English line is longer than a phone is wide: let it wrap instead of being cut */
 @media (max-width: 768px) { body.en .hero .hero-value, body.en .hero .hero-value strong { white-space: normal; } }
-/* "ראה פרויקטים": soft gold, matching the goldfish brand, dark navy text (Elchai 30.12.2026) */
+/* "ראה פרויקטים": the deeper logo gold #F9B21C, matching the goldfish brand, dark navy text (Elchai 30.12.2026) */
 .hero .btn-s {
   color: #0a1830; font-weight: 700;
-  background: linear-gradient(135deg, #f6e3a8 0%, #e2bf6a 45%, #c9a24e 100%);
-  border: 1px solid rgba(255,236,180,.6);
-  box-shadow: 0 0 22px rgba(226,191,106,.28), 0 10px 26px -10px rgba(0,0,0,.5);
+  background: linear-gradient(135deg, #F9BB3A 0%, #F9B21C 100%);
+  border: 1px solid rgba(249,178,28,.9);
+  box-shadow: 0 0 22px rgba(249,178,28,.25), 0 10px 26px -10px rgba(0,0,0,.5);
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .hero .btn-s:hover {
-  color: #0a1830; border-color: rgba(255,240,200,.85);
-  background: linear-gradient(135deg, #f9ebc0 0%, #e8c877 45%, #d1ab58 100%);
-  box-shadow: 0 0 36px rgba(226,191,106,.45), 0 14px 30px -10px rgba(0,0,0,.5);
+  color: #0a1830; border-color: #e8a312;
+  background: linear-gradient(135deg, #F9B21C 0%, #e8a312 100%);
+  box-shadow: 0 0 36px rgba(249,178,28,.4), 0 14px 30px -10px rgba(0,0,0,.5);
 }
-.hero .btn-s:focus-visible { outline: 3px solid #f6e3a8; outline-offset: 3px; }
+.hero .btn-s:focus-visible { outline: 3px solid #F9BB3A; outline-offset: 3px; }
 
 /* ── Second pass (30.12.2026, Elchai: "קח השראה מ-vzen"). Ideas only: real clips in the rotation,
    text on one side with the people open on the other, a headline that types, a gold line under it,
@@ -113,11 +113,11 @@ body.en .hero .ctas a:hover::after { transform: translateX(6px) scaleX(-1); }
 @media (min-width: 1000px) {
   .hm-seal {
     display: block; position: absolute; z-index: 2; left: max(40px, calc(50vw - 640px)); bottom: 56px; width: 148px; height: 148px;
-    border-radius: 50%; background: rgba(6,13,28,.86); border: 1px solid rgba(226,191,106,.45); box-shadow: 0 20px 44px -18px rgba(0,0,0,.8);
+    border-radius: 50%; background: rgba(6,13,28,.86); border: 1px solid rgba(249,178,28,.4); box-shadow: 0 20px 44px -18px rgba(0,0,0,.8);
   }
   html.pref-en .hm-seal { left: auto; right: max(40px, calc(50vw - 640px)); }
   .hm-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hm-turn 26s linear infinite; }
-  .hm-seal text { direction: ltr; fill: #f6e3a8; font: 600 21px 'Heebo', sans-serif; }
+  .hm-seal text { direction: ltr; fill: #F9BB3A; font: 600 21px 'Heebo', sans-serif; }
   .hm-seal img { position: absolute; inset: 0; margin: auto; width: 62px; height: auto; }
   .hero.hm-paused .hm-seal svg { animation-play-state: paused; }
 }
