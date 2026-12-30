@@ -57,7 +57,7 @@ html{scroll-behavior:smooth}
 body{font-family:'Heebo',sans-serif;color:var(--txt);line-height:1.65;
   background:radial-gradient(1200px 600px at 85% -10%,rgba(10,143,181,.10),transparent 60%) fixed,radial-gradient(900px 500px at 5% 10%,rgba(29,79,163,.08),transparent 60%) fixed,#f6f8fc;
   -webkit-font-smoothing:antialiased;padding-bottom:0}
-h1,h2,h3,p,li,label,.lead{text-wrap:balance}
+h1,h2,h3,label,.lead{text-wrap:balance}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -548,11 +548,6 @@ async function btSubmit(e){
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vm.classList.contains("show"))closeVm();});
 })();
 (function(){
-  // A line must never end on a Hebrew function word: bind it to the next word.
-  var words=['בלי','ובלי','ללא','על','של','עם','את','אל','לפי','מול','בין','כל','או','גם','עד','לא'];
-  var re=new RegExp('(^|[\\s(])('+words.join('|')+') (?=\\S)','g');
-  var w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT),n;
-  while(n=w.nextNode()){ if(n.parentNode.closest('script,style,textarea')) continue; n.nodeValue=n.nodeValue.replace(re,'$1$2 '); }
   var nums=document.querySelectorAll('[data-count]');
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function countUp(el){var to=+el.dataset.count,t0=null,d=1500;

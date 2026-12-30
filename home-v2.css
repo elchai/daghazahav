@@ -4,8 +4,8 @@
    Loaded after light.css so it follows the live light theme and its blue palette. */
 
 /* ── Text: balanced lines, a sentence never splits mid-way when it can be avoided ── */
-.hero-title, .hero-value, .hv2-step h3, .hv2-step p, .hv2-why .exp h3, .hv2-why .exp p,
-.hv2-int .sec-sub, .hv2-faq summary, .hv2-faq .hv2-a p, #how .sec-title, #why .sec-title,
+.hero-title, .hero-value, .hv2-step h3, .hv2-why .exp h3,
+.hv2-int .sec-sub, .hv2-faq summary, #how .sec-title, #why .sec-title,
 #integrations .sec-title, #faq .sec-title { text-wrap: balance; }
 .hv2-line { display: block; }
 
