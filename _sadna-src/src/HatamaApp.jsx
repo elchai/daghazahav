@@ -47,7 +47,7 @@ function FitForm() {
     <div role="status" className="grid justify-items-center gap-3 rounded-3xl border border-white/10 bg-night/70 p-8 text-center shadow-lift backdrop-blur-xl sm:p-10">
       <span className="grid h-16 w-16 place-items-center rounded-full bg-aqua text-night"><CheckCircle2 size={34} strokeWidth={2.2} /></span>
       <h2 className="text-2xl font-black">קיבלתי. אחזור אליך בוואצאפ</h2>
-      <div className="grid gap-0.5 text-white/75"><p>נקבע יחד מועד לשיחה.</p><p>בינתיים אפשר לחשוב על משימה אחת שהיית שמח שמישהו אחר יעשה במקומך.</p></div>
+      <div className="grid gap-0.5 text-white/75"><p>נקבע יחד מועד לשיחה. בינתיים אפשר לחשוב על משימה אחת שהיית שמח שמישהו אחר יעשה במקומך.</p></div>
     </div>
   );
 

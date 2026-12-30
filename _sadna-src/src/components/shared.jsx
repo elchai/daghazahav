@@ -151,8 +151,8 @@ export function Host({ eyebrow = 'מי מנחה', lines, extra = [], facts }) {
         <Reveal delay={0.1}>
           <span className="eyebrow">{eyebrow}</span>
           <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-5xl">אלחי פיין</h2>
-          <div className="mt-5 grid gap-1 text-lg leading-relaxed text-white/70">{lines.map((l) => <p key={l}>{l}</p>)}</div>
-          {extra.length > 0 && <div className="mt-4 grid gap-1 text-lg leading-relaxed text-white/70">{extra.map((l) => <p key={l}>{l}</p>)}</div>}
+          <p className="mt-5 text-lg leading-relaxed text-white/70">{lines.join(' ')}</p>
+          {extra.length > 0 && <p className="mt-4 text-lg leading-relaxed text-white/70">{extra.join(' ')}</p>}
           {facts && (
             <div className="mt-8 grid grid-cols-3 gap-3">
               {facts.map(([n, l]) => <div key={l} className="chip-glass p-4 text-center"><p dir="ltr" className="text-3xl font-black text-aqua">{n}</p><p className="mt-1 text-sm text-white/60">{l}</p></div>)}
@@ -287,7 +287,7 @@ export function HeroText({ tag, l1, l2, lines, ctas, ticks, children, compact = 
         <span className="block bg-gradient-to-l from-aqua-soft to-aqua bg-clip-text pb-1 text-transparent">{l1}</span>
         <span className="block bg-gradient-to-b from-white to-brand-100 bg-clip-text text-transparent">{l2}</span>
       </motion.h1>
-      <motion.div {...up(0.16)} className="mt-6 grid max-w-xl gap-1 text-lg leading-relaxed text-white/70 sm:text-xl">{lines.map((l) => <p key={l}>{l}</p>)}</motion.div>
+      <motion.p {...up(0.16)} className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">{lines.join(' ')}</motion.p>
       {children && <motion.div {...up(0.2)}>{children}</motion.div>}
       <motion.div {...up(0.24)} className="mt-9 grid gap-3 sm:flex sm:flex-wrap">{ctas}</motion.div>
       {ticks && <motion.ul {...up(0.32)} className="mt-9 grid gap-2 text-sm font-medium text-white/70 sm:flex sm:flex-wrap sm:gap-x-6">{ticks}</motion.ul>}

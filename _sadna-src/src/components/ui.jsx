@@ -67,7 +67,7 @@ export function Heading({ eyebrow, title, lead, center = true }) {
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-5xl">{title}</h2>
       {/* כל משפט בשורה משלו */}
-      {lead && <div className="mt-4 grid gap-0.5 text-lg leading-relaxed text-white/65">{lead.split(/(?<=[.!?])\s+/).map((x) => <p key={x}>{x}</p>)}</div>}
+      {lead && <p className="mt-4 text-lg leading-relaxed text-white/65">{lead}</p>}
     </Reveal>
   );
 }

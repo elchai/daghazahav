@@ -1,4 +1,4 @@
-import{c as o}from"./mobile-rules-DAoBKOc0.js";/**
+import{c as o}from"./mobile-rules-D4DKO3il.js";/**
  * @license lucide-react v0.475.0 - ISC
  *
  * This source code is licensed under the ISC license.
