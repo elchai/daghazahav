@@ -55,12 +55,12 @@ function rich(s) {
   let last = 0;
   for (const m of s.matchAll(INLINE)) {
     out += t(s.slice(last, m.index));
-    out += m[1] ? `<a href="${attr(m[2])}">${t(m[1])}</a>` : `<strong>${t(m[3])}</strong>`;
+    out += m[1] ? `<a href="${attr(m[2])}">${t(m[1])}</a>` : `<strong>${rich(m[3])}</strong>`; // bold may contain a link
     last = m.index + m[0].length;
   }
   return out + t(s.slice(last));
 }
-const plain = (s) => s.replace(INLINE, (_, label, href, bold) => label ?? bold);
+const plain = (s) => s.replace(INLINE, (_, label, href, bold) => label ?? plain(bold));
 
 function head({ title, description, canonical, image, type, ld }) {
   return `<!DOCTYPE html>
