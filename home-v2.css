@@ -134,3 +134,25 @@
 
 /* English mode keeps the same layout, mirrored by the page's own toggle */
 body.en .hero-stat { text-align: center; }
+
+/* WHY cards: a big responsive icon on the left of every card (Elchai 30.12.2026: "איפה כל האייקונים?") */
+.hv2-why .exp { position: relative; }
+.hv2-why .exp-ico {
+  position: absolute; top: 22px; left: 22px; width: 64px; height: 64px; border-radius: 18px;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #2fb8ff 0%, #1d4fa3 100%);
+  box-shadow: 0 12px 26px -10px rgba(29,79,163,.6), inset 0 1px 0 rgba(255,255,255,.3);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+}
+.hv2-why .exp-ico svg { width: 34px; height: 34px; }
+.hv2-why .exp:nth-child(even) .exp-ico { background: linear-gradient(135deg, #F9BB3A 0%, #e8a312 100%); color: #0a1830; box-shadow: 0 12px 26px -10px rgba(232,163,18,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+.hv2-why .exp .exp-ico-wa { background: linear-gradient(135deg, #3be27a 0%, #1fa855 100%); color: #fff; box-shadow: 0 12px 26px -10px rgba(31,168,85,.6), inset 0 1px 0 rgba(255,255,255,.3); }
+.hv2-why .exp:hover .exp-ico { transform: translateY(-4px) rotate(-6deg) scale(1.08); }
+.hv2-why .exp h3, .hv2-why .exp p { padding-left: 80px; }
+@media (max-width: 520px) {
+  .hv2-why .exp-ico { width: 58px; height: 58px; top: 20px; left: 20px; border-radius: 16px; }
+  .hv2-why .exp-ico svg { width: 30px; height: 30px; }
+  .hv2-why .exp h3, .hv2-why .exp p { padding-left: 0; }
+  .hv2-why .exp-num { min-height: 62px; display: flex; align-items: center; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .hv2-why .exp-ico { transition: none; } .hv2-why .exp:hover .exp-ico { transform: none; } }
