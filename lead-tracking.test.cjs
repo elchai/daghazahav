@@ -48,7 +48,7 @@ test('HTTP failures and network errors do not count; retry can succeed', async (
   let fail=true;
   const s=setup(async url => {
     if (!fail) return {ok:true};
-    if (url.includes('make.com')) throw Error('offline');
+    if (url.includes('otomaton.web.app')) throw Error('offline');
     return {ok:false};
   });
   assert.equal(await s.submitLead(s.form,'contact','hello'),false);
@@ -60,7 +60,7 @@ test('HTTP failures and network errors do not count; retry can succeed', async (
   assert.equal(s.events.length,1);
 });
 test('one successful channel is sufficient', async () => {
-  const s=setup(async url => ({ok:url.includes('make.com')}));
+  const s=setup(async url => ({ok:url.includes('otomaton.web.app')}));
   assert.equal(await s.submitLead(s.form,'popup','hello'),true);
   assert.equal(s.events.length,1);
 });
@@ -137,7 +137,7 @@ test('every submit button is locked while a lead is in flight', async () => {
   assert.equal(await pending,true);
   assert.equal(second.disabled,false);
 });
-test('email is required and must look like an address; it is sent to Make', async () => {
+test('email is required and must look like an address; it is sent to Otomaton', async () => {
   const s=setup(async () => ({ok:true}));
   for (const bad of [undefined,'','  ','no-at-sign','a@b','a @b.co']) {
     s.form.values.email=bad;
@@ -146,8 +146,8 @@ test('email is required and must look like an address; it is sent to Make', asyn
   assert.equal(s.calls.length,0);
   s.form.values.email=' test@example.com ';
   assert.equal(await s.submitLead(s.form,'contact','hello'),true);
-  const make=s.calls.find(c => String(c[0]).includes('make.com'));
-  assert.equal(JSON.parse(make[1].body).email,'test@example.com');
+  const hook=s.calls.find(c => String(c[0]).includes('otomaton.web.app'));
+  assert.equal(JSON.parse(hook[1].body).email,'test@example.com');
 });
 test('every lead form on the site marks name, phone and email required', () => {
   for (const file of ['index.html','tochna/index.html']) {

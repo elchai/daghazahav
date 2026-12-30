@@ -42,9 +42,9 @@
   // ---- Lead capture -------------------------------------------------------
   // A WhatsApp button used to be the only way to reach us, so the visitor's number
   // was never known and nothing could be sent back. Now the button opens a short
-  // form (name, phone and email, all required since 19.11.2026) that posts to Make: alert to the leads group plus an
+  // form (name, phone and email, all required since 19.11.2026) that posts to Otomaton: alert to the leads group plus an
   // automatic WhatsApp to the visitor. "Write to me directly" keeps the old path.
-  const HOOK = 'https://hook.eu1.make.com/4djji59ddryqc9f1t2rmtkfmr5c2mwa4';
+  const HOOK = 'https://otomaton.web.app/hook/PPs3OUnxcCXB5iPzxoAbRIiW';
   const NAMES = {
     yishuvon: 'ישובון', gadudon: 'גדודון', hafakon: 'הפקון', mosachun: 'מוסכון',
     kehilot: 'קהילה בבניין', iruchon: 'אירוחון', mifalon: 'מפעלון',

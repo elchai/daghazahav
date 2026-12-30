@@ -371,7 +371,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="in w-4 trk">
     <div class="row"><p class="tag">04 מסלול ראשון · הכי מבוקש</p><p class="side">חצי יום / יום מלא · פרונטלי או&nbsp;זום</p></div>
     <h2 class="h">סדנה מעשית לצוות: עובדים על&nbsp;המשימות האמיתיות שלכם.</h2>
-    <p class="lead">בלי&nbsp;קוד ובלי&nbsp;מונחים טכניים. הצוות מגיע עם&nbsp;המחשבים, פותר בעיות <span class="nw">מהיום-יום</span> של&nbsp;המחלקה, ויוצא עם&nbsp;תבניות עבודה מוכנות לשימוש למחרת בבוקר.</p>
+    <p class="lead">בלי&nbsp;קוד ובלי&nbsp;מונחים טכניים. הצוות&nbsp;מגיע עם&nbsp;המחשבים, פותר בעיות <span class="nw">מהיום-יום</span> של&nbsp;המחלקה, ויוצא עם&nbsp;תבניות עבודה מוכנות לשימוש למחרת בבוקר.</p>
     <div class="g2">
       <div class="card"><h3>התאמה מלאה לכלים שלכם</h3><p>תרגול על&nbsp;ChatGPT, Claude, Google Gemini או&nbsp;Microsoft Copilot - לפי&nbsp;מה שמאושר בארגון.</p></div>
       <div class="card"><h3>ספריית פרומפטים ונהלי אבטחה</h3><p>תוצר כתוב שנשאר בארגון: כללי מותר/אסור ו-<bdi dir="ltr">15+</bdi> תבניות עבודה מותאמות למחלקות.</p></div>
@@ -428,7 +428,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="card bio">
       <img src="/ai/img/lecture.jpg" width="874" height="583" alt="אלחי פיין מעביר הדרכה לצוות בחדר ישיבות" loading="lazy">
-      <p>מעל 25 שנות ניסיון כעצמאי. הקמתי וניהלתי חברה שהגיעה ל-50 עובדים (כולל 5 מזכירות משרד), נמכרה ב-2017 ועדיין פעילה. כיום ספק מורשה של&nbsp;<strong>משרד הביטחון</strong> ומוביל את&nbsp;בית התוכנה "דג הזהב" עם&nbsp;מעל <strong>400 אתרים ו-18 מערכות ניהול ייעודיות</strong> - כולל מערכת "קהילה בבניין" עבור <strong>עיריית אשקלון</strong>.</p>
+      <p>מעל 25 שנות ניסיון כעצמאי. הקמתי וניהלתי חברה שהגיעה ל-50 עובדים (כולל 5 מזכירות משרד), נמכרה ב-2017 ועדיין פעילה. כיום&nbsp;ספק מורשה של&nbsp;<strong>משרד הביטחון</strong> ומוביל את&nbsp;בית התוכנה "דג הזהב" עם&nbsp;מעל <strong>400 אתרים ו-18 מערכות ניהול ייעודיות</strong> - כולל מערכת "קהילה בבניין" עבור <strong>עיריית אשקלון</strong>.</p>
     </div>
     <div class="g3">
       <figure class="card q"><div class="st" role="img" aria-label="5 כוכבים">★★★★★</div><blockquote>"עבודה מדויקת, חשיבה עסקית חדה ויכולת להפוך תהליך מורכב לכלי עבודה שבאמת משתמשים בו."</blockquote><figcaption>עוזיאל שלום - מכללת קורפוס</figcaption></figure>
@@ -642,11 +642,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     } catch (err) { /* ignore */ }
   });
 
-  // Lead form: Formspree (mail) and Make in parallel, one of them accepting is enough. Make passes the lead to
+  // Lead form: Formspree (mail) and Otomaton in parallel, one of them accepting is enough. Otomaton passes the lead to
   // siteLeadRelay, which saves it in CRAZY CRM, alerts the leads group and answers on WhatsApp from Elchai's
   // number. The relay reads the last line ("מקור: ...") to know the page and its campaign parameters.
   var FORMSPREE = 'https://formspree.io/f/xykvglpz';
-  var MAKE = 'https://hook.eu1.make.com/ntxl6uxnyqka3rb7qos0rd4epetufha7';
+  var LEADS = 'https://otomaton.web.app/hook/QM2WzFy7ifUB-Y_6ph3F-EVF';
   function post(url, opts) {
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 15000);
     opts.method = 'POST'; opts.signal = ctrl.signal; opts.keepalive = true;
@@ -675,7 +675,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     btn.disabled = true;
     Promise.any([
       post(FORMSPREE, { headers: { Accept: 'application/json' }, body: data }),
-      post(MAKE, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      post(LEADS, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
     ])
       .then(function () {
         try {
