@@ -238,3 +238,6 @@ footer a:hover { text-decoration: underline; }
 
 /* 18.11.2026: the slogan is part of the logo image now (title and slogan the same width), the old text overlay is hidden */
 .nav-slogan{display:none!important}
+/* כללים 13 ו-14 (אלחי, 30.12.2026): בנייד כפתור ברוחב מלא ובשורה אחת, פוטר מהודק וממורכז */
+@media(max-width:640px){.btns .btn,.cta .btn{display:flex;width:100%;box-sizing:border-box;justify-content:center;text-align:center;white-space:nowrap}
+footer{padding-top:22px}footer .foot-in{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}footer .foot-in>*{margin-inline:auto;text-align:center;justify-content:center}}
