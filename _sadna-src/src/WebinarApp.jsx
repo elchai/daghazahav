@@ -94,7 +94,7 @@ function RegisterForm({ id, done, onDone }) {
     <div role="status" className={`${box} justify-items-center text-center`}>
       <span className="grid h-16 w-16 place-items-center rounded-full bg-aqua text-night"><CheckCircle2 size={34} strokeWidth={2.2} /></span>
       <h3 className="text-2xl font-black">{T.doneTitle}</h3>
-      <div className="grid gap-0.5 text-white/75">{T.doneNote.map((l) => <p key={l}>{l}</p>)}</div>
+      <p className="text-white/75">{T.doneNote.join(' ')}</p>
       {!CLOSED && (
         <div className="mt-2 grid w-full gap-2.5">
           <a className="btn-cta" href={GCAL} target="_blank" rel="noopener"><CalendarCheck size={19} strokeWidth={STROKE} />הוספה ליומן גוגל</a>
@@ -220,7 +220,7 @@ function Shot({ src, alt, tag, title, lines, delay }) {
       <div className="px-1 pt-5">
         <span className="mono-tag rounded-full bg-aqua/15 px-3 py-1">{tag}</span>
         <h3 className="mt-3 text-xl font-black text-white">{title}</h3>
-        <div className="mt-2 grid gap-0.5 leading-relaxed text-white/65">{lines.map((l) => <p key={l}>{l}</p>)}</div>
+        <p className="mt-2 leading-relaxed text-white/65">{lines.join(' ')}</p>
       </div>
     </HoverCard>
   );
@@ -245,7 +245,7 @@ function Team() {
           <HoverCard key={t} delay={k * 0.06} className={`p-6 sm:p-7 ${span[k]} ${k === 4 ? 'md:col-span-2' : ''}`}>
             <IconBox icon={icon} tone={k % 2 ? 'coral' : 'brand'} />
             <h3 className="mt-4 text-lg font-black text-white">{t}</h3>
-            <div className="mt-2 grid gap-0.5 leading-relaxed text-white/65">{lines.map((l) => <p key={l}>{l}</p>)}</div>
+            <p className="mt-2 leading-relaxed text-white/65">{lines.join(' ')}</p>
           </HoverCard>
         ))}
       </div>
@@ -377,7 +377,7 @@ function RegisterBlock({ id, eyebrow, title, lines, formId, done, onDone }) {
     <JoinBlock id={id} side={<RegisterForm id={formId} done={done} onDone={onDone} />}>
       <span className="eyebrow">{eyebrow}</span>
       <h2 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">{title}</h2>
-      <div className="mt-4 grid max-w-md gap-0.5 text-lg leading-relaxed text-brand-100/85">{lines.map((l) => <p key={l}>{l}</p>)}</div>
+      <p className="mt-4 max-w-md text-lg leading-relaxed text-brand-100/85">{lines.join(' ')}</p>
       <ul className="mt-8 grid gap-2.5 text-white/80">
         {[[CalendarDays, T.label], [Video, 'בזום בשידור חי'], [Clock, '60 דקות']].map(([I, t]) => <li key={t} className="flex items-center gap-2.5"><I size={19} strokeWidth={STROKE} className="shrink-0 text-aqua" />{t}</li>)}
       </ul>
@@ -392,8 +392,8 @@ function Offer() {
       <Reveal className="card-glass mx-auto flex max-w-6xl flex-col items-center gap-6 p-8 text-center sm:p-12">
         <span className="eyebrow">אחרי הוובינר</span>
         <h2 className="text-3xl font-black leading-tight sm:text-5xl">רוצה לבנות את זה <span className="text-aqua">אצלך בעסק?</span></h2>
-        <div className="grid gap-0.5 text-lg leading-relaxed text-white/70"><p>בסדנת תותח AI בונים יחד ב-5 מפגשים צוות סוכני AI לעסק שלך.</p><p>הכל לפי השיטה שאני מראה בוובינר, בקבוצה קטנה בזום או פרונטלית.</p></div>
-        <div className="grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
+        <div className="grid gap-0.5 text-lg leading-relaxed text-white/70"><p>בסדנת תותח AI בונים יחד ב-5 מפגשים צוות סוכני AI לעסק שלך. הכל לפי השיטה שאני מראה בוובינר, בקבוצה קטנה בזום או פרונטלית.</p></div>
+        <div className="grid w-full gap-3 sm:flex sm:flex-wrap sm:justify-center">
           <a href="/sadna/hatama/?from=webinar" className="btn-cta"><CalendarDays size={19} strokeWidth={STROKE} />לקביעת שיחת התאמה</a>
           <a href="/sadna/" className="btn-line">מה עושים בכל מפגש<ArrowLeft size={18} strokeWidth={STROKE} /></a>
         </div>

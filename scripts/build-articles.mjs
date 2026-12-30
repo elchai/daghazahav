@@ -20,14 +20,9 @@ const PERSON_ID = 'https://elchai.co.il/#elchai';
 const OG = `${ORIGIN}/og-daghazahav-2026.jpg`;
 const MODIFIED = PUBLISHED;
 
-// Hebrew function words must never end a line: bind them to the next word with a no-break space
-// (same list as the product sites' nb.js).
-const BIND = /(?<=^|\s)(ובלי|בלי|ללא|על|של|עם|את|אל|לפי|מול|בין|כל|לכל|או|גם|עד|ועד|לא|אם|כי|כמו|וגם|ולא)[ \t\n\r]+/g;
-// כלל קבוע של אלחי (20.12.2026): המילה הראשונה של משפט לא נשארת לבד בסוף שורה. נקשרת למילה שאחריה
-const FIRST = /(?<=^\s*|[.!?:]\s+)([^\s<]+)[ \t\n\r]+(?=[^\s<])/g;
-const bind = (s) => s.replace(BIND, '$1 ').replace(FIRST, '$1 ');
+// כתיבה רגילה (אלחי, 30.12.2026): טקסט רץ בלי רווחים קשיחים. כותרות מטופלות ב-/nb.js
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const t = (s) => esc(bind(s)).replace(/ /g, '&nbsp;');
+const t = (s) => esc(s).replace(/ /g, '&nbsp;');
 const attr = (s) => esc(s);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const url = (a) => `${ORIGIN}/articles/${a.slug}/`;
@@ -48,7 +43,7 @@ const PERSON = {
   worksFor: { '@id': ORG_ID }, sameAs: ['https://elchai.co.il/about/'],
 };
 
-// Inline markup in guides: [label](/href) and **bold**. Text pieces go through t(), so the no-break binding still applies.
+// Inline markup in guides: [label](/href) and **bold**. Text pieces go through t(), so escaping still applies.
 const INLINE = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
 function rich(s) {
   let out = '';

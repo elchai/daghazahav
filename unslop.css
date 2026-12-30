@@ -52,7 +52,7 @@ body.en .hero-sub { letter-spacing: 0; }
 .proj:hover { box-shadow: 0 24px 48px -24px rgba(17,26,46,.35); }
 
 /* 7. Short card text balances across lines instead of leaving one word behind */
-.hv2-step p, .exp p, .svc p, .val p, .sec-title, .sec-head p { text-wrap: balance; }
+.sec-title { text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   .svc:hover, .tech-item:hover, .val:hover, .btn-p:hover { transform: none; }
@@ -103,7 +103,7 @@ html[dir="ltr"] .test-arrow svg { transform: scaleX(-1); }
 
 /* 12. Type: tool names in the site font at a readable size, About copy as two clear paragraphs */
 .t-name { font-family: 'Heebo', sans-serif; font-size: .9rem; font-weight: 600; letter-spacing: 0; }
-.about .about-grid .rev > p { color: var(--dim); font-size: 1.05rem; line-height: 1.75; text-wrap: pretty; max-width: 60ch; }
+.about .about-grid .rev > p { color: var(--dim); font-size: 1.05rem; line-height: 1.75; max-width: 60ch; }
 .about .about-grid .rev > p + p { margin-top: 12px; }
 @media (max-width: 768px) { .hero .hero-stat span { font-size: .8rem; } }
 
@@ -165,8 +165,8 @@ input, textarea { caret-color: #1d4fa3; }
 .proj-grid.dz-row { will-change: transform; }
 
 /* 19. Running text is even on both sides (rule 4) */
-.proj-desc, .founder p, .about .about-grid .rev > p, .val p, .exp p, .svc p, .test-slider-text .test-card p { text-align: justify; text-align-last: start; text-wrap: pretty; }
-.exp-why p { text-align: center; text-align-last: center; text-wrap: balance; }
+
+.exp-why p { text-align: center; text-align-last: center; }
 
 /* 20. Hebrew has no italics: the browser was slanting the letters by itself */
 .exp p em, .exp-why p em { font-style: normal; font-weight: 700; }

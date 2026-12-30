@@ -132,7 +132,7 @@ function Program() {
             </div>
             <h3 className="mt-5 text-xl font-black text-white">{t}</h3>
             <span className="mt-2 w-fit rounded-full border border-white/10 bg-white/[0.07] px-3 py-1 text-xs font-bold text-brand-200">{tool}</span>
-            <div className="mt-3 grid gap-1 leading-relaxed text-white/65">{lines.map((l) => <p key={l}>{l}</p>)}</div>
+            <p className="mt-3 leading-relaxed text-white/65">{lines.join(' ')}</p>
             <p className="mt-auto pt-5"><span className="flex items-start gap-2 rounded-2xl bg-brand-500/20 p-3 text-sm font-bold text-brand-100"><CheckCircle2 size={17} strokeWidth={STROKE} className="mt-0.5 shrink-0 text-aqua" />יוצאים עם: {out}</span></p>
           </HoverCard>
         ))}
@@ -213,8 +213,8 @@ function Audience() {
         <HoverCard dark delay={0.08} className="p-7 sm:p-8">
           <Title icon={Route} tone="dark" title="יש לך מסלול אחר אם" />
           <div className="mt-5 grid gap-3">
-            <a href="/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span><b className="block text-white">אתה רוצה שנבנה הכל בשבילך</b><span className="text-sm text-brand-100/75">פיתוח מערכת בדג הזהב</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
-            <a href="/webinar/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span><b className="block text-white">אתה רוצה קודם לראות איך זה נראה</b><span className="text-sm text-brand-100/75">הוובינר בחינם</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
+            <a href="/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span className="grid"><b className="block text-white">אתה רוצה שנבנה הכל בשבילך</b><span className="text-sm text-brand-100/75">פיתוח מערכת בדג הזהב</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
+            <a href="/webinar/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span className="grid"><b className="block text-white">אתה רוצה קודם לראות איך זה נראה</b><span className="text-sm text-brand-100/75">הוובינר בחינם</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
           </div>
         </HoverCard>
       </div>
@@ -241,7 +241,7 @@ function Join() {
     }>
       <span className="eyebrow">ההרשמה למחזור הראשון פתוחה</span>
       <h2 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">בוא נבחר יחד את העובד הראשון שלך</h2>
-      <div className="mt-4 grid max-w-md gap-0.5 text-lg leading-relaxed text-brand-100/85"><p>20 דקות בזום או בטלפון.</p><p>בסוף השיחה תדע מה העובד הראשון שלך עושה.</p></div>
+      <div className="mt-4 grid max-w-md gap-0.5 text-lg leading-relaxed text-brand-100/85"><p>20 דקות בזום או בטלפון. בסוף השיחה תדע מה העובד הראשון שלך עושה.</p></div>
       <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
         <a href={WA} target="_blank" rel="noopener" className="btn bg-[#25d366] text-white shadow-lg shadow-black/20 hover:bg-[#1fb957]"><WhatsAppIcon size={20} />שאלה קצרה בוואצאפ</a>
         <a href="tel:0542012000" className="btn-ghost"><Phone size={19} strokeWidth={STROKE} /><span dir="ltr">054-2012000</span></a>
