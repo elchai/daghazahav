@@ -7,7 +7,7 @@
 .hero-title, .hero-value, .hv2-step h3, .hv2-why .exp h3,
 .hv2-int .sec-sub, .hv2-faq summary, #how .sec-title, #why .sec-title,
 #integrations .sec-title, #faq .sec-title { text-wrap: balance; }
-.hv2-line { display: block; }
+.hv2-line { display: inline; }
 
 /* ── HERO ── */
 .hero-content { max-width: 1040px; }
