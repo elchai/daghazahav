@@ -183,3 +183,17 @@ input, textarea { caret-color: #1d4fa3; }
 
 /* narrow columns: fill each line, so justified words do not spread apart */
 @media (max-width: 768px) { .founder p, .val p, .exp p, .proj-desc { text-wrap: wrap; } }
+/* כללים 13 ו-14 (אלחי, 30.12.2026): בנייד כפתור ברוחב מלא ובשורה אחת, פוטר מהודק וממורכז במסך אחד */
+@media (max-width: 640px) {
+  .proj-link-wa, main .btn-p, section .btn-p { display: flex; width: 100%; box-sizing: border-box; justify-content: center; text-align: center; white-space: nowrap; }
+  footer { padding-top: 26px; padding-bottom: 92px; }
+  footer > .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; }
+  footer .foot-in { display: contents; }
+  footer .dz-logo--foot { order: -2; margin: 0 calc(50% - 106px) 4px; }
+  footer .foot-about { order: -1; flex: 0 0 100%; margin: 0 0 6px; font-size: 13px; line-height: 1.5; }
+  footer .foot-copy { order: 9; flex: 0 0 100%; text-align: center; }
+  footer .kd-answers { margin-top: 4px !important; }
+  footer .dz-niche { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 8px !important; padding-top: 8px; font-size: 12.5px !important; line-height: 1.35 !important; }
+  footer .dz-niche > :not(a) { display: none; }
+  footer .dz-niche a { padding: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
