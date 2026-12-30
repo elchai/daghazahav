@@ -24,7 +24,7 @@
 .hero .hero-title { text-shadow: 0 2px 24px rgba(6,13,28,.7); }
 .hero .hero-title .grad { text-shadow: none; }
 .hero .hero-value { color: #e4edff; }
-.hero .hero-badge, .hero .btn-s, .hero .hero-stat { background: rgba(10,24,48,.62); }
+.hero .hero-badge, .hero .hero-stat { background: rgba(10,24,48,.62); }
 
 /* scene bars and the stop button */
 .hm-nav { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 22px; min-height: 44px; }
@@ -62,3 +62,17 @@ body.en .hm-bar i::after { transform-origin: left; }
 @media (max-width: 480px) { .hero .hero-title { min-height: 4.48em; } .hero .hero-title .ht-l1 { min-height: 2.24em; } }
 /* the English line is longer than a phone is wide: let it wrap instead of being cut */
 @media (max-width: 768px) { body.en .hero .hero-value, body.en .hero .hero-value strong { white-space: normal; } }
+/* "ראה פרויקטים": soft gold, matching the goldfish brand, dark navy text (Elchai 30.12.2026) */
+.hero .btn-s {
+  color: #0a1830; font-weight: 700;
+  background: linear-gradient(135deg, #f6e3a8 0%, #e2bf6a 45%, #c9a24e 100%);
+  border: 1px solid rgba(255,236,180,.6);
+  box-shadow: 0 0 22px rgba(226,191,106,.28), 0 10px 26px -10px rgba(0,0,0,.5);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hero .btn-s:hover {
+  color: #0a1830; border-color: rgba(255,240,200,.85);
+  background: linear-gradient(135deg, #f9ebc0 0%, #e8c877 45%, #d1ab58 100%);
+  box-shadow: 0 0 36px rgba(226,191,106,.45), 0 14px 30px -10px rgba(0,0,0,.5);
+}
+.hero .btn-s:focus-visible { outline: 3px solid #f6e3a8; outline-offset: 3px; }
