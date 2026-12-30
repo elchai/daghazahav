@@ -1,0 +1,64 @@
+/* Cinematic hero (30.12.2026, Elchai): full-width rotating scenes behind the headline, in the
+   spirit of the korpus site. Loaded after hero-dark.css. Script: hero-media.js. Images: brand/hero. */
+.hero { background: #060d1c; }
+.hero::before, .hero .hero-glow { display: none; }
+/* z 1: covers the page-wide gears inside the hero only, they keep turning behind the rest of the page */
+.hm { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #060d1c; }
+.hm-pan { position: absolute; inset: -14px; transition: transform .6s ease-out; }
+.hm-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease-in-out; }
+.hm-slide.on { opacity: 1; }
+.hm-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform: scale(1.02); }
+.hm-slide.zoom img { animation: hm-zoom 9s linear both; }
+.hm-slide.zoom:nth-child(even) img { animation-name: hm-zoom-out; }
+@keyframes hm-zoom { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+@keyframes hm-zoom-out { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.hero.hm-paused .hm-slide img { animation-play-state: paused; }
+/* dark where the text sits, open at the sides where the people are */
+.hm::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(42% 76% at 50% 48%, rgba(6,13,28,.78) 0%, rgba(6,13,28,.68) 60%, rgba(6,13,28,0) 100%),
+    linear-gradient(to top, rgba(6,13,28,.85) 0%, rgba(6,13,28,0) 28%),
+    linear-gradient(to bottom, rgba(6,13,28,.55) 0%, rgba(6,13,28,0) 24%);
+}
+.hero .hero-title { text-shadow: 0 2px 24px rgba(6,13,28,.7); }
+.hero .hero-title .grad { text-shadow: none; }
+.hero .hero-value { color: #e4edff; }
+.hero .hero-badge, .hero .btn-s, .hero .hero-stat { background: rgba(10,24,48,.62); }
+
+/* scene bars and the stop button */
+.hm-nav { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 22px; min-height: 44px; }
+.hm-nav button { min-width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; border-radius: 12px; }
+.hm-nav button:focus-visible { outline: 3px solid #8fe0ff; outline-offset: -2px; }
+.hm-bar i { display: block; width: 34px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.38); overflow: hidden; }
+.hm-bar:hover i { background: rgba(255,255,255,.6); }
+.hm-bar i::after { content: ''; display: block; height: 100%; width: 100%; border-radius: 4px; background: #5cc8ff; transform: scaleX(0); transform-origin: right; }
+body.en .hm-bar i::after { transform-origin: left; }
+.hm-bar.on i::after { animation: hm-fill 6.5s linear both; }
+.hero.hm-paused .hm-bar.on i::after { animation: none; transform: none; }
+@keyframes hm-fill { to { transform: scaleX(1); } }
+.hm-toggle svg { width: 22px; height: 22px; fill: currentColor; }
+
+@media (min-width: 769px) {
+  .hero .hero-content { padding-top: 150px; padding-bottom: 40px; }
+}
+/* phones: the scene is clear on top, the text sits on the dark part under it */
+@media (max-width: 768px) {
+  .hm-pan { inset: 0 0 auto 0; height: min(118vw, 620px); }
+  .hm-slide img { object-position: 50% 20%; }
+  .hm::after {
+    background: linear-gradient(to bottom, rgba(6,13,28,.35) 0, rgba(6,13,28,0) 90px, rgba(6,13,28,0) min(46vw, 240px), rgba(6,13,28,.86) min(80vw, 420px), #060d1c min(116vw, 610px));
+  }
+  .hero .hero-content { padding-top: min(68vw, 400px); padding-bottom: 22px; }
+  .hm-nav { margin-top: 14px; }
+  .hm-bar i { width: 28px; }
+}
+@media (max-width: 360px) { .hm-nav button { min-width: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-pan, .hm-slide { transition: none; }
+  .hm-slide img, .hm-bar.on i::after { animation: none !important; }
+}
+/* the headline is four lines on phones: hold that height while the font is still loading */
+@media (max-width: 480px) { .hero .hero-title { min-height: 4.48em; } .hero .hero-title .ht-l1 { min-height: 2.24em; } }
+/* the English line is longer than a phone is wide: let it wrap instead of being cut */
+@media (max-width: 768px) { body.en .hero .hero-value, body.en .hero .hero-value strong { white-space: normal; } }
