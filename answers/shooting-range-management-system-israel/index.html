@@ -75,6 +75,8 @@ footer a{color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.related a{transition:none}}
 /* כללים 13 ו-14 (אלחי, 30.12.2026): בנייד כפתור ברוחב מלא ובשורה אחת, פוטר מהודק וממורכז */
 @media(max-width:640px){.btns .btn,.cta .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center;white-space:nowrap}footer{padding-top:18px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;text-align:center}footer .wrap>span:first-child{order:9;flex:0 0 100%}}
+@media(max-width:768px){header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}header.top nav{display:contents}header.top .wrap>a{grid-column:2;grid-row:1}header.top nav a{grid-row:1;grid-column:1;justify-self:start;text-align:center;line-height:1.25;margin:0}header.top nav a:last-child{grid-column:3;justify-self:end}}
+@media(max-width:480px){header.top nav a{font-size:.8rem;text-wrap:balance}header.top .wrap>a img{width:181px;height:auto}}
 </style>
 <link rel="alternate" type="text/markdown" href="https://daghazahav.com/answers/shooting-range-management-system-israel.md">
 </head>

@@ -6,3 +6,18 @@
 .nav .nav-logo img.dz-logo { height: var(--dz-h) !important; }
 .nav-logo .nav-slogan { display: none !important; }
 @media (max-width: 480px) { .dz-logo, .dz-logo--foot { --dz-h: 29px; } }
+/* נייד: הלוגו באמצע ראש העמוד (אלחי, 30.12.2026). דף הבית: שפה בימין ותפריט בשמאל. מאמרים: קישור מכל צד */
+@media (max-width: 768px) {
+  .nav .nav-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
+  .nav .nav-in > *, .nav .nav-in > nav li { grid-row: 1; }
+  .nav .nav-in > .nav-logo { grid-column: 2; }
+  .nav .nav-in > .lang-toggle { grid-column: 1; justify-self: start; margin-inline: 0; }
+  .nav .nav-in > .burger { grid-column: 3; justify-self: end; }
+  .nav .nav-in > nav, .nav .nav-in > nav > ul { display: contents; }
+  .nav .nav-in > nav li { grid-column: 1; justify-self: start; }
+  .nav .nav-in > nav li:last-child { grid-column: 3; justify-self: end; }
+}
+@media (max-width: 480px) {
+  .nav .nav-in > nav li a { padding-inline: 4px; font-size: .8rem; white-space: nowrap; }
+  .nav .nav-in > nav li a.nav-cta { padding-inline: 9px; }
+}
