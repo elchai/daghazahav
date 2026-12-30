@@ -61,7 +61,7 @@ html.big body{zoom:1.15}html.con{--mut:#14233a;--line:#5b6f8c;--bg:#fff;--tint:#
 }
 @media(prefers-reduced-motion:reduce){.strip,.strip-mon,.strip-cta,.strip-cta svg{animation:none}}
 
-/* האייקון בצד שמאל מול הכותרת, 64 פיקסלים, והטקסט מתחת ברוחב מלא (כלל 6, 28.12.2026) */
+/* האייקון בצד שמאל מול הכותרת, 64 פיקסלים. הטקסט מתחת ברוחב מלא (כלל 6, 28.12.2026) */
 .card:has(>.ico){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
 .card:has(>.ico)>*{grid-column:1/-1}
 .card>.ico{grid-column:2;grid-row:1;width:64px;height:64px;border-radius:18px;transition:transform .3s}
@@ -75,3 +75,6 @@ html.big body{zoom:1.15}html.con{--mut:#14233a;--line:#5b6f8c;--bg:#fff;--tint:#
 .steps .card:has(>.ico)>p{margin-top:6px}
 @media(min-width:641px) and (max-width:1023px){.card:has(>.ico){padding:20px 18px;column-gap:8px}.card>.ico{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.card:hover>.ico{transform:none}}
+@media(max-width:768px){header .bar{position:relative}header .bar .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}header .bar button[aria-expanded]{margin-inline-start:auto}}
+/* כללים 13 ו-14 (אלחי 30.12.2026): בנייד כפתור ברוחב מלא ובשורה אחת. פוטר מהודק וממורכז */
+@media(max-width:640px){.btns{grid-template-columns:minmax(0,1fr);width:100%}main .btn{width:100%;padding-inline:14px}footer{padding-top:28px}.f1,.f2{flex-direction:column;justify-content:center;text-align:center;gap:10px}}

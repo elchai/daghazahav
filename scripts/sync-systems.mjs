@@ -117,7 +117,7 @@ const ACSS = `<style>.dz-qa{background:#f6f8fc;color:#111a2e;font:17px/1.75 Heeb
 export function answersBlock(slug, read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')) {
   const a = ANSWERS[slug];
   if (!a) return '';
-  const links = `<p><a href="${ORIGIN}/answers/${a[2] || a[0]}/">${a[1]}: ${a[2] ? 'ההשוואה המלאה' : 'שאלות ותשובות'}</a><br><a href="${ORIGIN}/answers/">כל השאלות והתשובות של&nbsp;דג הזהב</a></p>`;
+  const links = `<p><a href="${ORIGIN}/answers/${a[2] || a[0]}/">${a[1]}: ${a[2] ? 'ההשוואה המלאה' : 'שאלות ותשובות'}</a><br><a href="${ORIGIN}/answers/">כל השאלות והתשובות של דג הזהב</a></p>`;
   let html = '';
   try { html = a[2] ? read(`answers/${a[2]}/index.html`) : ''; } catch { /* page not there yet: links only */ }
   const answer = html.match(/<p class="answer">([\s\S]*?)<\/p>/)?.[1];

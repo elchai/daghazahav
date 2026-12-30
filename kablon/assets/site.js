@@ -2,17 +2,15 @@
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // מילות יחס לא נשארות בסוף שורה: רווח קשיח אחריהן (כמו bindPrepositions בתבנית site-src)
-  var W = /(^|\s)(ובלי|בלי|ללא|על|של|עם|את|אל|לפי|מול|בין|כל|לכל|או|גם|עד|ועד|לא|אם|כי|כמו|רק|כך)[ \t\n\r]+/g;
+  // מספר לא נפרד מהמילה שהוא סופר. שאר הטקסט זורם רגיל (30.12.2026)
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   var nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function (n) {
     var p = n.parentNode && n.parentNode.nodeName;
     if (p === 'SCRIPT' || p === 'STYLE') return;
-    var v = n.nodeValue.replace(W, function (m, a, w) { return a + w + ' '; });
     // מספר לא נפרד מהמילה שהוא סופר ("14 ימים", "59 ₪")
-    v = v.replace(/(\d+)[ ](?=\S)/g, '$1 ');
+    var v = n.nodeValue.replace(/(\d+)[ ](?=\S)/g, '$1 ');
     if (v !== n.nodeValue) n.nodeValue = v;
   });
 

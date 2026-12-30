@@ -213,8 +213,8 @@ function Audience() {
         <HoverCard dark delay={0.08} className="p-7 sm:p-8">
           <Title icon={Route} tone="dark" title="יש לך מסלול אחר אם" />
           <div className="mt-5 grid gap-3">
-            <a href="/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span><b className="block text-white">אתה רוצה שנבנה הכל בשבילך</b><span className="text-sm text-brand-100/75">פיתוח מערכת בדג הזהב</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
-            <a href="/webinar/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span><b className="block text-white">אתה רוצה קודם לראות איך זה נראה</b><span className="text-sm text-brand-100/75">הוובינר בחינם</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
+            <a href="/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span className="grid"><b className="block text-white">אתה רוצה שנבנה הכל בשבילך</b><span className="text-sm text-brand-100/75">פיתוח מערכת בדג הזהב</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
+            <a href="/webinar/" className="chip-glass flex items-center justify-between gap-3 p-4 transition hover:bg-white/10"><span className="grid"><b className="block text-white">אתה רוצה קודם לראות איך זה נראה</b><span className="text-sm text-brand-100/75">הוובינר בחינם</span></span><ArrowLeft size={18} strokeWidth={STROKE} className="shrink-0 text-aqua" /></a>
           </div>
         </HoverCard>
       </div>
