@@ -7,7 +7,7 @@
 .hm-pan { position: absolute; inset: -14px; transition: transform .6s ease-out; }
 .hm-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease-in-out; }
 .hm-slide.on { opacity: 1; }
-.hm-slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform: scale(1.02); }
+.hm-slide img, .hm-slide video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform: scale(1.02); }
 .hm-slide.zoom img { animation: hm-zoom 9s linear both; }
 .hm-slide.zoom:nth-child(even) img { animation-name: hm-zoom-out; }
 @keyframes hm-zoom { from { transform: scale(1.02); } to { transform: scale(1.12); } }
@@ -59,7 +59,7 @@ body.en .hm-bar i::after { transform-origin: left; }
   .hm-slide img, .hm-bar.on i::after { animation: none !important; }
 }
 /* the headline is four lines on phones: hold that height while the font is still loading */
-@media (max-width: 480px) { .hero .hero-title { min-height: 4.48em; } .hero .hero-title .ht-l1 { min-height: 2.24em; } }
+@media (max-width: 480px) { .hero .hero-title .ht-l1, .hero .hero-title .ht-l2 { min-height: 2.24em; } }
 /* the English line is longer than a phone is wide: let it wrap instead of being cut */
 @media (max-width: 768px) { body.en .hero .hero-value, body.en .hero .hero-value strong { white-space: normal; } }
 /* "ראה פרויקטים": soft gold, matching the goldfish brand, dark navy text (Elchai 30.12.2026) */
@@ -76,3 +76,95 @@ body.en .hm-bar i::after { transform-origin: left; }
   box-shadow: 0 0 36px rgba(226,191,106,.45), 0 14px 30px -10px rgba(0,0,0,.5);
 }
 .hero .btn-s:focus-visible { outline: 3px solid #f6e3a8; outline-offset: 3px; }
+
+/* ── Second pass (30.12.2026, Elchai: "קח השראה מ-vzen"). Ideas only: real clips in the rotation,
+   text on one side with the people open on the other, a headline that types, a gold line under it,
+   arrows in the buttons, a round turning seal, a pointed edge into the next section and
+   thin-against-heavy section titles. ── */
+
+/* typed words: the line keeps its height while it is empty */
+.hero .hero-title .ht-l2 { min-height: 1.18em; }
+.hero .hero-title .ht-t.typing::after {
+  content: ''; display: inline-block; width: 3px; height: .86em; margin-inline-start: 6px; vertical-align: -.1em;
+  border-radius: 2px; background: #e2bf6a; animation: hm-caret 1s steps(1) infinite;
+}
+@keyframes hm-caret { 50% { opacity: 0; } }
+.hero.hm-paused .ht-t.typing::after { animation: none; }
+/* the gold line */
+.hero .hero-title::after {
+  content: ''; display: block; width: 88px; height: 4px; margin: 18px auto 0; border-radius: 4px;
+  background: linear-gradient(to left, #f6e3a8, #c9a24e); animation: hm-rule .9s .5s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes hm-rule { from { transform: scaleX(0); } }
+
+/* arrows that move toward where the button leads. They sit at the edge, so the label stays centered (rule 5) */
+.hero .ctas a { display: inline-flex; align-items: center; justify-content: center; position: relative; padding-inline: 54px; white-space: nowrap; }
+.hero .ctas a::after {
+  content: ''; position: absolute; inset-inline-end: 20px; top: calc(50% - 10px); width: 20px; height: 20px; background: currentColor; transition: transform .3s cubic-bezier(.2,.7,.2,1);
+  -webkit-mask: var(--hm-arrow) center / contain no-repeat; mask: var(--hm-arrow) center / contain no-repeat;
+  --hm-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7'/%3E%3C/svg%3E");
+}
+.hero .ctas a:hover::after { transform: translateX(-6px); }
+body.en .hero .ctas a::after { transform: scaleX(-1); }
+body.en .hero .ctas a:hover::after { transform: translateX(6px) scaleX(-1); }
+
+/* the seal */
+.hm-seal { display: none; }
+@media (min-width: 1000px) {
+  .hm-seal {
+    display: block; position: absolute; z-index: 2; left: max(40px, calc(50vw - 640px)); bottom: 56px; width: 148px; height: 148px;
+    border-radius: 50%; background: rgba(6,13,28,.86); border: 1px solid rgba(226,191,106,.45); box-shadow: 0 20px 44px -18px rgba(0,0,0,.8);
+  }
+  html.pref-en .hm-seal { left: auto; right: max(40px, calc(50vw - 640px)); }
+  .hm-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hm-turn 26s linear infinite; }
+  .hm-seal text { direction: ltr; fill: #f6e3a8; font: 600 21px 'Heebo', sans-serif; }
+  .hm-seal img { position: absolute; inset: 0; margin: auto; width: 62px; height: auto; }
+  .hero.hm-paused .hm-seal svg { animation-play-state: paused; }
+}
+@keyframes hm-turn { to { transform: rotate(360deg); } }
+
+/* desktop: the text stands at the start side, the people stay open on the other */
+@media (min-width: 1000px) {
+  .hero .hero-content { max-width: 1200px; text-align: start; }
+  .hero .hero-title { text-wrap: wrap; }
+  .hero .hero-title::after { margin-inline: 0; }
+  .hero .hero-value, body.en .hero .hero-value { margin-inline: 0; text-align: start; }
+  .hero .ctas, .hm-nav { justify-content: flex-start; }
+  .hero .hero-shot { max-width: 560px; margin-inline: 0; margin-top: 34px; }
+  .hm-slide.flip { transform: scaleX(-1); }
+  html.pref-en .hm { transform: scaleX(-1); }
+  .hm::after {
+    background:
+      linear-gradient(to left, rgba(6,13,28,.92) 0%, rgba(6,13,28,.82) 32%, rgba(6,13,28,.42) 54%, rgba(6,13,28,0) 74%),
+      linear-gradient(to top, #060d1c 0%, rgba(6,13,28,0) 26%),
+      linear-gradient(to bottom, rgba(6,13,28,.6) 0%, rgba(6,13,28,0) 24%);
+  }
+}
+@media (max-width: 999px) { .hero .hero-title .ht-t { display: block; min-height: 1.12em; } }
+
+/* the hero runs on through the moving strip and ends in a point that leads into the systems */
+.hero { border-radius: 0; }
+#dz-strip { background: #060d1c; border-block: 0; }
+#dz-strip::before { background: linear-gradient(to right, #060d1c, transparent); }
+#dz-strip::after { background: linear-gradient(to left, #060d1c, transparent); }
+#dz-strip .dz-chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #e4edff; box-shadow: none; }
+#dz-strip .dz-chip:hover { border-color: rgba(226,191,106,.7); }
+#dz-strip .dz-chip svg { fill: #5cc8ff; }
+.projects { position: relative; }
+.projects::before {
+  content: ''; position: absolute; top: -1px; left: 50%; width: 220px; height: 46px; margin-left: -110px; pointer-events: none;
+  background: #060d1c; clip-path: path('M0 0C66 0 100 8 110 46C120 8 154 0 220 0Z');
+}
+
+/* section titles: a thin line against a heavy one */
+.sec-title:has(.grad) { font-weight: 300; letter-spacing: -.01em; }
+.sec-title .grad { font-weight: 900; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-seal svg, .hero .hero-title::after, .hero .hero-title .ht-t.typing::after { animation: none; }
+  .hero .ctas a::after { transition: none; }
+}
+/* returning English visitors: the text waits for its language instead of jumping sides */
+html.pref-en body:not(.en) .hero-content { visibility: hidden; }
+/* wide screens: the headline never wraps while the font is loading, so nothing below it jumps */
+@media (min-width: 1240px) { .hero .hero-title .ht-l1, .hero .hero-title .ht-l2, .hero .hero-value { white-space: nowrap; } }
