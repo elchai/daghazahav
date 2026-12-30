@@ -32,7 +32,8 @@ const SECTIONS = [
 
 export function buildMarkdown() {
   const sitemapUrls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
-  const pages = [...sitemapUrls, `${ORIGIN}/accessibility.html`].map((url) => ({ url }));
+  // crazycrm: canonical is crazycrm.app, so it is out of the sitemap and still has a twin
+  const pages = [...sitemapUrls, `${ORIGIN}/crazycrm/`, `${ORIGIN}/accessibility.html`].map((url) => ({ url }));
   const intro = read('scripts/llms-intro.md').trim();
   const { pages: built, dash } = buildSite({
     root: ROOT,
