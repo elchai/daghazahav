@@ -55,6 +55,9 @@ src="https://www.facebook.com/tr?id=1273452441611724&ev=PageView&noscript=1"/></
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/brand/hero/scene-1-m.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="/brand/hero/scene-1.webp" media="(min-width:769px)" fetchpriority="high">
+<style>.hm,.hm-slide{position:absolute;inset:0;overflow:hidden}.hm-slide img{width:100%;height:100%;object-fit:cover}</style>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -754,6 +757,9 @@ body.en .foot-phone { direction:ltr; }
 <link rel="stylesheet" href="light.css?v=20261228a">
 <link rel="stylesheet" href="home-v2.css?v=20261230r">
 <link rel="stylesheet" href="/dz-logo.css?v=2">
+<!-- also at the end of the body: here so the hero is right from the first paint, there so it wins the cascade -->
+<link rel="stylesheet" href="hero-dark.css?v=20261125">
+<link rel="stylesheet" href="hero-media.css?v=20261230">
 <link rel="alternate" type="text/markdown" href="https://daghazahav.com/index.md">
 </head>
 <body>
@@ -815,6 +821,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- HERO -->
 <section class="hero" id="home">
+  <div class="hm" aria-hidden="true"><div class="hm-pan"><div class="hm-slide on"><picture><source media="(max-width:768px)" srcset="/brand/hero/scene-1-m.webp"><img src="/brand/hero/scene-1.webp" alt="" width="1920" height="1072" fetchpriority="high"></picture></div></div></div>
   <div class="hero-bg">
     <div class="hero-glow"></div>
     <!-- Gear 1 - large, top-right, gold, counter-clockwise -->
@@ -904,6 +911,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li class="hero-stat s3"><b data-en="RTL">עברית</b><span data-en="full Hebrew UI">ממשק מלא</span></li>
       </ul>
     </div>
+    <div class="hm-nav" role="group" aria-label="תמונות הרקע" data-en-aria="Background scenes"></div>
   </div>
   <div class="scroll-hint" aria-hidden="true">
     <div class="scroll-line"></div>
@@ -2219,6 +2227,8 @@ document.querySelectorAll('.proj-link-form').forEach(function(a){a.addEventListe
 <link rel="stylesheet" href="light.css?v=20261228a">
 <link rel="stylesheet" href="home-v2.css?v=20261230r">
 <link rel="stylesheet" href="hero-dark.css?v=20261125">
+<link rel="stylesheet" href="hero-media.css?v=20261230">
+<script src="hero-media.js?v=20261230" defer></script>
 <link rel="stylesheet" href="unslop.css?v=20261230r">
 
 <a href="https://wa.me/972542012000?text=שלום%20אלחי,%20אשמח%20לקבל%20פרטים%20על%20בניית%20מערכת%20בהתאמה%20אישית" target="_blank" rel="noopener" class="fab-wa" aria-label="דברו איתנו בוואצאפ" onclick="trackWhatsApp('fab')">
