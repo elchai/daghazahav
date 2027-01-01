@@ -76,7 +76,7 @@ Intent: `commercial` = the reader is choosing a system or a vendor; `information
 | 40 | ai-in-management-systems | בינה מלאכותית במערכת ניהול: שימושים מעשיים | בינה מלאכותית במערכת ניהול | informational | mifalon, mosachun, crazy-crm | done |
 | 41 | hebrew-rtl-system-requirements | מערכת בעברית מימין לשמאל: מה לבדוק מעבר לתרגום | מערכת ניהול בעברית | informational | crazy-crm, dfuson | done |
 | 42 | data-ownership-vendor-lock-in | בעלות על הנתונים: איך לא נתקעים עם ספק תוכנה | ייצוא נתונים ממערכת ניהול | informational | crazy-crm, mifalon | done |
-| 43 | system-maintenance-after-launch | תחזוקת מערכת ניהול אחרי העלייה לאוויר: מה לסכם מראש | תחזוקת מערכת תוכנה | informational | mishmeron, dfuson | todo |
+| 43 | system-maintenance-after-launch | תחזוקת מערכת ניהול אחרי העלייה לאוויר: מה לסכם מראש | תחזוקת מערכת תוכנה | informational | mishmeron, dfuson | done |
 | 44 | whatsapp-official-api-or-linked-device | וואצאפ רשמי או מכשיר מקושר: מה ההבדל למערכת שלכם | WhatsApp API לעסקים | informational | crazy-crm, mosachun | todo |
 | 45 | kanban-sales-pipeline | ניהול לידים ועסקאות בלוח קנבן: איך בונים שלבים נכונים | ניהול לידים בקנבן | informational | crazy-crm | todo |
 | 46 | monday-limits-for-israeli-business | מתי כלי ניהול כללי כבר לא מספיק לעסק | מתי לעבור ממאנדיי | commercial | crazy-crm, mosachun | todo |
